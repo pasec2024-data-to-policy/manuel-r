@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>3&nbsp; Importer et explorer un fichier PASEC – Apprendre R pour analyser les données PASEC</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./04-transformer.html" rel="next">
+<link href="./02-premiers-pas.html" rel="prev">
+<link href="./_commun/logo-cres.svg" rel="icon" type="image/svg+xml">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-77d3c0c4ef008ad3e5064a106532da30.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-0a09f418fb2590325d2305c4f1b033f9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+</head>
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01-installer.html">Les bases</a></li><li class="breadcrumb-item"><a href="./03-importer-explorer.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Importer et explorer un fichier PASEC</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Recherche" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto"><div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./_commun/logo-cres.svg" alt="Logo du CRES, Consortium pour la recherche économique et sociale" class="sidebar-logo light-content py-0 d-lg-inline d-none"><img src="./_commun/logo-cres.svg" alt="Logo du CRES, Consortium pour la recherche économique et sociale" class="sidebar-logo dark-content py-0 d-lg-inline d-none"></a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Apprendre R pour analyser les données PASEC</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Recherche"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Avant-propos</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Les bases</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-installer.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Installer et organiser son poste</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-premiers-pas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Premiers pas avec R</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-importer-explorer.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Importer et explorer un fichier PASEC</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Préparer les données</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-transformer.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Transformer les données avec dplyr</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-recoder.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Recoder les variables de questionnaire</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-joindre.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Niveaux, jointures et restructuration</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Analyser des données d’enquête</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-ponderer.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Pondérer&nbsp;: plan de sondage et poids de réplication</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-valeurs-plausibles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Estimer les scores&nbsp;: les valeurs plausibles</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-comparer-modeliser.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Comparer et modéliser</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Communiquer</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-visualiser.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Visualiser avec ggplot2</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-produire.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Produire tableaux et rapports</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-bonnes-pratiques.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Bonnes pratiques et débogage</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-projet-fil-rouge.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Projet fil rouge&nbsp;: de la question à la note</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Aller plus loin</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14-richesse.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Exploiter toute la richesse du fichier PASEC2024</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15-ia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">L’intelligence artificielle pour coder en R</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Publier sur les 16 pays</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./16-tableaux-publication.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Des tableaux prêts à publier</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./17-graphiques-publication.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Des graphiques prêts à publier</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Annexes</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./a-stata-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Correspondances Stata – R</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./b-erreurs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Erreurs fréquentes et solutions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./c-glossaire.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Glossaire</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./d-ressources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Ressources pour aller plus loin</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./e-recettes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Recettes pour les questions de politique</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./f-fonctions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Référence des fonctions de l’atelier</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./g-auto-evaluation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">G</span>&nbsp; <span class="chapter-title">Auto-évaluation</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+<li><a href="#le-fichier-pasec2024" id="toc-le-fichier-pasec2024" class="nav-link active" data-scroll-target="#le-fichier-pasec2024"><span class="header-section-number">3.1</span> Le fichier PASEC2024</a></li>
+  <li><a href="#importer-avec-haven" id="toc-importer-avec-haven" class="nav-link" data-scroll-target="#importer-avec-haven"><span class="header-section-number">3.2</span> Importer avec <code>haven</code></a></li>
+  <li><a href="#un-premier-regard" id="toc-un-premier-regard" class="nav-link" data-scroll-target="#un-premier-regard"><span class="header-section-number">3.3</span> Un premier regard</a></li>
+  <li><a href="#les-%C3%A9tiquettes" id="toc-les-étiquettes" class="nav-link" data-scroll-target="#les-%C3%A9tiquettes"><span class="header-section-number">3.4</span> Les étiquettes</a></li>
+  <li><a href="#codes-r%C3%A9serv%C3%A9s-et-questions-filtr%C3%A9es" id="toc-codes-réservés-et-questions-filtrées" class="nav-link" data-scroll-target="#codes-r%C3%A9serv%C3%A9s-et-questions-filtr%C3%A9es"><span class="header-section-number">3.5</span> Codes réservés et questions filtrées</a></li>
+  <li><a href="#tris-%C3%A0-plat-et-tris-crois%C3%A9s" id="toc-tris-à-plat-et-tris-croisés" class="nav-link" data-scroll-target="#tris-%C3%A0-plat-et-tris-crois%C3%A9s"><span class="header-section-number">3.6</span> Tris à plat et tris croisés</a></li>
+  <li><a href="#%C3%A0-retenir" id="toc-à-retenir" class="nav-link" data-scroll-target="#%C3%A0-retenir">À retenir</a></li>
+  <li><a href="#exercices" id="toc-exercices" class="nav-link" data-scroll-target="#exercices">Exercices</a></li>
+  </ul></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01-installer.html">Les bases</a></li><li class="breadcrumb-item"><a href="./03-importer-explorer.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Importer et explorer un fichier PASEC</span></a></li></ol></nav><div class="quarto-title">
+<h1 class="title"><span id="sec-importer" class="quarto-section-identifier"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Importer et explorer un fichier PASEC</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Objectifs
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Importer un fichier Stata (<code>.dta</code>) avec ses étiquettes.</li>
+<li>Comprendre l’organisation du fichier PASEC2024&nbsp;: identifiants, questionnaires, scores, indices, poids.</li>
+<li>Lire les étiquettes et le dictionnaire des variables&nbsp;; repérer les codes réservés et les questions filtrées.</li>
+<li>Faire de premiers tris à plat et tris croisés (non pondérés).</li>
+</ul>
+</div>
+</div>
+<section id="le-fichier-pasec2024" class="level2" data-number="3.1"><h2 data-number="3.1" class="anchored" data-anchor-id="le-fichier-pasec2024">
+<span class="header-section-number">3.1</span> Le fichier PASEC2024</h2>
+<p>Pour chaque niveau évalué (2e année, fin de primaire, fin de collège), le PASEC diffuse <strong>un fichier</strong> au format Stata (<code>.dta</code>), accompagné d’un <strong>dictionnaire des variables</strong> (en français et en anglais). En fin de primaire, chaque ligne est un élève&nbsp;; elle réunit&nbsp;:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead><tr class="header">
+<th>Bloc</th>
+<th>Préfixe ou nom</th>
+<th>Exemples</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Identifiants</td>
+<td>
+<code>PAYS</code>, <code>ID_PAYS</code>, <code>ID_STRATE</code>, <code>ID_ECOLE</code>, <code>ID_ELEVE</code>, <code>ID_TOT</code>, <code>LANGUE</code>
+</td>
+<td>pays, strate, école, élève</td>
+</tr>
+<tr class="even">
+<td>Questionnaire élève</td>
+<td><code>qe6a_</code></td>
+<td>
+<code>qe6a_03</code> sexe, <code>qe6a_16</code> faim en classe, <code>qe6a_33</code> manuel</td>
+</tr>
+<tr class="odd">
+<td>Questionnaire parents</td>
+<td><code>qp</code></td>
+<td>
+<code>qp09</code> niveau d’éducation, <code>qp19</code> niveau de vie perçu</td>
+</tr>
+<tr class="even">
+<td>Questionnaire enseignant</td>
+<td><code>qep_</code></td>
+<td>
+<code>qep_11</code> ancienneté dans l’école, <code>qep_14</code> statut</td>
+</tr>
+<tr class="odd">
+<td>Questionnaire directeur</td>
+<td><code>qde_</code></td>
+<td>
+<code>qde_10</code> statut de l’école, <code>qde_19</code> localisation, <code>qde_101</code> cantine</td>
+</tr>
+<tr class="even">
+<td>Scores</td>
+<td>
+<code>LECT_PV1</code> à <code>LECT_PV5</code>, <code>MATHS_PV1</code> à <code>MATHS_PV5</code>, sous-scores</td>
+<td>valeurs plausibles (chapitre 8)</td>
+</tr>
+<tr class="odd">
+<td>Indices</td>
+<td>
+<code>SES</code>, <code>ind_*</code>
+</td>
+<td>indice socio-économique, infrastructures, bien-être</td>
+</tr>
+<tr class="even">
+<td>Poids</td>
+<td>
+<code>rwgt0</code>, <code>rwgt1</code> à <code>rwgt100</code>
+</td>
+<td>poids final et répliques (chapitre 7)</td>
+</tr>
+</tbody>
+</table>
+<p>Les réponses de l’enseignant et du directeur sont <strong>recopiées sur la ligne de chacun de leurs élèves</strong>&nbsp;: il n’y a rien à fusionner pour les analyser au niveau des élèves.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Le jeu simulé de ce manuel
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Le fichier <code>data/simule/PASEC2024_6A.dta</code> reproduit la structure, les noms et les codes du fichier de fin de primaire décrits dans le dictionnaire officiel, pour une sélection de variables&nbsp;: 3 pays fictifs, 180 écoles, 3&nbsp;600 élèves.</p>
+</div>
+</div>
+</section><section id="importer-avec-haven" class="level2" data-number="3.2"><h2 data-number="3.2" class="anchored" data-anchor-id="importer-avec-haven">
+<span class="header-section-number">3.2</span> Importer avec <code>haven</code>
+</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">&lt;-</span> <span class="fu">haven</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/haven/man/read_dta.html">read_dta</a></span><span class="op">(</span><span class="st">"data/simule/PASEC2024_6A.dta"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/dim.html">dim</a></span><span class="op">(</span><span class="va">eleves</span><span class="op">)</span>          <span class="co"># lignes, colonnes</span></span>
+<span><span class="co">#&gt; [1] 3600  253</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code><a href="https://rdrr.io/pkg/haven/man/read_dta.html">haven::read_dta()</a></code> conserve les <strong>étiquettes</strong> Stata. Pour un fichier SPSS, on utiliserait <code><a href="https://rdrr.io/pkg/haven/man/read_spss.html">haven::read_sav()</a></code>, pour un fichier Excel <code><a href="https://rdrr.io/pkg/readxl/man/read_excel.html">readxl::read_excel()</a></code>, pour un CSV <code><a href="https://rdrr.io/pkg/readr/man/read_delim.html">readr::read_csv()</a></code>.</p>
+</section><section id="un-premier-regard" class="level2" data-number="3.3"><h2 data-number="3.3" class="anchored" data-anchor-id="un-premier-regard">
+<span class="header-section-number">3.3</span> Un premier regard</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html">select</a></span><span class="op">(</span><span class="va">PAYS</span><span class="op">:</span><span class="va">ID_TOT</span>, <span class="va">qe6a_02</span>, <span class="va">qe6a_03</span>, <span class="va">LECT_PV1</span>, <span class="va">MATHS_PV1</span>, <span class="va">rwgt0</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">utils</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 6 × 12</span></span>
+<span><span class="co">#&gt;   PAYS   ID_PAYS ID_STRATE label_stratum ID_ECOLE ID_ELEVE ID_TOT   qe6a_02 </span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;  &lt;chr&gt;       &lt;dbl&gt; &lt;chr&gt;            &lt;dbl&gt;    &lt;dbl&gt; &lt;chr&gt;    &lt;dbl+lb&gt;</span></span>
+<span><span class="co">#&gt; 1 Pays A PYA             1 Zone urbaine         1      101 PYA00101 12      </span></span>
+<span><span class="co">#&gt; 2 Pays A PYA             1 Zone urbaine         1      102 PYA00102 13      </span></span>
+<span><span class="co">#&gt; 3 Pays A PYA             1 Zone urbaine         1      103 PYA00103 13      </span></span>
+<span><span class="co">#&gt; 4 Pays A PYA             1 Zone urbaine         1      104 PYA00104 11      </span></span>
+<span><span class="co">#&gt; 5 Pays A PYA             1 Zone urbaine         1      105 PYA00105 12      </span></span>
+<span><span class="co">#&gt; 6 Pays A PYA             1 Zone urbaine         1      106 PYA00106 13      </span></span>
+<span><span class="co">#&gt; # ℹ 4 more variables: qe6a_03 &lt;dbl+lbl&gt;, LECT_PV1 &lt;dbl&gt;, MATHS_PV1 &lt;dbl&gt;,</span></span>
+<span><span class="co">#&gt; #   rwgt0 &lt;dbl&gt;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code><a href="https://rdrr.io/pkg/pillar/man/glimpse.html">dplyr::glimpse()</a></code> donne une vue d’ensemble, une variable par ligne&nbsp;:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html">select</a></span><span class="op">(</span><span class="va">PAYS</span>, <span class="va">ID_TOT</span>, <span class="va">qe6a_02</span><span class="op">:</span><span class="va">qe6a_06</span>, <span class="va">qep_14</span>, <span class="va">qde_19</span>, <span class="va">LECT_PV1</span>, <span class="va">SES</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/pillar/man/glimpse.html">glimpse</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Rows: 3,600</span></span>
+<span><span class="co">#&gt; Columns: 12</span></span>
+<span><span class="co">#&gt; $ PAYS      &lt;chr&gt; "Pays A", "Pays A", "Pays A", "Pays A", "Pays A", "Pays …</span></span>
+<span><span class="co">#&gt; $ ID_TOT    &lt;chr&gt; "PYA00101", "PYA00102", "PYA00103", "PYA00104", "PYA0010…</span></span>
+<span><span class="co">#&gt; $ qe6a_02   &lt;dbl+lbl&gt; 12, 13, 13, 11, 12, 13, 11, 13, 12, 12, 14, 13, 12, …</span></span>
+<span><span class="co">#&gt; $ qe6a_03   &lt;dbl+lbl&gt; 1, 2, 1, 2, 2, 2, 2, 1, 1, 2, 2, 1, 2, 1, 1, 2, 2, 2…</span></span>
+<span><span class="co">#&gt; $ qe6a_04_1 &lt;dbl+lbl&gt; 1, 2, 1, 1, 2, 1, 1, 1, 1, 1, 9, 1, 1, 1, 1, 1, 1, 1…</span></span>
+<span><span class="co">#&gt; $ qe6a_04_2 &lt;dbl+lbl&gt; 1, 1, 1, 2, 1, 1, 2, 2, 1, 1, 1, 1, 1, 2, 1, 1, 2, 1…</span></span>
+<span><span class="co">#&gt; $ qe6a_05   &lt;dbl+lbl&gt; 2, 2, 2, 2, 2, 2, 1, 2, 1, 2, 2, 2, 9, 2, 2, 1, 1, 1…</span></span>
+<span><span class="co">#&gt; $ qe6a_06   &lt;dbl+lbl&gt; 2, 2, 1, 1, 1, 2, 1, 1, 2, 2, 1, 2, 2, 9, 2, 1, 1, 2…</span></span>
+<span><span class="co">#&gt; $ qep_14    &lt;dbl+lbl&gt; 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1…</span></span>
+<span><span class="co">#&gt; $ qde_19    &lt;dbl+lbl&gt; 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1…</span></span>
+<span><span class="co">#&gt; $ LECT_PV1  &lt;dbl&gt; 391.43, 411.41, 382.10, 423.12, 528.28, 401.89, 477.50, …</span></span>
+<span><span class="co">#&gt; $ SES       &lt;dbl&gt; 44.07, 53.29, 51.20, 58.94, 70.61, 53.79, 56.12, 60.17, …</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Dans RStudio, <code>utils::View(eleves)</code> ouvre la base comme un tableur, avec les étiquettes sous le nom des colonnes.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Une école s’identifie par le pays <strong>et</strong> son numéro
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>ID_ECOLE</code> est numéroté <strong>dans chaque pays</strong>&nbsp;: l’école n° 12 existe dans les trois pays. Pour compter ou décrire des écoles, utilisez toujours le couple <code>ID_PAYS</code> + <code>ID_ECOLE</code>. De même, <code>ID_ELEVE</code> se répète d’un pays à l’autre&nbsp;; <code>ID_TOT</code> est l’identifiant unique de l’élève sur toute la base.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>numeros_ecole <span class="op">=</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/n_distinct.html">n_distinct</a></span><span class="op">(</span><span class="va">eleves</span><span class="op">$</span><span class="va">ID_ECOLE</span><span class="op">)</span>,</span>
+<span>  ecoles <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/distinct.html">distinct</a></span><span class="op">(</span><span class="va">eleves</span>, <span class="va">ID_PAYS</span>, <span class="va">ID_ECOLE</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  ID_TOT_unique <span class="op">=</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/duplicated.html">anyDuplicated</a></span><span class="op">(</span><span class="va">eleves</span><span class="op">$</span><span class="va">ID_TOT</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; numeros_ecole        ecoles ID_TOT_unique </span></span>
+<span><span class="co">#&gt;            60           180             1</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section><section id="les-étiquettes" class="level2" data-number="3.4"><h2 data-number="3.4" class="anchored" data-anchor-id="les-étiquettes">
+<span class="header-section-number">3.4</span> Les étiquettes</h2>
+<p>Une variable importée de Stata a le type <code>haven_labelled</code> (<code>&lt;dbl+lbl&gt;</code>)&nbsp;: elle contient les <strong>codes</strong> numériques, et garde les <strong>libellés</strong> en attribut.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span><span class="op">$</span><span class="va">qe6a_03</span> <span class="op">|&gt;</span> <span class="fu">utils</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="co">#&gt; &lt;labelled&lt;double&gt;[6]&gt;: Es-tu ?</span></span>
+<span><span class="co">#&gt; [1] 1 2 1 2 2 2</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Labels:</span></span>
+<span><span class="co">#&gt;  value            label</span></span>
+<span><span class="co">#&gt;      1           Garçon</span></span>
+<span><span class="co">#&gt;      2            Fille</span></span>
+<span><span class="co">#&gt;      6 Réponse invalide</span></span>
+<span><span class="co">#&gt;      9      Non réponse</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Deux étiquettes coexistent&nbsp;:</p>
+<ul>
+<li>l’<strong>étiquette de variable</strong>, qui reprend la question&nbsp;: «&nbsp;Es-tu&nbsp;?&nbsp;»&nbsp;;</li>
+<li>les <strong>étiquettes de valeurs</strong>, qui associent un libellé à chaque code&nbsp;: 1 = «&nbsp;Garçon&nbsp;», 2 = «&nbsp;Fille&nbsp;», 6 = «&nbsp;Réponse invalide&nbsp;», 9 = «&nbsp;Non réponse&nbsp;».</li>
+</ul>
+<p>Le package <code>labelled</code> les lit facilement (installé au chapitre 1, il s’utilise directement avec <code>labelled::</code>)&nbsp;:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">labelled</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/labelled/man/var_label.html">var_label</a></span><span class="op">(</span><span class="va">eleves</span><span class="op">$</span><span class="va">qe6a_16</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "Est-ce qu'il t'arrive d'avoir faim en classe ?"</span></span>
+<span><span class="fu">labelled</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/labelled/man/val_labels.html">val_labels</a></span><span class="op">(</span><span class="va">eleves</span><span class="op">$</span><span class="va">qe6a_16</span><span class="op">)</span></span>
+<span><span class="co">#&gt;                          Toujours Souvent (3 ou 4 fois par semaine) </span></span>
+<span><span class="co">#&gt;                                 1                                 2 </span></span>
+<span><span class="co">#&gt;  Parfois (1 à 2 fois par semaine)                            Jamais </span></span>
+<span><span class="co">#&gt;                                 3                                 4 </span></span>
+<span><span class="co">#&gt;                  Réponse invalide                       Non réponse </span></span>
+<span><span class="co">#&gt;                                 6                                 9</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code><a href="https://rdrr.io/pkg/labelled/man/look_for.html">labelled::look_for()</a></code> cherche un mot dans les étiquettes, comme on cherche dans le dictionnaire&nbsp;:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">labelled</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/labelled/man/look_for.html">look_for</a></span><span class="op">(</span><span class="va">eleves</span>, <span class="st">"manuel"</span><span class="op">)</span></span>
+<span><span class="co">#&gt;  pos variable label                   col_type missing values              </span></span>
+<span><span class="co">#&gt;  35  qe6a_33  As-tu un manuel de lec~ dbl+lbl  0       [1] Oui             </span></span>
+<span><span class="co">#&gt;                                                        [2] Non             </span></span>
+<span><span class="co">#&gt;                                                        [6] Réponse invalide</span></span>
+<span><span class="co">#&gt;                                                        [9] Non réponse     </span></span>
+<span><span class="co">#&gt;  37  qe6a_35  As-tu un manuel de mat~ dbl+lbl  0       [1] Oui             </span></span>
+<span><span class="co">#&gt;                                                        [2] Non             </span></span>
+<span><span class="co">#&gt;                                                        [6] Réponse invalide</span></span>
+<span><span class="co">#&gt;                                                        [9] Non réponse     </span></span>
+<span><span class="co">#&gt;  85  qep_24   Disposez-vous d'un man~ dbl+lbl  0       [1] Oui             </span></span>
+<span><span class="co">#&gt;                                                        [2] Non             </span></span>
+<span><span class="co">#&gt;                                                        [6] Réponse invalide</span></span>
+<span><span class="co">#&gt;                                                        [9] Non réponse</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Pour obtenir un <strong>dictionnaire</strong> de la base, très utile pour rédiger une annexe technique&nbsp;:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">dico</span> <span class="op">&lt;-</span> <span class="fu">labelled</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/labelled/man/look_for.html">generate_dictionary</a></span><span class="op">(</span><span class="va">eleves</span><span class="op">)</span></span>
+<span><span class="va">dico</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html">select</a></span><span class="op">(</span><span class="va">variable</span>, <span class="va">label</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="va">variable</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"qe6a_06"</span>, <span class="st">"qe6a_07_1"</span>, <span class="st">"qe6a_33"</span>, <span class="st">"qep_14"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 4 × 2</span></span>
+<span><span class="co">#&gt;   variable  label                                                           </span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;     &lt;chr&gt;                                                           </span></span>
+<span><span class="co">#&gt; 1 qe6a_06   As-tu fait le pré-primaire (école maternelle, jardin d'enfants.…</span></span>
+<span><span class="co">#&gt; 2 qe6a_07_1 Type de pré-primaire fréquenté : École maternelle publique ou c…</span></span>
+<span><span class="co">#&gt; 3 qe6a_33   As-tu un manuel de lecture ou de français en classe ?           </span></span>
+<span><span class="co">#&gt; 4 qep_14    Quel est votre statut actuel ?</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Le dictionnaire officiel reste la référence
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Le dictionnaire des variables PASEC2024 donne, pour chacune des quelque 1&nbsp;000 variables de fin de primaire, son libellé, sa nature, ses modalités, ses codes réservés et ses bornes. Les questionnaires indiquent les filtres («&nbsp;Si oui, …&nbsp;»). Ayez-les toujours ouverts à côté de vos scripts.</p>
+</div>
+</div>
+</section><section id="codes-réservés-et-questions-filtrées" class="level2" data-number="3.5"><h2 data-number="3.5" class="anchored" data-anchor-id="codes-réservés-et-questions-filtrées">
+<span class="header-section-number">3.5</span> Codes réservés et questions filtrées</h2>
+<p>D’après le dictionnaire, chaque question a deux codes réservés, dont la longueur suit celle des modalités&nbsp;:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead><tr class="header">
+<th>Code</th>
+<th>Signification</th>
+<th>Que faire&nbsp;?</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>6, 96, 996</td>
+<td>
+<strong>Réponse invalide</strong>&nbsp;: deux cases cochées, réponse illisible</td>
+<td><code>NA</code></td>
+</tr>
+<tr class="even">
+<td>9, 99, 999</td>
+<td>
+<strong>Non-réponse</strong>&nbsp;: l’élève devait répondre et ne l’a pas fait</td>
+<td><code>NA</code></td>
+</tr>
+<tr class="odd">
+<td>case vide</td>
+<td>
+<strong>Non concerné</strong>&nbsp;: question filtrée («&nbsp;Si oui, …&nbsp;»)</td>
+<td>
+<code>NA</code>, ou une valeur déduite du filtre</td>
+</tr>
+</tbody>
+</table>
+<p>Exemple&nbsp;: la question qe6a_34 («&nbsp;Si oui, peux-tu le ramener le soir à la maison&nbsp;?&nbsp;») n’est posée qu’aux élèves qui ont un manuel (qe6a_33 = 1).</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/count.html">count</a></span><span class="op">(</span><span class="va">eleves</span>, <span class="va">qe6a_33</span>, <span class="va">qe6a_34</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 5 × 3</span></span>
+<span><span class="co">#&gt;   qe6a_33              qe6a_34       n</span></span>
+<span><span class="co">#&gt;   &lt;dbl+lbl&gt;            &lt;dbl+lbl&gt; &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1 1 [Oui]               1 [Oui]    887</span></span>
+<span><span class="co">#&gt; 2 1 [Oui]               2 [Non]   1138</span></span>
+<span><span class="co">#&gt; 3 2 [Non]              NA         1476</span></span>
+<span><span class="co">#&gt; 4 6 [Réponse invalide] NA           18</span></span>
+<span><span class="co">#&gt; 5 9 [Non réponse]      NA           81</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Ce tableau croisé est un <strong>contrôle de cohérence</strong>&nbsp;: tous les élèves sans manuel (qe6a_33 = 2) ont une case vide à qe6a_34, et tous ceux qui ont un manuel ont une réponse. Les élèves dont la réponse à qe6a_33 est invalide (6) ou absente (9) ont aussi une case vide&nbsp;: on ne sait pas s’ils pouvaient emporter un manuel.</p>
+</section><section id="tris-à-plat-et-tris-croisés" class="level2" data-number="3.6"><h2 data-number="3.6" class="anchored" data-anchor-id="tris-à-plat-et-tris-croisés">
+<span class="header-section-number">3.6</span> Tris à plat et tris croisés</h2>
+<p><code><a href="https://rdrr.io/pkg/dplyr/man/count.html">dplyr::count()</a></code> compte les effectifs de chaque modalité. <code><a href="https://rdrr.io/pkg/forcats/man/as_factor.html">haven::as_factor()</a></code> remplace les codes par leurs libellés, pour un affichage lisible&nbsp;:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/count.html">count</a></span><span class="op">(</span><span class="va">PAYS</span>, sexe <span class="op">=</span> <span class="fu">haven</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/forcats/man/as_factor.html">as_factor</a></span><span class="op">(</span><span class="va">qe6a_03</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 6 × 3</span></span>
+<span><span class="co">#&gt;   PAYS   sexe       n</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;  &lt;fct&gt;  &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1 Pays A Garçon   600</span></span>
+<span><span class="co">#&gt; 2 Pays A Fille    600</span></span>
+<span><span class="co">#&gt; 3 Pays B Garçon   584</span></span>
+<span><span class="co">#&gt; 4 Pays B Fille    616</span></span>
+<span><span class="co">#&gt; 5 Pays C Garçon   612</span></span>
+<span><span class="co">#&gt; 6 Pays C Fille    588</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Pour les variables numériques, <code><a href="https://rdrr.io/r/base/summary.html">summary()</a></code> donne les quartiles, la moyenne et les extrêmes&nbsp;:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">eleves</span><span class="op">$</span><span class="va">LECT_PV1</span><span class="op">)</span></span>
+<span><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. </span></span>
+<span><span class="co">#&gt;   176.0   438.1   506.8   506.4   573.0   848.9</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="fu">haven</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/haven/man/zap_labels.html">zap_labels</a></span><span class="op">(</span><span class="va">eleves</span><span class="op">$</span><span class="va">qe6a_02</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. </span></span>
+<span><span class="co">#&gt;   11.00   11.00   12.00   12.06   13.00   14.00</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Les âges vont de 11 à 14 ans&nbsp;: pas de code 96 ni 99 dans cette variable. Vérifiez-le toujours, car un 99 isolé suffit à fausser une moyenne.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Ces chiffres ne sont pas encore des estimations
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Les effectifs et moyennes de ce chapitre décrivent <strong>l’échantillon</strong>, pas la population des élèves. L’échantillon PASEC n’est pas tiré au hasard simple&nbsp;: certaines écoles sont sur-représentées. Pour estimer une proportion dans la population, il faut <strong>pondérer</strong> (chapitre 7). Et un score ne se calcule jamais sur la seule <code>LECT_PV1</code>&nbsp;: il faut combiner les cinq valeurs plausibles (chapitre 8).</p>
+</div>
+</div>
+</section><section id="à-retenir" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="à-retenir">À retenir</h2>
+<ul>
+<li>Un fichier par niveau&nbsp;: élève, parents, enseignant et directeur sur la même ligne&nbsp;; scores, indices et poids à la fin.</li>
+<li>
+<code><a href="https://rdrr.io/pkg/haven/man/read_dta.html">haven::read_dta()</a></code> importe&nbsp;; <code><a href="https://rdrr.io/pkg/labelled/man/var_label.html">labelled::var_label()</a></code>, <code><a href="https://rdrr.io/pkg/labelled/man/val_labels.html">labelled::val_labels()</a></code> et <code><a href="https://rdrr.io/pkg/labelled/man/look_for.html">labelled::look_for()</a></code> lisent les étiquettes&nbsp;; <code><a href="https://rdrr.io/pkg/forcats/man/as_factor.html">haven::as_factor()</a></code> les affiche.</li>
+<li>Codes 6 (réponse invalide) et 9 (non-réponse), cases vides des questions filtrées&nbsp;: repérez-les dès l’exploration.</li>
+<li>Une école = <code>ID_PAYS</code> + <code>ID_ECOLE</code>&nbsp;; un élève = <code>ID_TOT</code>.</li>
+</ul></section><section id="exercices" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="exercices">Exercices</h2>
+<div class="exercice">
+<p><strong>Exercice 3.1 (Essentiel).</strong> Construisez une table des écoles (une ligne par école) avec <code><a href="https://rdrr.io/pkg/dplyr/man/distinct.html">dplyr::distinct()</a></code>. Combien d’écoles contient-elle&nbsp;? Quelles sont l’étiquette et les modalités de <code>qde_19</code>&nbsp;? Comptez les écoles par localisation, avec les libellés.</p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Corrigé 3.1
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ecoles</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/distinct.html">distinct</a></span><span class="op">(</span><span class="va">ID_PAYS</span>, <span class="va">ID_ECOLE</span>, .keep_all <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">ecoles</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 180</span></span>
+<span><span class="fu">labelled</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/labelled/man/var_label.html">var_label</a></span><span class="op">(</span><span class="va">ecoles</span><span class="op">$</span><span class="va">qde_19</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "Votre école est située dans... ?"</span></span>
+<span><span class="fu">labelled</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/labelled/man/val_labels.html">val_labels</a></span><span class="op">(</span><span class="va">ecoles</span><span class="op">$</span><span class="va">qde_19</span><span class="op">)</span></span>
+<span><span class="co">#&gt;                                                          Une ville </span></span>
+<span><span class="co">#&gt;                                                                  1 </span></span>
+<span><span class="co">#&gt;                                       Une banlieue de grande ville </span></span>
+<span><span class="co">#&gt;                                                                  2 </span></span>
+<span><span class="co">#&gt;              Un grand village (plusieurs centaines de concessions) </span></span>
+<span><span class="co">#&gt;                                                                  3 </span></span>
+<span><span class="co">#&gt; Un petit village (plusieurs dizaines de concessions ou campements) </span></span>
+<span><span class="co">#&gt;                                                                  4 </span></span>
+<span><span class="co">#&gt;                                                   Réponse invalide </span></span>
+<span><span class="co">#&gt;                                                                  6 </span></span>
+<span><span class="co">#&gt;                                                        Non réponse </span></span>
+<span><span class="co">#&gt;                                                                  9</span></span>
+<span><span class="va">ecoles</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/count.html">count</a></span><span class="op">(</span>localisation <span class="op">=</span> <span class="fu">haven</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/forcats/man/as_factor.html">as_factor</a></span><span class="op">(</span><span class="va">qde_19</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 4 × 2</span></span>
+<span><span class="co">#&gt;   localisation                                                           n</span></span>
+<span><span class="co">#&gt;   &lt;fct&gt;                                                              &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1 Une ville                                                             60</span></span>
+<span><span class="co">#&gt; 2 Une banlieue de grande ville                                          42</span></span>
+<span><span class="co">#&gt; 3 Un grand village (plusieurs centaines de concessions)                 27</span></span>
+<span><span class="co">#&gt; 4 Un petit village (plusieurs dizaines de concessions ou campements)    51</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>dplyr::distinct(..., .keep_all = TRUE)</code> garde la première ligne de chaque école&nbsp;: les variables du directeur (<code>qde_</code>) sont identiques pour tous ses élèves.</p>
+</div>
+</div>
+</div>
+<div class="exercice">
+<p><strong>Exercice 3.2 (Essentiel).</strong> La question qe6a_07_1 («&nbsp;École maternelle publique&nbsp;») n’est posée qu’aux élèves qui ont fait le pré-primaire (qe6a_06 = 1). Vérifiez avec un tri croisé que le filtre est respecté.</p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Corrigé 3.2
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/count.html">count</a></span><span class="op">(</span><span class="va">qe6a_06</span>, <span class="va">qe6a_07_1</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 5 × 3</span></span>
+<span><span class="co">#&gt;   qe6a_06              qe6a_07_1     n</span></span>
+<span><span class="co">#&gt;   &lt;dbl+lbl&gt;            &lt;dbl+lbl&gt; &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1 1 [Oui]               1 [Oui]    503</span></span>
+<span><span class="co">#&gt; 2 1 [Oui]               2 [Non]    675</span></span>
+<span><span class="co">#&gt; 3 2 [Non]              NA         2284</span></span>
+<span><span class="co">#&gt; 4 6 [Réponse invalide] NA           29</span></span>
+<span><span class="co">#&gt; 5 9 [Non réponse]      NA          109</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Tous les élèves avec qe6a_06 = 2 (non), 6 ou 9 ont une case vide à qe6a_07_1&nbsp;; tous ceux qui ont fait le pré-primaire ont une réponse&nbsp;: le filtre est respecté. Une ligne «&nbsp;qe6a_06 = 2 et qe6a_07_1 = 1&nbsp;» serait une incohérence à signaler dans le rapport de contrôle de qualité.</p>
+</div>
+</div>
+</div>
+<div class="exercice">
+<p><strong>Exercice 3.3 (Avancé).</strong> Produisez le dictionnaire de toutes les variables <code>qep_</code> et enregistrez-le dans <code>sorties/dictionnaire_enseignant.csv</code>. Quelles variables utilisent les codes réservés à deux chiffres (96 et 99)&nbsp;? Lesquelles n’ont aucun code réservé, et pourquoi&nbsp;?</p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Corrigé 3.3
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ens</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html">select</a></span><span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/tidyselect/man/starts_with.html">starts_with</a></span><span class="op">(</span><span class="st">"qep_"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">dico_ens</span> <span class="op">&lt;-</span> <span class="fu">labelled</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/labelled/man/look_for.html">generate_dictionary</a></span><span class="op">(</span><span class="va">ens</span><span class="op">)</span></span>
+<span><span class="co"># write.csv2(dico_ens |&gt; convert_list_columns_to_character(), "sorties/dictionnaire_enseignant.csv")</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">ens</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html">vapply</a></span><span class="op">(</span><span class="va">ens</span>, \<span class="op">(</span><span class="va">v</span><span class="op">)</span> <span class="fl">99</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu">labelled</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/labelled/man/val_labels.html">val_labels</a></span><span class="op">(</span><span class="va">v</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/logical.html">logical</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="co">#&gt; [1] "qep_05" "qep_14"</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">ens</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html">vapply</a></span><span class="op">(</span><span class="va">ens</span>, \<span class="op">(</span><span class="va">v</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/NULL.html">is.null</a></span><span class="op">(</span><span class="fu">labelled</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/labelled/man/val_labels.html">val_labels</a></span><span class="op">(</span><span class="va">v</span><span class="op">)</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/logical.html">logical</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="co">#&gt; [1] "qep_02"  "qep_10"  "qep_11"  "qep_15"  "qep_23a" "qep_23b"</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>qep_05</code> (durée de formation) et <code>qep_14</code> (statut) ont plus de cinq modalités&nbsp;: leurs codes réservés sont 96 et 99. Les variables numériques (âge, années d’ancienneté, absences, effectifs) n’ont pas de code réservé&nbsp;: 6 ou 9 ans d’ancienneté sont de vraies valeurs. <code><a href="https://rdrr.io/r/utils/write.table.html">utils::write.csv2()</a></code> écrit un CSV avec point-virgule et virgule décimale, qu’Excel en français ouvre directement.</p>
+</div>
+</div>
+</div>
+
+
+</section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><nav class="page-navigation"><div class="nav-page nav-page-previous">
+      <a href="./02-premiers-pas.html" class="pagination-link" aria-label="Premiers pas avec R">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Premiers pas avec R</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./04-transformer.html" class="pagination-link" aria-label="Transformer les données avec dplyr">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Transformer les données avec dplyr</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer"><div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Consortium pour la recherche économique et sociale (CRES) · Atelier régional PASEC2024</p>
+</div>   
+    <div class="nav-footer-center">
+<p><img src="_commun/logo-cres.svg" class="img-fluid" alt="Logo du CRES"><img src="_commun/logo-confemen-pasec.png" class="img-fluid" alt="Logo de la CONFEMEN et du PASEC"><img src="_commun/logo-gates.png" class="img-fluid" alt="Logo de la Fondation Gates"></p>
+</div>
+    <div class="nav-footer-right">
+<p>Données simulées&nbsp;: pas de résultats officiels</p>
+</div>
+  </div>
+</footer>
+
+
+</body></html>
