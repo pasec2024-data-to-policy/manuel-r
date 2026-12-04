@@ -74,7 +74,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-77d3c0c4ef008ad3e5064a106532da30.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-0a09f418fb2590325d2305c4f1b033f9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/bootstrap/bootstrap-0a09f418fb2590325d2305c4f1b033f9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -503,24 +506,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section><section id="les-quatre-zones-de-rstudio" class="level2" data-number="1.3"><h2 data-number="1.3" class="anchored" data-anchor-id="les-quatre-zones-de-rstudio">
 <span class="header-section-number">1.3</span> Les quatre zones de RStudio</h2>
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure"><p><img src="01-installer_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Les quatre zones de RStudio : éditeur en haut à gauche, console en bas à gauche, environnement en haut à droite, fichiers et graphiques en bas à droite" width="672"></p>
-</figure>
+<div id="fig-rstudio-zones" class="lightbox quarto-float quarto-figure quarto-figure-center anchored" alt="Capture d'écran de RStudio. En haut à gauche, l'éditeur affiche le script 02_analyser.R ; en bas à gauche, la console affiche le tableau des scores moyens par pays ; en haut à droite, l'onglet Environment liste les objets eleves, moyennes, plan et seuil ; en bas à droite, l'onglet Plots montre un graphique en barres du pourcentage d'élèves au-dessus du seuil par pays.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-rstudio-zones-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="images/rstudio/rstudio-zones.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1.1: RStudio avec le script d’analyse de l’atelier (données simulées)&nbsp;: les quatre zones"><img src="images/rstudio/rstudio-zones.png" class="img-fluid figure-img" alt="Capture d'écran de RStudio. En haut à gauche, l'éditeur affiche le script 02_analyser.R ; en bas à gauche, la console affiche le tableau des scores moyens par pays ; en haut à droite, l'onglet Environment liste les objets eleves, moyennes, plan et seuil ; en bas à droite, l'onglet Plots montre un graphique en barres du pourcentage d'élèves au-dessus du seuil par pays."></a>
 </div>
-</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rstudio-zones-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.1: RStudio avec le script d’analyse de l’atelier (données simulées)&nbsp;: les quatre zones
+</figcaption></figure>
 </div>
 <ol type="1">
 <li>
-<strong>L’éditeur de scripts</strong> (en haut à gauche)&nbsp;: vous y écrivez votre code et l’enregistrez dans un fichier <code>.R</code> ou <code>.qmd</code>. C’est là que l’on travaille.</li>
+<strong>L’éditeur de scripts</strong> (en haut à gauche)&nbsp;: vous y écrivez votre code et l’enregistrez dans un fichier <code>.R</code> ou <code>.qmd</code>. C’est là que l’on travaille. Le bouton <strong>Run</strong> (ou <code>Ctrl + Entrée</code>) exécute la ligne courante ou la sélection&nbsp;; <strong>Source</strong> exécute tout le script.</li>
 <li>
-<strong>La console</strong> (en bas à gauche)&nbsp;: R y exécute le code. <code>Ctrl + Entrée</code> envoie la ligne courante (ou la sélection) de l’éditeur vers la console.</li>
+<strong>La console</strong> (en bas à gauche)&nbsp;: R y exécute le code et affiche les résultats. Le signe <code>&gt;</code> indique que R attend une commande&nbsp;; le signe <code>+</code> qu’une commande n’est pas terminée (une parenthèse ou un guillemet manque&nbsp;: <code>Échap</code> pour en sortir).</li>
 <li>
-<strong>L’environnement</strong> (en haut à droite)&nbsp;: la liste des objets en mémoire.</li>
+<strong>L’environnement</strong> (en haut à droite)&nbsp;: la liste des objets en mémoire. Un clic sur l’icône de tableau à droite d’une base l’ouvre dans le visualiseur (<a href="03-importer-explorer.html#fig-rstudio-view" class="quarto-xref">Figure&nbsp;<span>3.1</span></a>).</li>
 <li>
-<strong>Fichiers, graphiques, packages, aide</strong> (en bas à droite).</li>
+<strong>Fichiers, graphiques, packages, aide</strong> (en bas à droite)&nbsp;: l’onglet <em>Plots</em> affiche le dernier graphique&nbsp;; <em>Export</em> l’enregistre.</li>
 </ol>
+<p>Sur la capture, le script a été exécuté ligne par ligne&nbsp;: chaque commande apparaît dans la console, chaque objet créé dans l’environnement, et le graphique dans l’onglet <em>Plots</em>.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -539,6 +543,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>décochez <strong>Restore .RData into workspace at startup</strong>&nbsp;;</li>
 <li>choisissez <strong>Never</strong> pour <em>Save workspace to .RData on exit</em>.</li>
 </ul>
+<div id="fig-rstudio-options" class="lightbox quarto-float quarto-figure quarto-figure-center anchored" alt="Capture d'écran de la fenêtre Options de RStudio, rubrique General. Dans la partie Workspace, la case Restore .RData into workspace at startup est décochée et Save workspace to .RData on exit vaut Never.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-rstudio-options-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="images/rstudio/rstudio-options.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;1.2: Tools > Global Options > General&nbsp;: les deux réglages de l’espace de travail (repère 1)"><img src="images/rstudio/rstudio-options.png" class="img-fluid figure-img" style="width:70.0%" alt="Capture d'écran de la fenêtre Options de RStudio, rubrique General. Dans la partie Workspace, la case Restore .RData into workspace at startup est décochée et Save workspace to .RData on exit vaut Never."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rstudio-options-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.2: <em>Tools &gt; Global Options &gt; General</em>&nbsp;: les deux réglages de l’espace de travail (repère 1)
+</figcaption></figure>
+</div>
 <p>Ainsi, chaque session commence vide, et votre analyse ne dépend que de votre script.</p>
 </section><section id="installer-les-packages-de-latelier" class="level2" data-number="1.4"><h2 data-number="1.4" class="anchored" data-anchor-id="installer-les-packages-de-latelier">
 <span class="header-section-number">1.4</span> Installer les packages de l’atelier</h2>
@@ -594,6 +606,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 ├── scripts/         # 01_preparer.R, 02_analyser.R, 03_graphiques.R...
 ├── sorties/         # tableaux, graphiques, fichiers produits par les scripts
 └── note.qmd         # la note de politique, qui lit les sorties</code></pre>
+<div id="fig-rstudio-projet" class="lightbox quarto-float quarto-figure quarto-figure-center anchored" alt="Capture d'écran de RStudio avec le projet atelier-pasec ouvert. En haut à droite, le nom du projet ; dans l'onglet Files, les dossiers data, R, scripts, sorties et les fichiers atelier-pasec.Rproj et note.qmd ; dans la console, getwd() renvoie C:/atelier-pasec.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-rstudio-projet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="images/rstudio/rstudio-projet.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;1.3: Le projet atelier-pasec ouvert dans RStudio"><img src="images/rstudio/rstudio-projet.png" class="img-fluid figure-img" alt="Capture d'écran de RStudio avec le projet atelier-pasec ouvert. En haut à droite, le nom du projet ; dans l'onglet Files, les dossiers data, R, scripts, sorties et les fichiers atelier-pasec.Rproj et note.qmd ; dans la console, getwd() renvoie C:/atelier-pasec."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rstudio-projet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.3: Le projet <code>atelier-pasec</code> ouvert dans RStudio
+</figcaption></figure>
+</div>
+<p>Trois signes montrent que vous travaillez bien dans le projet&nbsp;: son nom en haut à droite (repère 1)&nbsp;; l’onglet <em>Files</em>, qui affiche le dossier du projet (repère 2)&nbsp;; <code><a href="https://rdrr.io/r/base/getwd.html">getwd()</a></code>, qui renvoie ce dossier (repère 3). Si vous lisez <em>Project: (None)</em> en haut à droite, ouvrez le projet par <em>File &gt; Open Project</em> ou en double-cliquant sur le fichier <code>.Rproj</code>.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1107,7 +1128,38 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Données simulées&nbsp;: pas de résultats officiels</p>
 </div>
   </div>
-</footer>
+</footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 </body></html>

@@ -44,6 +44,9 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-0a09f418fb2590325d2305c4f1b033f9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -350,9 +353,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Sur cette page</h2>
    
   <ul>
-  <li><a href="#messages-derreur" id="toc-messages-derreur" class="nav-link active" data-scroll-target="#messages-derreur"><span class="header-section-number">B.1</span> Messages d’erreur</a></li>
-  <li><a href="#erreurs-silencieuses" id="toc-erreurs-silencieuses" class="nav-link" data-scroll-target="#erreurs-silencieuses"><span class="header-section-number">B.2</span> Erreurs silencieuses</a></li>
-  <li><a href="#problèmes-dinstallation" id="toc-problèmes-dinstallation" class="nav-link" data-scroll-target="#problèmes-dinstallation"><span class="header-section-number">B.3</span> Problèmes d’installation</a></li>
+  <li><a href="#lire-un-message-derreur" id="toc-lire-un-message-derreur" class="nav-link active" data-scroll-target="#lire-un-message-derreur"><span class="header-section-number">B.1</span> Lire un message d’erreur</a></li>
+  <li><a href="#messages-derreur" id="toc-messages-derreur" class="nav-link" data-scroll-target="#messages-derreur"><span class="header-section-number">B.2</span> Messages d’erreur</a></li>
+  <li><a href="#erreurs-silencieuses" id="toc-erreurs-silencieuses" class="nav-link" data-scroll-target="#erreurs-silencieuses"><span class="header-section-number">B.3</span> Erreurs silencieuses</a></li>
+  <li><a href="#problèmes-dinstallation" id="toc-problèmes-dinstallation" class="nav-link" data-scroll-target="#problèmes-dinstallation"><span class="header-section-number">B.4</span> Problèmes d’installation</a></li>
   </ul>
 </nav>
     </div>
@@ -378,8 +382,28 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="messages-derreur" class="level2" data-number="B.1">
-<h2 data-number="B.1" class="anchored" data-anchor-id="messages-derreur"><span class="header-section-number">B.1</span> Messages d’erreur</h2>
+<section id="lire-un-message-derreur" class="level2" data-number="B.1">
+<h2 data-number="B.1" class="anchored" data-anchor-id="lire-un-message-derreur"><span class="header-section-number">B.1</span> Lire un message d’erreur</h2>
+<div id="fig-rstudio-erreur" class="lightbox quarto-float quarto-figure quarto-figure-center anchored" alt="Capture d'écran de la console de RStudio. La commande nrow(eleve) renvoie Error: object 'eleve' not found. La commande qui filtre le pays A avec un seul signe égal renvoie une erreur de dplyr::filter() qui explique que = a été utilisé au lieu de == et propose la bonne écriture.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rstudio-erreur-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="images/rstudio/rstudio-erreur.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;B.1: Deux erreurs dans la console de RStudio (données simulées)"><img src="images/rstudio/rstudio-erreur.png" class="img-fluid figure-img" alt="Capture d'écran de la console de RStudio. La commande nrow(eleve) renvoie Error: object 'eleve' not found. La commande qui filtre le pays A avec un seul signe égal renvoie une erreur de dplyr::filter() qui explique que = a été utilisé au lieu de == et propose la bonne écriture."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rstudio-erreur-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;B.1: Deux erreurs dans la console de RStudio (données simulées)
+</figcaption>
+</figure>
+</div>
+<p>Un message d’erreur se lit en trois temps&nbsp;:</p>
+<ol type="1">
+<li><strong>Quelle commande&nbsp;?</strong> La ligne précédée de <code>&gt;</code> juste au-dessus du message. Ici, <code>nrow(eleve)</code>&nbsp;: l’objet s’appelle <code>eleves</code>, avec un <em>s</em>.</li>
+<li><strong>Quelle fonction&nbsp;?</strong> <code>Error in dplyr::filter()</code>&nbsp;: l’erreur vient de cette fonction, pas forcément de vos données.</li>
+<li><strong>Que propose R&nbsp;?</strong> Les lignes marquées <code>i</code> donnent souvent la solution&nbsp;: ici, <code>Did you mean PAYS == "Pays A"?</code>.</li>
+</ol>
+<p>Si le message reste obscur, copiez-le tel quel dans un moteur de recherche ou un assistant d’IA (chapitre 15), <strong>sans les données</strong>.</p>
+</section>
+<section id="messages-derreur" class="level2" data-number="B.2">
+<h2 data-number="B.2" class="anchored" data-anchor-id="messages-derreur"><span class="header-section-number">B.2</span> Messages d’erreur</h2>
 <p>Les messages de R sont souvent en anglais. Voici les plus fréquents, leur sens et la solution.</p>
 <table class="caption-top table">
 <colgroup>
@@ -397,8 +421,8 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td><code>could not find function "svymean"</code></td>
-<td>La fonction vient d’un package non chargé</td>
-<td><code>library(survey)</code> en haut du script</td>
+<td>La fonction est appelée sans son package, ou le package n’est pas installé</td>
+<td>Écrire <code>survey::svymean()</code>&nbsp;; si l’erreur devient <code>there is no package called 'survey'</code>, installer le package</td>
 </tr>
 <tr class="even">
 <td><code>there is no package called 'srvyr'</code></td>
@@ -453,8 +477,8 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 </section>
-<section id="erreurs-silencieuses" class="level2" data-number="B.2">
-<h2 data-number="B.2" class="anchored" data-anchor-id="erreurs-silencieuses"><span class="header-section-number">B.2</span> Erreurs silencieuses</h2>
+<section id="erreurs-silencieuses" class="level2" data-number="B.3">
+<h2 data-number="B.3" class="anchored" data-anchor-id="erreurs-silencieuses"><span class="header-section-number">B.3</span> Erreurs silencieuses</h2>
 <p>Elles ne produisent <strong>aucun message</strong>, mais faussent les résultats. Ce sont les plus dangereuses.</p>
 <table class="caption-top table">
 <colgroup>
@@ -528,8 +552,8 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 </section>
-<section id="problèmes-dinstallation" class="level2" data-number="B.3">
-<h2 data-number="B.3" class="anchored" data-anchor-id="problèmes-dinstallation"><span class="header-section-number">B.3</span> Problèmes d’installation</h2>
+<section id="problèmes-dinstallation" class="level2" data-number="B.4">
+<h2 data-number="B.4" class="anchored" data-anchor-id="problèmes-dinstallation"><span class="header-section-number">B.4</span> Problèmes d’installation</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -995,6 +1019,38 @@ ul.task-list li input[type="checkbox"] {
 </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

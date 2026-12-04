@@ -74,7 +74,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-77d3c0c4ef008ad3e5064a106532da30.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-0a09f418fb2590325d2305c4f1b033f9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/bootstrap/bootstrap-0a09f418fb2590325d2305c4f1b033f9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
@@ -536,7 +539,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span><span class="co">#&gt; $ LECT_PV1  &lt;dbl&gt; 391.43, 411.41, 382.10, 423.12, 528.28, 401.89, 477.50, …</span></span>
 <span><span class="co">#&gt; $ SES       &lt;dbl&gt; 44.07, 53.29, 51.20, 58.94, 70.61, 53.79, 56.12, 60.17, …</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Dans RStudio, <code>utils::View(eleves)</code> ouvre la base comme un tableur, avec les étiquettes sous le nom des colonnes.</p>
+<p>Dans RStudio, <code>View(eleves)</code> ouvre la base comme un tableur, dans un onglet de l’éditeur, avec l’étiquette de chaque question sous le nom de sa colonne (repère 1). On obtient le même résultat en cliquant sur l’icône de tableau à droite de la base, dans l’onglet <em>Environment</em>.</p>
+<div id="fig-rstudio-view" class="lightbox quarto-float quarto-figure quarto-figure-center anchored" alt="Capture d'écran de RStudio. Un onglet apercu affiche la base comme un tableur ; sous les noms de colonnes qe6a_02, qe6a_03 et qe6a_16 figurent les questions : Quel âge as-tu ?, Es-tu ?, Est-ce qu'il t'arrive d'avoir faim en classe ?. La console montre la commande View(apercu).">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-rstudio-view-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="images/rstudio/rstudio-view.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;3.1: Le visualiseur de données de RStudio, ouvert par View(apercu) (données simulées)"><img src="images/rstudio/rstudio-view.png" class="img-fluid figure-img" alt="Capture d'écran de RStudio. Un onglet apercu affiche la base comme un tableur ; sous les noms de colonnes qe6a_02, qe6a_03 et qe6a_16 figurent les questions : Quel âge as-tu ?, Es-tu ?, Est-ce qu'il t'arrive d'avoir faim en classe ?. La console montre la commande View(apercu)."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rstudio-view-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.1: Le visualiseur de données de RStudio, ouvert par <code>View(apercu)</code> (données simulées)
+</figcaption></figure>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span><code><a href="https://rdrr.io/r/utils/View.html">View()</a></code> s’écrit sans préfixe
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code><a href="https://rdrr.io/r/utils/View.html">View()</a></code> est une fonction de <strong>RStudio</strong>&nbsp;: c’est l’exception à la règle <code>package::fonction()</code>. <code><a href="https://rdrr.io/r/utils/View.html">utils::View()</a></code> appellerait la version de base de R, qui ouvre une fenêtre séparée, sans les étiquettes. Avec une base de 250 colonnes, sélectionnez d’abord les variables utiles (<code><a href="https://rdrr.io/pkg/dplyr/man/select.html">dplyr::select()</a></code>), comme sur la capture. <code><a href="https://rdrr.io/r/utils/View.html">View()</a></code> sert à regarder&nbsp;: ne la laissez pas dans un script que d’autres exécuteront.</p>
+</div>
+</div>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -730,7 +754,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Exercice 3.1 (Essentiel).</strong> Construisez une table des écoles (une ligne par école) avec <code><a href="https://rdrr.io/pkg/dplyr/man/distinct.html">dplyr::distinct()</a></code>. Combien d’écoles contient-elle&nbsp;? Quelles sont l’étiquette et les modalités de <code>qde_19</code>&nbsp;? Comptez les écoles par localisation, avec les libellés.</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -739,7 +763,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ecoles</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/distinct.html">distinct</a></span><span class="op">(</span><span class="va">ID_PAYS</span>, <span class="va">ID_ECOLE</span>, .keep_all <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
@@ -777,7 +801,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Exercice 3.2 (Essentiel).</strong> La question qe6a_07_1 («&nbsp;École maternelle publique&nbsp;») n’est posée qu’aux élèves qui ont fait le pré-primaire (qe6a_06 = 1). Vérifiez avec un tri croisé que le filtre est respecté.</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -786,7 +810,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/count.html">count</a></span><span class="op">(</span><span class="va">qe6a_06</span>, <span class="va">qe6a_07_1</span><span class="op">)</span></span>
@@ -807,7 +831,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Exercice 3.3 (Avancé).</strong> Produisez le dictionnaire de toutes les variables <code>qep_</code> et enregistrez-le dans <code>sorties/dictionnaire_enseignant.csv</code>. Quelles variables utilisent les codes réservés à deux chiffres (96 et 99)&nbsp;? Lesquelles n’ont aucun code réservé, et pourquoi&nbsp;?</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -816,7 +840,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ens</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html">select</a></span><span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/tidyselect/man/starts_with.html">starts_with</a></span><span class="op">(</span><span class="st">"qep_"</span><span class="op">)</span><span class="op">)</span></span>
@@ -1255,7 +1279,38 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Données simulées&nbsp;: pas de résultats officiels</p>
 </div>
   </div>
-</footer>
+</footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 </body></html>
