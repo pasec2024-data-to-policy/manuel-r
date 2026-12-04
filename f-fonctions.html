@@ -387,10 +387,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#lire-et-préparer" id="toc-lire-et-préparer" class="nav-link active" data-scroll-target="#lire-et-préparer"><span class="header-section-number">F.1</span> Lire et préparer</a></li>
   <li><a href="#estimer" id="toc-estimer" class="nav-link" data-scroll-target="#estimer"><span class="header-section-number">F.2</span> Estimer</a></li>
-  <li><a href="#comparer" id="toc-comparer" class="nav-link" data-scroll-target="#comparer"><span class="header-section-number">F.3</span> Comparer</a></li>
-  <li><a href="#contrôler-la-qualité" id="toc-contrôler-la-qualité" class="nav-link" data-scroll-target="#contrôler-la-qualité"><span class="header-section-number">F.4</span> Contrôler la qualité</a></li>
-  <li><a href="#mettre-en-forme" id="toc-mettre-en-forme" class="nav-link" data-scroll-target="#mettre-en-forme"><span class="header-section-number">F.5</span> Mettre en forme</a></li>
-  <li><a href="#publier-sur-les-16-pays" id="toc-publier-sur-les-16-pays" class="nav-link" data-scroll-target="#publier-sur-les-16-pays"><span class="header-section-number">F.6</span> Publier sur les 16 pays</a></li>
+  <li><a href="#méthodes-des-manuels-pasec-rpasec_methodes.r" id="toc-méthodes-des-manuels-pasec-rpasec_methodes.r" class="nav-link" data-scroll-target="#méthodes-des-manuels-pasec-rpasec_methodes.r"><span class="header-section-number">F.3</span> Méthodes des manuels PASEC (<code>R/pasec_methodes.R</code>)</a></li>
+  <li><a href="#comparer" id="toc-comparer" class="nav-link" data-scroll-target="#comparer"><span class="header-section-number">F.4</span> Comparer</a></li>
+  <li><a href="#contrôler-la-qualité" id="toc-contrôler-la-qualité" class="nav-link" data-scroll-target="#contrôler-la-qualité"><span class="header-section-number">F.5</span> Contrôler la qualité</a></li>
+  <li><a href="#mettre-en-forme" id="toc-mettre-en-forme" class="nav-link" data-scroll-target="#mettre-en-forme"><span class="header-section-number">F.6</span> Mettre en forme</a></li>
+  <li><a href="#publier-sur-les-16-pays" id="toc-publier-sur-les-16-pays" class="nav-link" data-scroll-target="#publier-sur-les-16-pays"><span class="header-section-number">F.7</span> Publier sur les 16 pays</a></li>
   </ul>
 </nav>
     </div>
@@ -418,10 +419,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <p>Les fonctions <code>pasec_*()</code> sont dans le dossier <code>R/</code> du projet. Chargez-les en début de script&nbsp;:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/pasec_fonctions.R"</span>, <span class="at">encoding =</span> <span class="st">"UTF-8"</span>)      <span class="co"># lecture, recodage, plan, estimations</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/pasec_comparaisons.R"</span>, <span class="at">encoding =</span> <span class="st">"UTF-8"</span>)   <span class="co"># comparaisons, rangs, parité</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/pasec_qualite.R"</span>, <span class="at">encoding =</span> <span class="st">"UTF-8"</span>)        <span class="co"># contrôles de qualité</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/pasec_tableaux.R"</span>, <span class="at">encoding =</span> <span class="st">"UTF-8"</span>)       <span class="co"># tableaux et export Word</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/pasec_publication.R"</span>, <span class="at">encoding =</span> <span class="st">"UTF-8"</span>)    <span class="co"># tableaux et graphiques de publication (16 pays)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>                                                       <span class="co"># (charge aussi R/pasec_methodes.R)</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/pasec_comparaisons.R"</span>, <span class="at">encoding =</span> <span class="st">"UTF-8"</span>)   <span class="co"># comparaisons, rangs, parité</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/pasec_qualite.R"</span>, <span class="at">encoding =</span> <span class="st">"UTF-8"</span>)        <span class="co"># contrôles de qualité</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/pasec_tableaux.R"</span>, <span class="at">encoding =</span> <span class="st">"UTF-8"</span>)       <span class="co"># tableaux et export Word</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/pasec_publication.R"</span>, <span class="at">encoding =</span> <span class="st">"UTF-8"</span>)    <span class="co"># tableaux et graphiques de publication (16 pays)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Tous les noms de variables (poids, répliques, valeurs plausibles, identifiants) sont lus dans <code>R/config.R</code>&nbsp;; l’argument <code>cfg</code> permet de passer une configuration modifiée (sous-scores, autre niveau).</p>
 <section id="lire-et-préparer" class="level2" data-number="F.1">
 <h2 data-number="F.1" class="anchored" data-anchor-id="lire-et-préparer"><span class="header-section-number">F.1</span> Lire et préparer</h2>
@@ -461,7 +463,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td><code>pasec_quantile_pondere(x, w, probs)</code></td>
-<td>Quantiles pondérés (quintiles socio-économiques)</td>
+<td>Quantiles pondérés (voir aussi <code>pasec_quantiles_ses()</code>, méthode PASEC)</td>
 <td><code>pasec_quantile_pondere(SES, rwgt0, c(.2, .4, .6, .8))</code></td>
 </tr>
 </tbody>
@@ -531,8 +533,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="comparer" class="level2" data-number="F.3">
-<h2 data-number="F.3" class="anchored" data-anchor-id="comparer"><span class="header-section-number">F.3</span> Comparer</h2>
+<section id="méthodes-des-manuels-pasec-rpasec_methodes.r" class="level2" data-number="F.3">
+<h2 data-number="F.3" class="anchored" data-anchor-id="méthodes-des-manuels-pasec-rpasec_methodes.r"><span class="header-section-number">F.3</span> Méthodes des manuels PASEC (<code>R/pasec_methodes.R</code>)</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -548,8 +550,67 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>pasec_comparer(plan, domaine, par, type, ajustement)</code></td>
-<td>Toutes les différences deux à deux, avec IC et test&nbsp;; <code>ajustement = "bonferroni"</code></td>
+<td><code>pasec_jk2(data, stat, pv, lies, par)</code></td>
+<td>N’importe quelle statistique pondérée, avec variance JK2 (facteur 1) et règles de Rubin&nbsp;: l’équivalent des macros Stata du PASEC</td>
+<td><code>pasec_jk2(base, \(d, w) c(moyenne = weighted.mean(d$score, w)), pv = PASEC$pv$LECT)</code></td>
+</tr>
+<tr class="even">
+<td><code>pasec_dispersion(data, domaine, par, probs)</code></td>
+<td>Écart-type, percentiles et écart P90 − P10</td>
+<td><code>pasec_dispersion(base, "LECT", par = "PAYS")</code></td>
+</tr>
+<tr class="odd">
+<td><code>pasec_quantiles_ses(data, var, n)</code></td>
+<td>Quintiles nationaux de l’indice, méthode PASEC (5 versions bruitées)</td>
+<td><code>pasec_quantiles_ses(base, "SES", n = 5)</code></td>
+</tr>
+<tr class="even">
+<td><code>pasec_par_quantile_ses(data, domaine, var, n, type)</code></td>
+<td>Score ou&nbsp;% au seuil par quintile, et écart Q5 − Q1 (PV <em>i</em> × quintile <em>i</em>)</td>
+<td><code>pasec_par_quantile_ses(base, "LECT")</code></td>
+</tr>
+<tr class="odd">
+<td><code>pasec_decomposition_variance(data, domaine, par, controles)</code></td>
+<td>Part de la variance entre écoles, brute ou après contrôles</td>
+<td><code>pasec_decomposition_variance(base, "LECT", controles = "SES")</code></td>
+</tr>
+<tr class="even">
+<td><code>pasec_ecart_brut_controle(plan, domaine, groupe, controles)</code></td>
+<td>Écart brut, écart sous contrôle et part absorbée</td>
+<td><code>pasec_ecart_brut_controle(plan, "LECT", "milieu", "SES")</code></td>
+</tr>
+<tr class="odd">
+<td><code>pasec_moyenne_ecole(data, var)</code></td>
+<td>Moyenne pondérée d’une variable dans l’école (composition)</td>
+<td><code>pasec_moyenne_ecole(base, "SES")</code></td>
+</tr>
+<tr class="even">
+<td><code>pasec_tendance(recent, et_recent, ancien, et_ancien, erreur_liaison)</code></td>
+<td>Évolution entre deux cycles, avec l’erreur de liaison</td>
+<td><code>pasec_tendance(500, 4, 490, 5, erreur_liaison = 2)</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="comparer" class="level2" data-number="F.4">
+<h2 data-number="F.4" class="anchored" data-anchor-id="comparer"><span class="header-section-number">F.4</span> Comparer</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Fonction</th>
+<th>Rôle</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>pasec_comparer(plan, domaine, par, type, ajustement, methode)</code></td>
+<td>Toutes les différences deux à deux, avec IC et test&nbsp;; <code>ajustement = "bonferroni"</code>. Pays&nbsp;: formule des échantillons indépendants&nbsp;; groupes d’un même pays&nbsp;: répliques</td>
 <td><code>pasec_comparer(plan, "LECT", par = "PAYS", type = "seuil")</code></td>
 </tr>
 <tr class="even">
@@ -558,8 +619,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td><code>pasec_contrastes(plan, "LECT", "PAYS", list(moyenne_pasec = poids_egaux))</code></td>
 </tr>
 <tr class="odd">
-<td><code>pasec_ecart_moyenne(plan, domaine, par, type)</code></td>
-<td>Écart de chaque groupe à la moyenne simple des groupes</td>
+<td><code>pasec_ecart_moyenne(plan, domaine, par, type, methode)</code></td>
+<td>Écart de chaque groupe à la moyenne simple des groupes (pour les pays&nbsp;: le pays fait partie de la moyenne, formule analytique)</td>
 <td><code>pasec_ecart_moyenne(plan, "LECT")</code></td>
 </tr>
 <tr class="even">
@@ -575,8 +636,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="contrôler-la-qualité" class="level2" data-number="F.4">
-<h2 data-number="F.4" class="anchored" data-anchor-id="contrôler-la-qualité"><span class="header-section-number">F.4</span> Contrôler la qualité</h2>
+<section id="contrôler-la-qualité" class="level2" data-number="F.5">
+<h2 data-number="F.5" class="anchored" data-anchor-id="contrôler-la-qualité"><span class="header-section-number">F.5</span> Contrôler la qualité</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -624,8 +685,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="mettre-en-forme" class="level2" data-number="F.5">
-<h2 data-number="F.5" class="anchored" data-anchor-id="mettre-en-forme"><span class="header-section-number">F.5</span> Mettre en forme</h2>
+<section id="mettre-en-forme" class="level2" data-number="F.6">
+<h2 data-number="F.6" class="anchored" data-anchor-id="mettre-en-forme"><span class="header-section-number">F.6</span> Mettre en forme</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -661,8 +722,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="publier-sur-les-16-pays" class="level2" data-number="F.6">
-<h2 data-number="F.6" class="anchored" data-anchor-id="publier-sur-les-16-pays"><span class="header-section-number">F.6</span> Publier sur les 16 pays</h2>
+<section id="publier-sur-les-16-pays" class="level2" data-number="F.7">
+<h2 data-number="F.7" class="anchored" data-anchor-id="publier-sur-les-16-pays"><span class="header-section-number">F.7</span> Publier sur les 16 pays</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">

@@ -608,7 +608,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span><span class="co">#&gt; [1]   -Inf 365.01 441.69 518.37 595.05    Inf</span></span>
 <span><span class="va">eleves</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span>niveau_pv1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/cut.html">cut</a></span><span class="op">(</span><span class="va">LECT_PV1</span>, <span class="va">PASEC</span><span class="op">$</span><span class="va">niveaux</span><span class="op">$</span><span class="va">LECT</span><span class="op">$</span><span class="va">bornes</span>,</span>
-<span>                          labels <span class="op">=</span> <span class="va">PASEC</span><span class="op">$</span><span class="va">niveaux</span><span class="op">$</span><span class="va">LECT</span><span class="op">$</span><span class="va">etiquettes</span>, right <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>                          labels <span class="op">=</span> <span class="va">PASEC</span><span class="op">$</span><span class="va">niveaux</span><span class="op">$</span><span class="va">LECT</span><span class="op">$</span><span class="va">etiquettes</span>, right <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/count.html">count</a></span><span class="op">(</span><span class="va">niveau_pv1</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 5 × 2</span></span>
 <span><span class="co">#&gt;   niveau_pv1           n</span></span>
@@ -616,10 +616,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span><span class="co">#&gt; 1 Sous le niveau 1   302</span></span>
 <span><span class="co">#&gt; 2 Niveau 1           636</span></span>
 <span><span class="co">#&gt; 3 Niveau 2          1049</span></span>
-<span><span class="co">#&gt; 4 Niveau 3           920</span></span>
-<span><span class="co">#&gt; 5 Niveau 4           693</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; 4 Niveau 3           921</span></span>
+<span><span class="co">#&gt; 5 Niveau 4           692</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><code>right = FALSE</code> place un score exactement égal à une borne dans le niveau <strong>supérieur</strong>&nbsp;: un élève à 518,37 atteint le niveau 3.</p>
+<p><code>right = TRUE</code> suit la convention du manuel d’exploitation PASEC (p.&nbsp;49-50)&nbsp;: la borne inférieure d’un niveau est <strong>exclue</strong>, la borne supérieure <strong>incluse</strong>. Un élève à 518,37 exactement reste au niveau 2&nbsp;; il faut <strong>dépasser</strong> 518,37 pour atteindre le niveau 3 (et le seuil). Avec des valeurs plausibles continues, le cas est rare, mais une convention écrite évite les écarts d’un dixième avec les chiffres officiels.</p>
 </section><section id="un-score-à-partir-de-plusieurs-questions" class="level2" data-number="5.7"><h2 data-number="5.7" class="anchored" data-anchor-id="un-score-à-partir-de-plusieurs-questions">
 <span class="header-section-number">5.7</span> Un score à partir de plusieurs questions</h2>
 <p>Un indice de possessions simple compte les biens déclarés par l’élève. On recode chaque question en 0/1, puis on additionne avec <code><a href="https://rdrr.io/r/base/colSums.html">rowSums()</a></code>.</p>

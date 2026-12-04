@@ -481,26 +481,40 @@ window.Quarto = {
 <p><strong>Significatif ne veut pas dire important.</strong> Pour juger de l’ampleur d’un écart, rapportez-le à une référence parlante&nbsp;: en lecture, un niveau de compétence PASEC couvre environ 77 points.</p>
 </section><section id="comparer-des-pays" class="level2" data-number="9.2"><h2 data-number="9.2" class="anchored" data-anchor-id="comparer-des-pays">
 <span class="header-section-number">9.2</span> Comparer des pays</h2>
-<p><code>pasec_comparer()</code> calcule toutes les différences deux à deux. Les échantillons de deux pays sont indépendants&nbsp;: l’erreur-type de la différence vaut <span class="math inline">\(\sqrt{se_1^2 + se_2^2}\)</span>.</p>
+<p><code>pasec_comparer()</code> calcule toutes les différences deux à deux. Les échantillons de deux pays sont indépendants&nbsp;: l’erreur-type de la différence vaut <span class="math inline">\(\sqrt{se_1^2 + se_2^2}\)</span> (rapport technique PASEC2019, p.&nbsp;181). La fonction applique cette formule dès que <code>par</code> est la variable pays.</p>
+<p>Pour deux groupes d’un <strong>même</strong> pays (filles et garçons), c’est l’inverse&nbsp;: les groupes partagent les mêmes écoles, et la différence se calcule réplique par réplique (<code>methode = "repliques"</code>, choisie automatiquement). La formule <span class="math inline">\(\sqrt{se_1^2 + se_2^2}\)</span> surestimerait alors l’erreur-type&nbsp;: 8,4 au lieu de 4,8 dans l’exemple du manuel PASEC2019 (Côte d’Ivoire).</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Pourquoi pas les répliques pour comparer des pays&nbsp;?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Les pseudo-strates JK2 sont numérotées <strong>dans chaque pays</strong>&nbsp;: la réplique 1 modifie une paire d’écoles dans chacun des pays à la fois. Sur un fichier multi-pays, une différence entre deux pays calculée réplique par réplique additionne des produits croisés sans signification, et l’erreur-type peut être fausse dans un sens ou dans l’autre.</p>
+</div>
+</div>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_comparer</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"LECT"</span>, par <span class="op">=</span> <span class="st">"PAYS"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 3 × 8</span></span>
 <span><span class="co">#&gt;   groupe_1 groupe_2 difference erreur_type ic_bas ic_haut p_valeur</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;    &lt;chr&gt;         &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Pays A   Pays B        -28.9        8.65  -45.9   -11.9 8.39e- 4</span></span>
-<span><span class="co">#&gt; 2 Pays A   Pays C         30.2        7.57   15.3    45.0 6.76e- 5</span></span>
-<span><span class="co">#&gt; 3 Pays B   Pays C         59.1        7.02   45.3    72.8 3.96e-17</span></span>
+<span><span class="co">#&gt; 1 Pays A   Pays B        -28.9        8.50  -45.5   -12.2 6.70e- 4</span></span>
+<span><span class="co">#&gt; 2 Pays A   Pays C         30.2        9.36   11.8    48.5 1.26e- 3</span></span>
+<span><span class="co">#&gt; 3 Pays B   Pays C         59.1        8.23   42.9    75.2 6.99e-13</span></span>
 <span><span class="co">#&gt; # ℹ 1 more variable: significatif &lt;lgl&gt;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Avec beaucoup de pays, le nombre de comparaisons augmente vite (16 pays&nbsp;: 120 paires), et certaines paraîtront significatives par hasard. L’option <code>ajustement = "bonferroni"</code> corrige ce risque&nbsp;:</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_comparer</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"LECT"</span>, par <span class="op">=</span> <span class="st">"PAYS"</span>, type <span class="op">=</span> <span class="st">"seuil"</span>, ajustement <span class="op">=</span> <span class="st">"bonferroni"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 3 × 8</span></span>
-<span><span class="co">#&gt;   groupe_1 groupe_2 difference erreur_type ic_bas ic_haut p_valeur</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;    &lt;chr&gt;         &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Pays A   Pays B        -11.4        4.80 -22.8    0.143 5.42e- 2</span></span>
-<span><span class="co">#&gt; 2 Pays A   Pays C         12.9        3.70   4.08  21.8   1.43e- 3</span></span>
-<span><span class="co">#&gt; 3 Pays B   Pays C         24.3        3.29  16.4   32.2   4.33e-13</span></span>
+<span><span class="co">#&gt;   groupe_1 groupe_2 difference erreur_type ic_bas ic_haut      p_valeur</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;    &lt;chr&gt;         &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;         &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 Pays A   Pays B        -11.4        4.64 -22.5   -0.277 0.0424       </span></span>
+<span><span class="co">#&gt; 2 Pays A   Pays C         12.9        4.23   2.78  23.0   0.00683      </span></span>
+<span><span class="co">#&gt; 3 Pays B   Pays C         24.3        3.95  14.8   33.8   0.00000000231</span></span>
 <span><span class="co">#&gt; # ℹ 1 more variable: significatif &lt;lgl&gt;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <section id="sec-moyenne-pasec" class="level3" data-number="9.2.1"><h3 data-number="9.2.1" class="anchored" data-anchor-id="sec-moyenne-pasec">
@@ -570,7 +584,7 @@ window.Quarto = {
 <span><span class="co">#&gt; # A tibble: 2 × 5</span></span>
 <span><span class="co">#&gt;   terme  estimation erreur_type ic_bas ic_haut</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;       &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Garçon       36.5        2.29   32.0    41.0</span></span>
+<span><span class="co">#&gt; 1 Garçon       36.5        2.31   31.9    41.0</span></span>
 <span><span class="co">#&gt; 2 Fille        42.2        2.38   37.5    46.9</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="callout callout-style-default callout-warning callout-titled">
@@ -601,9 +615,9 @@ window.Quarto = {
 <span><span class="co">#&gt; # A tibble: 3 × 7</span></span>
 <span><span class="co">#&gt;   groupe   ecart erreur_type ic_bas ic_haut p_valeur position               </span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;    &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt; &lt;chr&gt;                  </span></span>
-<span><span class="co">#&gt; 1 Pays A   0.424        4.89  -9.16    10.0 9.31e- 1 Pas différent de la mo…</span></span>
-<span><span class="co">#&gt; 2 Pays B  29.3          4.61  20.3     38.3 1.95e-10 Au-dessus de la moyenne</span></span>
-<span><span class="co">#&gt; 3 Pays C -29.7          3.92 -37.4    -22.1 3.28e-14 En dessous de la moyen…</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; 1 Pays A   0.424        5.29  -9.94    10.8 9.36e- 1 Pas différent de la mo…</span></span>
+<span><span class="co">#&gt; 2 Pays B  29.3          4.62  20.3     38.4 2.22e-10 Au-dessus de la moyenne</span></span>
+<span><span class="co">#&gt; 3 Pays C -29.7          5.15 -39.8    -19.7 7.44e- 9 En dessous de la moyen…</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Dans une note, écrivez «&nbsp;au-dessus de la moyenne des 16 pays évalués (496 points)&nbsp;», jamais «&nbsp;au-dessus de la moyenne internationale de 500&nbsp;».</p>
 </section><section id="des-rangs-plausibles-plutôt-quun-classement" class="level3" data-number="9.2.3"><h3 data-number="9.2.3" class="anchored" data-anchor-id="des-rangs-plausibles-plutôt-quun-classement">
@@ -721,12 +735,12 @@ window.Quarto = {
 <span><span class="co">#&gt; # A tibble: 6 × 4</span></span>
 <span><span class="co">#&gt;   terme       estimation erreur_type rapport_cotes</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;            &lt;dbl&gt;       &lt;dbl&gt;         &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 (Intercept)     -1.36       0.150          0.256</span></span>
-<span><span class="co">#&gt; 2 milieuRural     -0.277      0.140          0.758</span></span>
-<span><span class="co">#&gt; 3 sexeFille        0.229      0.110          1.26 </span></span>
-<span><span class="co">#&gt; 4 nb_biens         0.194      0.0159         1.21 </span></span>
-<span><span class="co">#&gt; 5 PAYSPays B       0.521      0.197          1.68 </span></span>
-<span><span class="co">#&gt; 6 PAYSPays C      -0.584      0.183          0.558</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; 1 (Intercept)     -1.37       0.149          0.255</span></span>
+<span><span class="co">#&gt; 2 milieuRural     -0.278      0.140          0.758</span></span>
+<span><span class="co">#&gt; 3 sexeFille        0.230      0.110          1.26 </span></span>
+<span><span class="co">#&gt; 4 nb_biens         0.194      0.0160         1.21 </span></span>
+<span><span class="co">#&gt; 5 PAYSPays B       0.523      0.196          1.69 </span></span>
+<span><span class="co">#&gt; 6 PAYSPays C      -0.582      0.183          0.559</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Le <strong>rapport de cotes</strong> (<em>odds ratio</em>), <code>exp(coefficient)</code>, se lit&nbsp;: «&nbsp;à caractéristiques égales, la cote d’atteindre le seuil est multipliée par…&nbsp;». C’est une notion difficile à communiquer. Dans une note, préférez des <strong>probabilités prédites</strong> pour des profils types, ou des pourcentages au seuil par groupe.</p>
 </section><section id="et-les-modèles-multiniveaux" class="level2" data-number="9.5"><h2 data-number="9.5" class="anchored" data-anchor-id="et-les-modèles-multiniveaux">
@@ -744,7 +758,7 @@ window.Quarto = {
 <p><strong>Exercice 9.1 (Essentiel).</strong> Estimez le pourcentage au seuil en mathématiques par pays et par milieu, puis l’écart rural − urbain dans chaque pays. Indication&nbsp;: <code>pasec_comparer()</code> sur un sous-plan par pays.</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -753,7 +767,7 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_seuil</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"MATHS"</span>, par <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"PAYS"</span>, <span class="st">"milieu"</span><span class="op">)</span><span class="op">)</span></span>
@@ -764,7 +778,7 @@ window.Quarto = {
 <span><span class="co">#&gt; 2 Pays B.Urbain       46.9        3.98  39.1     54.7</span></span>
 <span><span class="co">#&gt; 3 Pays C.Urbain       18.3        2.86  12.7     23.9</span></span>
 <span><span class="co">#&gt; 4 Pays A.Rural        22.1        3.21  15.8     28.4</span></span>
-<span><span class="co">#&gt; 5 Pays B.Rural        33.1        3.15  27.0     39.3</span></span>
+<span><span class="co">#&gt; 5 Pays B.Rural        33.1        3.16  26.9     39.3</span></span>
 <span><span class="co">#&gt; 6 Pays C.Rural        14.9        2.63   9.79    20.1</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/levels.html">levels</a></span><span class="op">(</span><span class="va">base</span><span class="op">$</span><span class="va">PAYS</span><span class="op">)</span>, \<span class="op">(</span><span class="va">p</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu">pasec_comparer</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">plan</span>, <span class="va">PAYS</span> <span class="op">==</span> <span class="va">p</span><span class="op">)</span>, <span class="st">"MATHS"</span>, par <span class="op">=</span> <span class="st">"milieu"</span>, type <span class="op">=</span> <span class="st">"seuil"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -774,7 +788,7 @@ window.Quarto = {
 <span><span class="co">#&gt;   PAYS   groupe_1 groupe_2 difference erreur_type ic_bas ic_haut p_valeur</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;  &lt;chr&gt;    &lt;chr&gt;         &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;</span></span>
 <span><span class="co">#&gt; 1 Pays A Urbain   Rural         10.8         5.16  0.704    20.9  0.0361 </span></span>
-<span><span class="co">#&gt; 2 Pays B Urbain   Rural         13.8         4.82  4.31     23.2  0.00432</span></span>
+<span><span class="co">#&gt; 2 Pays B Urbain   Rural         13.8         4.82  4.34     23.2  0.00423</span></span>
 <span><span class="co">#&gt; 3 Pays C Urbain   Rural          3.35        3.94 -4.38     11.1  0.396  </span></span>
 <span><span class="co">#&gt; # ℹ 1 more variable: significatif &lt;lgl&gt;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -786,7 +800,7 @@ window.Quarto = {
 <p><strong>Exercice 9.2 (Essentiel).</strong> Estimez l’écart filles − garçons en mathématiques avec les contrôles <code>milieu</code>, <code>nb_biens</code> et <code>PAYS</code>, puis en ajoutant <code>preprim</code>. Rédigez une phrase d’interprétation prudente.</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -795,7 +809,7 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_ecart</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"MATHS"</span>, <span class="st">"sexe"</span>, controles <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"milieu"</span>, <span class="st">"nb_biens"</span>, <span class="st">"PAYS"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="va">terme</span> <span class="op">==</span> <span class="st">"sexeFille"</span><span class="op">)</span></span>
@@ -817,7 +831,7 @@ window.Quarto = {
 <p><strong>Exercice 9.3 (Avancé).</strong> À partir du modèle logistique, calculez la probabilité prédite d’atteindre le seuil de lecture pour une fille rurale avec 3 biens dans le pays A, et pour une fille urbaine avec 8 biens dans le même pays.</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -826,7 +840,7 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">b</span> <span class="op">&lt;-</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">logit</span><span class="op">)</span></span>
@@ -836,7 +850,7 @@ window.Quarto = {
 <span><span class="op">}</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>fille_rurale_3_biens <span class="op">=</span> <span class="fu">profil</span><span class="op">(</span><span class="fl">1</span>, <span class="fl">3</span><span class="op">)</span>, fille_urbaine_8_biens <span class="op">=</span> <span class="fu">profil</span><span class="op">(</span><span class="fl">0</span>, <span class="fl">8</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;  fille_rurale_3_biens fille_urbaine_8_biens </span></span>
-<span><span class="co">#&gt;             0.3035122             0.6021836</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt;             0.3032417             0.6019664</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><code><a href="https://rdrr.io/r/stats/Logistic.html">stats::plogis()</a></code> transforme le prédicteur linéaire en probabilité. Ces probabilités sont bien plus parlantes qu’un rapport de cotes. Pour leur intervalle de confiance, on utiliserait <code><a href="https://rdrr.io/pkg/survey/man/svycontrast.html">survey::svycontrast()</a></code> sur chaque valeur plausible.</p>
 </div>
@@ -846,7 +860,7 @@ window.Quarto = {
 <p><strong>Exercice 9.4 (Essentiel).</strong> Calculez la moyenne PASEC du pourcentage d’élèves au-dessus du seuil en mathématiques, de deux façons&nbsp;: par un contraste sur les pourcentages nationaux, puis avec les poids «&nbsp;sénat&nbsp;». Comparez au résultat obtenu en regroupant les pays avec <code>rwgt0</code>.</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -855,7 +869,7 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_contrastes</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"MATHS"</span>, par <span class="op">=</span> <span class="st">"PAYS"</span>,</span>
@@ -863,7 +877,7 @@ window.Quarto = {
 <span><span class="co">#&gt; # A tibble: 1 × 6</span></span>
 <span><span class="co">#&gt;   terme         estimation erreur_type ic_bas ic_haut p_valeur</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;              &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 moyenne_pasec      0.263      0.0151  0.233   0.292 2.30e-68</span></span>
+<span><span class="co">#&gt; 1 moyenne_pasec      0.263      0.0151  0.233   0.293 6.12e-68</span></span>
 <span><span class="fu">pasec_seuil</span><span class="op">(</span><span class="va">plan_senat</span>, <span class="st">"MATHS"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 1 × 5</span></span>
 <span><span class="co">#&gt;   terme    estimation erreur_type ic_bas ic_haut</span></span>
@@ -873,7 +887,7 @@ window.Quarto = {
 <span><span class="co">#&gt; # A tibble: 1 × 5</span></span>
 <span><span class="co">#&gt;   terme    estimation erreur_type ic_bas ic_haut</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;         &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Ensemble       26.0        1.51   23.1    29.0</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; 1 Ensemble       26.0        1.51   23.0    29.0</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><code>pasec_contrastes()</code> donne une proportion (entre 0 et 1)&nbsp;: multipliez par 100. Les deux premiers calculs donnent la même estimation, la moyenne simple des trois pourcentages nationaux. Le troisième pondère les pays par leur nombre d’élèves&nbsp;: ce n’est pas la moyenne PASEC.</p>
 </div>

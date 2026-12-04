@@ -430,7 +430,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">seuil_lecture</span> <span class="op">&lt;-</span> <span class="fl">518.37</span></span>
 <span><span class="va">score_eleve</span>   <span class="op">&lt;-</span> <span class="fl">540</span></span>
-<span><span class="va">score_eleve</span> <span class="op">&gt;=</span> <span class="va">seuil_lecture</span></span>
+<span><span class="va">score_eleve</span> <span class="op">&gt;</span> <span class="va">seuil_lecture</span></span>
 <span><span class="co">#&gt; [1] TRUE</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Règles de nommage&nbsp;: lettres, chiffres, <code>_</code> et <code>.</code>, sans espace ni accent, et sans commencer par un chiffre. R distingue majuscules et minuscules&nbsp;: <code>Seuil</code> et <code>seuil</code> sont deux objets différents. Choisissez des noms explicites&nbsp;: <code>taux_seuil_filles</code> plutôt que <code>x2</code>.</p>
@@ -491,11 +491,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span><span class="co">#&gt; [1] 5</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">scores</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 484.6</span></span>
-<span><span class="va">scores</span> <span class="op">&gt;=</span> <span class="fl">518.37</span>          <span class="co"># une comparaison par élément</span></span>
+<span><span class="va">scores</span> <span class="op">&gt;</span> <span class="fl">518.37</span>           <span class="co"># une comparaison par élément</span></span>
 <span><span class="co">#&gt; [1] FALSE  TRUE FALSE  TRUE FALSE</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">scores</span> <span class="op">&gt;=</span> <span class="fl">518.37</span><span class="op">)</span>     <span class="co"># TRUE compte 1, FALSE compte 0</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">scores</span> <span class="op">&gt;</span> <span class="fl">518.37</span><span class="op">)</span>      <span class="co"># TRUE compte 1, FALSE compte 0</span></span>
 <span><span class="co">#&gt; [1] 2</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">scores</span> <span class="op">&gt;=</span> <span class="fl">518.37</span><span class="op">)</span>    <span class="co"># proportion d'élèves au-dessus du seuil</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">scores</span> <span class="op">&gt;</span> <span class="fl">518.37</span><span class="op">)</span>     <span class="co"># proportion d'élèves au-dessus du seuil</span></span>
 <span><span class="co">#&gt; [1] 0.4</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>La dernière ligne est une astuce que vous utiliserez souvent&nbsp;: <strong>la moyenne d’une condition est une proportion</strong>.</p>
@@ -603,7 +603,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li>
 <code>&lt;-</code> crée un objet&nbsp;; <code><a href="https://rdrr.io/r/base/c.html">c()</a></code> crée un vecteur&nbsp;; <code>?fonction</code> ouvre l’aide.</li>
-<li>La moyenne d’une condition (<code>mean(x &gt;= seuil)</code>) est une proportion.</li>
+<li>La moyenne d’une condition (<code>mean(x &gt; seuil)</code>) est une proportion.</li>
 <li>
 <code>NA</code> se propage&nbsp;: utilisez <code>na.rm = TRUE</code> en connaissance de cause.</li>
 <li>Les codes 6 et 9 (96, 99…) des fichiers PASEC doivent être recodés <strong>avant</strong> tout calcul.</li>
@@ -629,7 +629,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span><span class="co">#&gt; [1] 500.8333</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/range.html">range</a></span><span class="op">(</span><span class="va">maths</span><span class="op">)</span>               <span class="co"># min et max d'un coup</span></span>
 <span><span class="co">#&gt; [1] 389 612</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">maths</span> <span class="op">&gt;=</span> <span class="fl">521.46</span><span class="op">)</span>      <span class="co"># 2 élèves sur 6</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">maths</span> <span class="op">&gt;</span> <span class="fl">521.46</span><span class="op">)</span>       <span class="co"># 2 élèves sur 6</span></span>
 <span><span class="co">#&gt; [1] 0.3333333</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Attention&nbsp;: l’élève à 521 est <strong>sous</strong> le seuil (521 &lt; 521,46). C’est pour cela que les calculs utilisent la valeur exacte du seuil, et les textes la valeur arrondie.</p>
@@ -677,7 +677,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="callout-body-container callout-body">
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">part_au_seuil</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span>, <span class="va">seuil</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fl">100</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">x</span> <span class="op">&gt;=</span> <span class="va">seuil</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fl">100</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">x</span> <span class="op">&gt;</span> <span class="va">seuil</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
 <span><span class="fu">part_au_seuil</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">500</span>, <span class="fl">530</span>, <span class="cn">NA</span>, <span class="fl">610</span><span class="op">)</span>, <span class="fl">518.37</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 66.7</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
