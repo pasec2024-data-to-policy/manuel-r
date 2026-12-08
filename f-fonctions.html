@@ -325,12 +325,29 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
- <span class="menu-text">Annexes</span></a>
+ <span class="menu-text">Les autres niveaux</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Basculer la section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
       <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./18-autres-niveaux.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Début de scolarité et fin de collège</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Annexes</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./a-stata-r.html" class="sidebar-item-text sidebar-link">
@@ -442,26 +459,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
+<td><code>pasec_config(niveau)</code></td>
+<td>Configuration d’un niveau&nbsp;: <code>"2A"</code> (2e année), <code>"6A"</code> (fin de primaire, défaut) ou <code>"10A"</code> (fin de collège)&nbsp;; à passer à toutes les fonctions par <code>cfg =</code> (<a href="18-autres-niveaux.html" class="quarto-xref"><span>Chapitre 18</span></a>)</td>
+<td><code>cfg2 &lt;- pasec_config("2A")</code></td>
+</tr>
+<tr class="even">
 <td><code>pasec_lire(quoi)</code></td>
 <td>Lit le fichier&nbsp;: <code>"eleves"</code> (une ligne par élève), <code>"ecoles"</code> ou <code>"enseignants"</code> (une ligne par école)</td>
 <td><code>pasec_lire("eleves")</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>pasec_codes_reserves(x)</code></td>
 <td>Codes réservés d’une variable (6/9, 96/99…), lus dans ses étiquettes</td>
 <td><code>pasec_codes_reserves(eleves$qe6a_02)</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>pasec_recoder_manquants(x, codes, si_vide, filtre)</code></td>
 <td>Codes réservés → <code>NA</code>&nbsp;; déduit la réponse d’une question filtrée</td>
 <td><code>pasec_recoder_manquants(qe6a_34, si_vide = 2, filtre = qe6a_33 == 2)</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>pasec_poids_niveaux(data)</code></td>
 <td>Poids d’école et poids conditionnel de l’élève (modèles multiniveaux), déduits de <code>rwgt0</code> et de l’effectif inscrit</td>
 <td><code>pasec_poids_niveaux(base)</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>pasec_quantile_pondere(x, w, probs)</code></td>
 <td>Quantiles pondérés (voir aussi <code>pasec_quantiles_ses()</code>, méthode PASEC)</td>
 <td><code>pasec_quantile_pondere(SES, rwgt0, c(.2, .4, .6, .8))</code></td>
@@ -576,15 +598,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td><code>pasec_ecart_brut_controle(plan, domaine, groupe, controles)</code></td>
-<td>Écart brut, écart sous contrôle et part absorbée</td>
+<td>Écart brut, écart sous contrôle et part absorbée, sur les mêmes élèves (colonne <code>n_eleves</code>)</td>
 <td><code>pasec_ecart_brut_controle(plan, "LECT", "milieu", "SES")</code></td>
 </tr>
 <tr class="odd">
+<td><code>pasec_cas_complets(plan, variables)</code></td>
+<td>Garde les élèves renseignés sur toutes les variables&nbsp;: modèles emboîtés comparés sur les mêmes élèves</td>
+<td><code>pasec_cas_complets(plan, c("fille", "SES_std", "milieu"))</code></td>
+</tr>
+<tr class="even">
 <td><code>pasec_moyenne_ecole(data, var)</code></td>
 <td>Moyenne pondérée d’une variable dans l’école (composition)</td>
 <td><code>pasec_moyenne_ecole(base, "SES")</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>pasec_tendance(recent, et_recent, ancien, et_ancien, erreur_liaison)</code></td>
 <td>Évolution entre deux cycles, avec l’erreur de liaison</td>
 <td><code>pasec_tendance(500, 4, 490, 5, erreur_liaison = 2)</code></td>

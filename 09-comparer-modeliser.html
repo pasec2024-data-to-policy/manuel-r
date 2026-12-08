@@ -334,12 +334,29 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
- <span class="menu-text">Annexes</span></a>
+ <span class="menu-text">Les autres niveaux</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Basculer la section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
       <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./18-autres-niveaux.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Début de scolarité et fin de collège</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Annexes</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./a-stata-r.html" class="sidebar-item-text sidebar-link">
@@ -695,18 +712,23 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p>Comparez l’écart rural-urbain <strong>brut</strong> et <strong>ajusté</strong>&nbsp;:</p>
+<p>Comparez l’écart rural-urbain <strong>brut</strong> et <strong>ajusté</strong>, sur les <strong>mêmes élèves</strong>. <code><a href="https://rdrr.io/pkg/survey/man/svyglm.html">survey::svyglm()</a></code> écarte en silence toute ligne où une variable du modèle manque&nbsp;: le modèle ajusté, qui a plus de variables, porte souvent sur moins d’élèves que le modèle brut. Sans précaution, un écart qui change d’un modèle à l’autre peut tenir au changement d’échantillon. <code>pasec_cas_complets()</code> garde les élèves renseignés sur toutes les variables du modèle le plus riche&nbsp;:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">brut</span>   <span class="op">&lt;-</span> <span class="fu">pasec_ecart</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"LECT"</span>, <span class="st">"milieu"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="va">terme</span> <span class="op">==</span> <span class="st">"milieuRural"</span><span class="op">)</span></span>
-<span><span class="va">ajuste</span> <span class="op">&lt;-</span> <span class="fu">pasec_ecart</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"LECT"</span>, <span class="st">"milieu"</span>, controles <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"sexe"</span>, <span class="st">"nb_biens"</span>, <span class="st">"preprim"</span>, <span class="st">"PAYS"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="va">terme</span> <span class="op">==</span> <span class="st">"milieuRural"</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ctrl</span>   <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"sexe"</span>, <span class="st">"nb_biens"</span>, <span class="st">"preprim"</span>, <span class="st">"PAYS"</span><span class="op">)</span></span>
+<span><span class="va">plan_c</span> <span class="op">&lt;-</span> <span class="fu">pasec_cas_complets</span><span class="op">(</span><span class="va">plan</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"milieu"</span>, <span class="va">ctrl</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>eleves <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">plan</span><span class="op">$</span><span class="va">variables</span><span class="op">)</span>, eleves_communs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">plan_c</span><span class="op">$</span><span class="va">variables</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt;         eleves eleves_communs </span></span>
+<span><span class="co">#&gt;           3600           3462</span></span>
+<span><span class="va">brut</span>   <span class="op">&lt;-</span> <span class="fu">pasec_ecart</span><span class="op">(</span><span class="va">plan_c</span>, <span class="st">"LECT"</span>, <span class="st">"milieu"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="va">terme</span> <span class="op">==</span> <span class="st">"milieuRural"</span><span class="op">)</span></span>
+<span><span class="va">ajuste</span> <span class="op">&lt;-</span> <span class="fu">pasec_ecart</span><span class="op">(</span><span class="va">plan_c</span>, <span class="st">"LECT"</span>, <span class="st">"milieu"</span>, controles <span class="op">=</span> <span class="va">ctrl</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="va">terme</span> <span class="op">==</span> <span class="st">"milieuRural"</span><span class="op">)</span></span>
 <span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/bind_rows.html">bind_rows</a></span><span class="op">(</span>brut <span class="op">=</span> <span class="va">brut</span>, ajuste <span class="op">=</span> <span class="va">ajuste</span>, .id <span class="op">=</span> <span class="st">"modele"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html">select</a></span><span class="op">(</span><span class="va">modele</span>, <span class="va">estimation</span>, <span class="va">erreur_type</span>, <span class="va">p_valeur</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 2 × 4</span></span>
 <span><span class="co">#&gt;   modele estimation erreur_type p_valeur</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;       &lt;dbl&gt;       &lt;dbl&gt;    &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 brut        -26.5        8.75  0.00249</span></span>
+<span><span class="co">#&gt; 1 brut        -25.7        8.97  0.00416</span></span>
 <span><span class="co">#&gt; 2 ajuste      -11.9        6.86  0.0824</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p><code>pasec_ecart_brut_controle(plan, "LECT", "milieu", ctrl)</code> fait les deux estimations en une fois, sur les mêmes élèves, et ajoute la part de l’écart brut «&nbsp;absorbée&nbsp;» par les contrôles. Si beaucoup d’élèves sont écartés, dites-le dans l’annexe technique.</p>
 <p>Si l’écart diminue après ajustement, une partie de l’écart brut tient aux différences de niveau de vie entre milieux. L’écart restant n’est pas pour autant «&nbsp;l’effet&nbsp;» du milieu&nbsp;: d’autres facteurs, non mesurés, peuvent l’expliquer.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -752,6 +774,7 @@ window.Quarto = {
 <li>La moyenne PASEC est la moyenne simple des pays&nbsp;: contraste (<code>pasec_contrastes()</code>) ou poids «&nbsp;sénat&nbsp;», jamais <code>rwgt0</code> sur tous les pays regroupés.</li>
 <li>Comparez les pays à la moyenne des pays avec <code>pasec_ecart_moyenne()</code>, et donnez des rangs plausibles plutôt qu’un classement.</li>
 <li>Toute régression sur les scores&nbsp;: <code><a href="https://rdrr.io/pkg/survey/man/svyglm.html">survey::svyglm()</a></code> sur chaque valeur plausible, puis combinaison.</li>
+<li>Deux modèles se comparent sur les mêmes élèves&nbsp;: <code>pasec_cas_complets()</code>.</li>
 <li>Un coefficient décrit une association «&nbsp;à caractéristiques égales&nbsp;», jamais un effet causal.</li>
 </ul></section><section id="exercices" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="exercices">Exercices</h2>
 <div class="exercice">
@@ -812,12 +835,13 @@ window.Quarto = {
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_ecart</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"MATHS"</span>, <span class="st">"sexe"</span>, controles <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"milieu"</span>, <span class="st">"nb_biens"</span>, <span class="st">"PAYS"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="va">terme</span> <span class="op">==</span> <span class="st">"sexeFille"</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">plan_c</span> <span class="op">&lt;-</span> <span class="fu">pasec_cas_complets</span><span class="op">(</span><span class="va">plan</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"sexe"</span>, <span class="st">"milieu"</span>, <span class="st">"nb_biens"</span>, <span class="st">"preprim"</span>, <span class="st">"PAYS"</span><span class="op">)</span><span class="op">)</span>   <span class="co"># mêmes élèves</span></span>
+<span><span class="fu">pasec_ecart</span><span class="op">(</span><span class="va">plan_c</span>, <span class="st">"MATHS"</span>, <span class="st">"sexe"</span>, controles <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"milieu"</span>, <span class="st">"nb_biens"</span>, <span class="st">"PAYS"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="va">terme</span> <span class="op">==</span> <span class="st">"sexeFille"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 1 × 6</span></span>
 <span><span class="co">#&gt;   terme     estimation erreur_type ic_bas ic_haut p_valeur</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;          &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 sexeFille      -8.95        4.65  -18.1   0.157   0.0541</span></span>
-<span><span class="fu">pasec_ecart</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"MATHS"</span>, <span class="st">"sexe"</span>, controles <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"milieu"</span>, <span class="st">"nb_biens"</span>, <span class="st">"preprim"</span>, <span class="st">"PAYS"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="va">terme</span> <span class="op">==</span> <span class="st">"sexeFille"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; 1 sexeFille      -8.23        4.75  -17.5    1.07   0.0827</span></span>
+<span><span class="fu">pasec_ecart</span><span class="op">(</span><span class="va">plan_c</span>, <span class="st">"MATHS"</span>, <span class="st">"sexe"</span>, controles <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"milieu"</span>, <span class="st">"nb_biens"</span>, <span class="st">"preprim"</span>, <span class="st">"PAYS"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="va">terme</span> <span class="op">==</span> <span class="st">"sexeFille"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 1 × 6</span></span>
 <span><span class="co">#&gt;   terme     estimation erreur_type ic_bas ic_haut p_valeur</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;          &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;</span></span>
