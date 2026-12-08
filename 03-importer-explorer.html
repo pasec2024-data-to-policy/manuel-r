@@ -696,31 +696,31 @@ Figure&nbsp;3.1: Le visualiseur de données de RStudio, ouvert par <code>View(ap
 <tr class="even">
 <td>9, 99, 999</td>
 <td>
-<strong>Non-réponse</strong>&nbsp;: l’élève devait répondre et ne l’a pas fait</td>
-<td><code>NA</code></td>
+<strong>Non-réponse</strong>&nbsp;: l’élève devait répondre et ne l’a pas fait&nbsp;; <strong>ou</strong> élève non concerné par une question filtrée (questionnaire élève)</td>
+<td>
+<code>NA</code>, ou une valeur déduite du filtre pour les non-concernés</td>
 </tr>
 <tr class="odd">
 <td>case vide</td>
-<td>
-<strong>Non concerné</strong>&nbsp;: question filtrée («&nbsp;Si oui, …&nbsp;»)</td>
+<td>Questionnaire non retourné (parents)&nbsp;; question filtrée de l’enseignant ou du directeur</td>
 <td>
 <code>NA</code>, ou une valeur déduite du filtre</td>
 </tr>
 </tbody>
 </table>
-<p>Exemple&nbsp;: la question qe6a_34 («&nbsp;Si oui, peux-tu le ramener le soir à la maison&nbsp;?&nbsp;») n’est posée qu’aux élèves qui ont un manuel (qe6a_33 = 1).</p>
+<p>Exemple&nbsp;: la question qe6a_34 («&nbsp;Si oui, peux-tu le ramener le soir à la maison&nbsp;?&nbsp;») n’est posée qu’aux élèves qui ont un manuel (qe6a_33 = 1). Dans les fichiers diffusés, les élèves sans manuel y ont le code 9&nbsp;: un 9 ne se lit donc qu’avec son filtre.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/count.html">count</a></span><span class="op">(</span><span class="va">eleves</span>, <span class="va">qe6a_33</span>, <span class="va">qe6a_34</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 5 × 3</span></span>
-<span><span class="co">#&gt;   qe6a_33              qe6a_34       n</span></span>
-<span><span class="co">#&gt;   &lt;dbl+lbl&gt;            &lt;dbl+lbl&gt; &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1 1 [Oui]               1 [Oui]    887</span></span>
-<span><span class="co">#&gt; 2 1 [Oui]               2 [Non]   1138</span></span>
-<span><span class="co">#&gt; 3 2 [Non]              NA         1476</span></span>
-<span><span class="co">#&gt; 4 6 [Réponse invalide] NA           18</span></span>
-<span><span class="co">#&gt; 5 9 [Non réponse]      NA           81</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt;   qe6a_33              qe6a_34             n</span></span>
+<span><span class="co">#&gt;   &lt;dbl+lbl&gt;            &lt;dbl+lbl&gt;       &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1 1 [Oui]              1 [Oui]           887</span></span>
+<span><span class="co">#&gt; 2 1 [Oui]              2 [Non]          1138</span></span>
+<span><span class="co">#&gt; 3 2 [Non]              9 [Non réponse]  1476</span></span>
+<span><span class="co">#&gt; 4 6 [Réponse invalide] 9 [Non réponse]    18</span></span>
+<span><span class="co">#&gt; 5 9 [Non réponse]      9 [Non réponse]    81</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Ce tableau croisé est un <strong>contrôle de cohérence</strong>&nbsp;: tous les élèves sans manuel (qe6a_33 = 2) ont une case vide à qe6a_34, et tous ceux qui ont un manuel ont une réponse. Les élèves dont la réponse à qe6a_33 est invalide (6) ou absente (9) ont aussi une case vide&nbsp;: on ne sait pas s’ils pouvaient emporter un manuel.</p>
+<p>Ce tableau croisé est un <strong>contrôle de cohérence</strong>&nbsp;: tous les élèves sans manuel (qe6a_33 = 2) ont le code 9 à qe6a_34, et ceux qui ont un manuel ont une réponse (1 ou 2)&nbsp;; chez eux, un éventuel code 6 ou 9 serait une vraie réponse invalide ou non-réponse. Les élèves dont la réponse à qe6a_33 est invalide (6) ou absente (9) ont aussi le code 9&nbsp;: on ne sait pas s’ils pouvaient emporter un manuel.</p>
 </section><section id="tris-à-plat-et-tris-croisés" class="level2" data-number="3.6"><h2 data-number="3.6" class="anchored" data-anchor-id="tris-à-plat-et-tris-croisés">
 <span class="header-section-number">3.6</span> Tris à plat et tris croisés</h2>
 <p><code><a href="https://rdrr.io/pkg/dplyr/man/count.html">dplyr::count()</a></code> compte les effectifs de chaque modalité. <code><a href="https://rdrr.io/pkg/forcats/man/as_factor.html">haven::as_factor()</a></code> remplace les codes par leurs libellés, pour un affichage lisible&nbsp;:</p>
@@ -764,7 +764,7 @@ Figure&nbsp;3.1: Le visualiseur de données de RStudio, ouvert par <code>View(ap
 <li>Un fichier par niveau&nbsp;: élève, parents, enseignant et directeur sur la même ligne&nbsp;; scores, indices et poids à la fin.</li>
 <li>
 <code><a href="https://rdrr.io/pkg/haven/man/read_dta.html">haven::read_dta()</a></code> importe&nbsp;; <code><a href="https://rdrr.io/pkg/labelled/man/var_label.html">labelled::var_label()</a></code>, <code><a href="https://rdrr.io/pkg/labelled/man/val_labels.html">labelled::val_labels()</a></code> et <code><a href="https://rdrr.io/pkg/labelled/man/look_for.html">labelled::look_for()</a></code> lisent les étiquettes&nbsp;; <code><a href="https://rdrr.io/pkg/forcats/man/as_factor.html">haven::as_factor()</a></code> les affiche.</li>
-<li>Codes 6 (réponse invalide) et 9 (non-réponse), cases vides des questions filtrées&nbsp;: repérez-les dès l’exploration.</li>
+<li>Codes 6 (réponse invalide) et 9 (non-réponse, ou non concerné par une question filtrée), cases vides&nbsp;: repérez-les dès l’exploration.</li>
 <li>Une école = <code>ID_PAYS</code> + <code>ID_ECOLE</code>&nbsp;; un élève = <code>ID_TOT</code>.</li>
 </ul></section><section id="exercices" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="exercices">Exercices</h2>
 <div class="exercice">
@@ -832,15 +832,15 @@ Figure&nbsp;3.1: Le visualiseur de données de RStudio, ouvert par <code>View(ap
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/count.html">count</a></span><span class="op">(</span><span class="va">qe6a_06</span>, <span class="va">qe6a_07_1</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 5 × 3</span></span>
-<span><span class="co">#&gt;   qe6a_06              qe6a_07_1     n</span></span>
-<span><span class="co">#&gt;   &lt;dbl+lbl&gt;            &lt;dbl+lbl&gt; &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1 1 [Oui]               1 [Oui]    503</span></span>
-<span><span class="co">#&gt; 2 1 [Oui]               2 [Non]    675</span></span>
-<span><span class="co">#&gt; 3 2 [Non]              NA         2284</span></span>
-<span><span class="co">#&gt; 4 6 [Réponse invalide] NA           29</span></span>
-<span><span class="co">#&gt; 5 9 [Non réponse]      NA          109</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt;   qe6a_06              qe6a_07_1           n</span></span>
+<span><span class="co">#&gt;   &lt;dbl+lbl&gt;            &lt;dbl+lbl&gt;       &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1 1 [Oui]              1 [Oui]           503</span></span>
+<span><span class="co">#&gt; 2 1 [Oui]              2 [Non]           675</span></span>
+<span><span class="co">#&gt; 3 2 [Non]              9 [Non réponse]  2284</span></span>
+<span><span class="co">#&gt; 4 6 [Réponse invalide] 9 [Non réponse]    29</span></span>
+<span><span class="co">#&gt; 5 9 [Non réponse]      9 [Non réponse]   109</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Tous les élèves avec qe6a_06 = 2 (non), 6 ou 9 ont une case vide à qe6a_07_1&nbsp;; tous ceux qui ont fait le pré-primaire ont une réponse&nbsp;: le filtre est respecté. Une ligne «&nbsp;qe6a_06 = 2 et qe6a_07_1 = 1&nbsp;» serait une incohérence à signaler dans le rapport de contrôle de qualité.</p>
+<p>Tous les élèves avec qe6a_06 = 2 (non), 6 ou 9 ont le code 9 à qe6a_07_1 (non concernés)&nbsp;; ceux qui ont fait le pré-primaire ont une réponse (un éventuel code 6 ou 9 serait chez eux une vraie non-réponse)&nbsp;: le filtre est respecté. Une ligne «&nbsp;qe6a_06 = 2 et qe6a_07_1 = 1&nbsp;» serait une incohérence à signaler dans le rapport de contrôle de qualité.</p>
 </div>
 </div>
 </div>

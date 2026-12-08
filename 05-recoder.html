@@ -386,7 +386,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
 <li><a href="#pourquoi-recoder-avant-tout-calcul" id="toc-pourquoi-recoder-avant-tout-calcul" class="nav-link active" data-scroll-target="#pourquoi-recoder-avant-tout-calcul"><span class="header-section-number">5.1</span> Pourquoi recoder avant tout calcul&nbsp;?</a></li>
   <li><a href="#codes-r%C3%A9serv%C3%A9s-6-et-9" id="toc-codes-réservés-6-et-9" class="nav-link" data-scroll-target="#codes-r%C3%A9serv%C3%A9s-6-et-9"><span class="header-section-number">5.2</span> Codes réservés&nbsp;: 6 et 9</a></li>
-  <li><a href="#questions-filtr%C3%A9es-la-case-vide" id="toc-questions-filtrées-la-case-vide" class="nav-link" data-scroll-target="#questions-filtr%C3%A9es-la-case-vide"><span class="header-section-number">5.3</span> Questions filtrées&nbsp;: la case vide</a></li>
+  <li><a href="#questions-filtr%C3%A9es-les-%C3%A9l%C3%A8ves-non-concern%C3%A9s" id="toc-questions-filtrées-les-élèves-non-concernés" class="nav-link" data-scroll-target="#questions-filtr%C3%A9es-les-%C3%A9l%C3%A8ves-non-concern%C3%A9s"><span class="header-section-number">5.3</span> Questions filtrées&nbsp;: les élèves non concernés</a></li>
   <li><a href="#des-%C3%A9tiquettes-aux-facteurs" id="toc-des-étiquettes-aux-facteurs" class="nav-link" data-scroll-target="#des-%C3%A9tiquettes-aux-facteurs"><span class="header-section-number">5.4</span> Des étiquettes aux facteurs</a></li>
   <li><a href="#variables-binaires" id="toc-variables-binaires" class="nav-link" data-scroll-target="#variables-binaires"><span class="header-section-number">5.5</span> Variables binaires</a></li>
   <li><a href="#variables-en-classes" id="toc-variables-en-classes" class="nav-link" data-scroll-target="#variables-en-classes"><span class="header-section-number">5.6</span> Variables en classes</a></li>
@@ -424,7 +424,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="callout-body-container callout-body">
 <ul>
 <li>Transformer les codes réservés (6 = réponse invalide, 9 = non-réponse) en valeurs manquantes.</li>
-<li>Traiter les cases vides des questions filtrées&nbsp;: les laisser manquantes, ou en déduire la réponse.</li>
+<li>Traiter les élèves non concernés par une question filtrée&nbsp;: les laisser manquants, ou en déduire la réponse.</li>
 <li>Convertir une variable étiquetée en facteur, ordonner et regrouper ses modalités.</li>
 <li>Construire une variable binaire, une variable en classes et un score simple à partir de plusieurs questions.</li>
 <li>Documenter chaque recodage pour l’annexe technique.</li>
@@ -475,15 +475,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Un enseignant peut avoir 6 ou 9 ans d’ancienneté (<code>qep_11</code>), une classe 99 élèves inscrits. La fonction ne touche pas aux variables sans étiquettes. Si le dictionnaire indique un code réservé pour une variable numérique, passez-le explicitement&nbsp;: <code>pasec_recoder_manquants(x, codes = c(96, 99))</code>.</p>
 </div>
 </div>
-</section><section id="questions-filtrées-la-case-vide" class="level2" data-number="5.3"><h2 data-number="5.3" class="anchored" data-anchor-id="questions-filtrées-la-case-vide">
-<span class="header-section-number">5.3</span> Questions filtrées&nbsp;: la case vide</h2>
-<p>Une question filtrée («&nbsp;Si oui, …&nbsp;») est <strong>vide</strong> pour les élèves qui n’étaient pas concernés. Ce n’est pas une non-réponse. Deux choix sont possibles&nbsp;:</p>
+</section><section id="questions-filtrées-les-élèves-non-concernés" class="level2" data-number="5.3"><h2 data-number="5.3" class="anchored" data-anchor-id="questions-filtrées-les-élèves-non-concernés">
+<span class="header-section-number">5.3</span> Questions filtrées&nbsp;: les élèves non concernés</h2>
+<p>Une question filtrée («&nbsp;Si oui, …&nbsp;») n’est posée qu’à une partie des élèves. Dans le questionnaire élève des fichiers diffusés, les élèves non concernés ont le <strong>code 9</strong>, comme ceux qui n’ont pas répondu&nbsp;; dans les questionnaires enseignant et directeur, leur case est <strong>vide</strong>. Dans les deux cas, ce n’est pas une non-réponse&nbsp;: seul le filtre permet de le savoir. Deux choix sont possibles&nbsp;:</p>
 <ol type="1">
 <li>
-<strong>Laisser vide</strong>&nbsp;: l’indicateur porte alors sur les seuls élèves concernés («&nbsp;parmi les élèves qui ont un manuel, X&nbsp;% peuvent le ramener&nbsp;»).</li>
+<strong>Laisser manquant</strong>&nbsp;: l’indicateur porte alors sur les seuls élèves concernés («&nbsp;parmi les élèves qui ont un manuel, X&nbsp;% peuvent le ramener&nbsp;»).</li>
 <li>
 <strong>Déduire la réponse</strong> quand la logique le permet&nbsp;: un élève sans manuel ne peut pas le ramener. Les arguments <code>si_vide</code> et <code>filtre</code> de <code>pasec_recoder_manquants()</code> le font.</li>
 </ol>
+<p>Pour les élèves désignés par <code>filtre</code>, <code>si_vide</code> remplace le code 9 comme la case vide&nbsp;; ailleurs, le 9 reste une non-réponse et devient <code>NA</code>. Même logique pour le contrôle de qualité&nbsp;: sans le filtre, les non-concernés gonfleraient le taux de non-réponse de qe6a_34. <code>pasec_taux_nr(eleves, "qe6a_34", filtres = c(qe6a_34 = "qe6a_33"))</code> les compte à part.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span></span>
@@ -695,7 +696,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="even">
 <td><code>manuel_maison</code></td>
 <td>qe6a_33, qe6a_34</td>
-<td>case vide → «&nbsp;Non&nbsp;» si qe6a_33 = 2 (pas de manuel)</td>
+<td>9 ou case vide → «&nbsp;Non&nbsp;» si qe6a_33 = 2 (pas de manuel)</td>
 <td>6, 9 → NA&nbsp;; NA si qe6a_33 = 6 ou 9</td>
 </tr>
 <tr class="odd">
@@ -708,7 +709,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table></section><section id="à-retenir" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="à-retenir">À retenir</h2>
 <ul>
 <li>Recodez les codes 6 et 9 avant tout calcul&nbsp;; <code>pasec_recoder_manquants()</code> les lit dans les étiquettes.</li>
-<li>Case vide d’une question filtrée ≠ non-réponse&nbsp;; une réponse «&nbsp;déduite&nbsp;» change la population de référence&nbsp;: écrivez-le.</li>
+<li>Élève non concerné par une question filtrée (code 9 ou case vide) ≠ non-réponse&nbsp;; une réponse «&nbsp;déduite&nbsp;» change la population de référence&nbsp;: écrivez-le.</li>
 <li>Facteurs&nbsp;: sans la modalité «&nbsp;Manquant&nbsp;», dans un ordre choisi, avec une référence explicite.</li>
 <li>
 <code>%in%</code> et <code>rowSums(na.rm = TRUE)</code> traitent silencieusement les <code>NA</code>&nbsp;: vérifiez.</li>

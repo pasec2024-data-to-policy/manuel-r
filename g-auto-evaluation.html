@@ -433,7 +433,7 @@ ul.task-list li input[type="checkbox"] {
 <ol type="1">
 <li>Quelle est la différence entre <code>dplyr::filter(PAYS = "Pays A")</code> et <code>dplyr::filter(PAYS == "Pays A")</code>&nbsp;?</li>
 <li>Pourquoi faut-il garder les colonnes <code>rwgt0</code>, <code>rwgt1</code>, <code>rwgt2</code>… quand on sélectionne des variables&nbsp;?</li>
-<li>La question qe6a_34 est vide pour un élève qui a répondu «&nbsp;Non&nbsp;» à qe6a_33. Que faire&nbsp;?</li>
+<li>La question qe6a_34 porte le code 9 pour un élève qui a répondu «&nbsp;Non&nbsp;» à qe6a_33. Que faire&nbsp;?</li>
 <li>Pourquoi <code>as.numeric(x %in% 1:2)</code> est-il dangereux quand <code>x</code> contient des <code>NA</code>&nbsp;?</li>
 <li>Après une jointure, la base compte 10&nbsp;800 lignes au lieu de 3&nbsp;600. Quelle est la cause probable&nbsp;?</li>
 </ol>
@@ -452,7 +452,7 @@ ul.task-list li input[type="checkbox"] {
 <ol type="1">
 <li>La première est une erreur (<code>=</code> nomme un argument)&nbsp;; la seconde compare (chapitre 4).</li>
 <li><code>rwgt0</code> est le poids final et les autres colonnes sont les poids répliqués&nbsp;: sans eux, ni estimation pondérée ni erreur-type JK2. Avec ces poids, filtrer la base avant de créer le plan ou utiliser <code>subset(plan, ...)</code> donne le même résultat (chapitres 4 et 7).</li>
-<li>Ce n’est pas une non-réponse&nbsp;: l’élève n’était pas concerné. On laisse vide, ou l’on déduit «&nbsp;Non&nbsp;» et on l’écrit dans l’annexe technique (chapitre 5).</li>
+<li>Ce n’est pas une non-réponse&nbsp;: l’élève n’était pas concerné. On laisse manquant, ou l’on déduit «&nbsp;Non&nbsp;» et on l’écrit dans l’annexe technique (chapitre 5).</li>
 <li><code>NA %in% 1:2</code> vaut <code>FALSE</code>&nbsp;: les non-réponses deviennent des 0 (chapitre 5).</li>
 <li>Une jointure par <code>ID_ECOLE</code> seul&nbsp;: chaque élève est relié aux écoles portant le même numéro dans les trois pays (chapitre 6).</li>
 </ol>

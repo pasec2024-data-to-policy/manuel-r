@@ -491,7 +491,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Des espaces autour de <code>&lt;-</code>, <code>=</code>, <code>+</code> et après les virgules&nbsp;; des lignes de moins de 80 caractères.</li>
 <li>
 <code>Ctrl + Maj + A</code> reformate la sélection dans RStudio.</li>
-<li>Un commentaire dit <strong>pourquoi</strong>&nbsp;: <code># case vide = élève sans manuel : recodé « Non »</code>.</li>
+<li>Un commentaire dit <strong>pourquoi</strong>&nbsp;: <code># qe6a_34 = 9 pour un élève sans manuel (non concerné) : recodé « Non »</code>.</li>
 </ul></section><section id="ne-pas-se-répéter" class="level3" data-number="12.1.2"><h3 data-number="12.1.2" class="anchored" data-anchor-id="ne-pas-se-répéter">
 <span class="header-section-number">12.1.2</span> Ne pas se répéter</h3>
 <p>Si vous copiez-collez un bloc plus de deux fois, écrivez une fonction&nbsp;:</p>
@@ -605,7 +605,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>PASEC_DATA_DIR=C:/donnees/PASEC2024</code></pre>
 </li>
 <li>
-<p><strong>Vérifiez <code>R/config.R</code> avec le dictionnaire des variables.</strong> Les noms y sont déjà ceux du dictionnaire officiel PASEC2024&nbsp;; le jeu simulé de l’atelier utilise les mêmes. Deux points restent à confirmer sur les fichiers diffusés&nbsp;:</p>
+<p><strong>Vérifiez <code>R/config.R</code> avec le dictionnaire des variables.</strong> Les noms y sont déjà ceux du dictionnaire officiel PASEC2024&nbsp;; le jeu simulé de l’atelier utilise les mêmes. Un point reste à confirmer, l’autre a été vérifié sur les fichiers diffusés&nbsp;:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -626,8 +626,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td>Questions filtrées</td>
-<td>case vide pour les élèves non concernés</td>
-<td>le codage effectif des filtres (le dictionnaire ne mentionne pas de code «&nbsp;non applicable&nbsp;»)</td>
+<td>code 9 pour les élèves non concernés (questionnaire élève)&nbsp;; case vide (enseignant, directeur)</td>
+<td>vérifié sur les fichiers de 6e année&nbsp;; à contrôler pour les autres niveaux</td>
 </tr>
 </tbody>
 </table>

@@ -683,7 +683,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td><code>pasec_controle_filtre(df, filtre, filtree)</code></td>
-<td>Question filtrée renseignée à tort, ou vide à tort</td>
+<td>Vraie réponse d’un élève non concerné, ou case vide d’un élève concerné</td>
 </tr>
 <tr class="odd">
 <td><code>pasec_controle_plage(df, var, min, max)</code></td>
@@ -698,8 +698,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>Lignes sans correspondant dans une autre table</td>
 </tr>
 <tr class="even">
-<td><code>pasec_taux_nr(df, vars)</code></td>
-<td>Réponses invalides, non-réponses et cases vides, avec total pondéré</td>
+<td><code>pasec_taux_nr(df, vars, filtres)</code></td>
+<td>Réponses invalides, non-réponses et cases vides, avec total pondéré&nbsp;; <code>filtres</code> compte à part les élèves non concernés</td>
 </tr>
 <tr class="odd">
 <td><code>pasec_controle_poids(df)</code></td>
