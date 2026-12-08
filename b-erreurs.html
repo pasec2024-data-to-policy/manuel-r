@@ -547,9 +547,9 @@ Figure&nbsp;B.1: Deux erreurs dans la console de RStudio (données simulées)
 <td>Compter les lignes avant et après&nbsp;; <code>relationship = "many-to-one"</code></td>
 </tr>
 <tr class="even">
-<td>Base filtrée avant le plan de sondage</td>
-<td>Erreurs-types fausses</td>
-<td><code>subset(plan, ...)</code> au lieu de <code>dplyr::filter(base, ...)</code></td>
+<td>Poids répliqués perdus par un <code>dplyr::select()</code></td>
+<td>Plan impossible à créer, ou erreurs-types fausses</td>
+<td>Garder <code>rwgt0</code> et toutes les répliques&nbsp;: <code>dplyr::select(..., dplyr::starts_with("rwgt"))</code></td>
 </tr>
 <tr class="odd">
 <td><code>%in%</code> ou <code>rowSums(na.rm = TRUE)</code> sur des <code>NA</code></td>
@@ -593,7 +593,7 @@ Figure&nbsp;B.1: Deux erreurs dans la console de RStudio (données simulées)
 </tr>
 <tr class="odd">
 <td>Connexion trop lente</td>
-<td>Installer depuis la clé USB de l’atelier (<em>Tools &gt; Install Packages &gt; Package Archive File</em>)</td>
+<td>Installer depuis le dossier hors ligne de l’atelier&nbsp;: <code>source(file.choose(), chdir = TRUE)</code>, puis choisir <code>installer_hors_ligne.R</code></td>
 </tr>
 <tr class="even">
 <td>Accents mal affichés dans un script</td>

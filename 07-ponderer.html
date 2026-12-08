@@ -588,11 +588,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>Le plan de sondage se crée sur la base complète
+<span class="screen-reader-only">Important</span>Un seul plan, avec tous ses poids
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Créez le plan <strong>sur tous les élèves</strong>, puis estimez par groupe (<code><a href="https://rdrr.io/pkg/survey/man/svyby.html">survey::svyby()</a></code>) ou sur un sous-ensemble (<code>subset(plan, ...)</code>). Ne filtrez jamais la base <em>avant</em> de créer le plan. Pour ajouter une variable après coup, utilisez <code>stats::update(plan, nouvelle = ...)</code>.</p>
+<p>Créez le plan une fois, puis estimez par groupe (<code><a href="https://rdrr.io/pkg/survey/man/svyby.html">survey::svyby()</a></code>) ou sur un sous-ensemble (<code>subset(plan, ...)</code>). Avec les poids répliqués du PASEC, filtrer la base avant de créer le plan donne les mêmes estimations et les mêmes erreurs-types que <code>subset(plan, ...)</code>&nbsp;: chaque réplique ne dépend que des poids de l’élève. Deux règles comptent vraiment&nbsp;: garder toutes les colonnes de poids (<code>rwgt0</code> et les répliques), et estimer un écart entre groupes dans un seul plan (<code>pasec_ecart()</code>, <code><a href="https://rdrr.io/pkg/survey/man/svyby.html">survey::svyby()</a></code>) plutôt qu’avec deux plans séparés, pour obtenir l’erreur-type de l’écart. Avec un plan par linéarisation (strates et grappes, <code><a href="https://rdrr.io/pkg/survey/man/svydesign.html">survey::svydesign()</a></code>), filtrer avant fausserait en revanche les erreurs-types&nbsp;: c’est l’origine de la règle «&nbsp;ne jamais filtrer avant&nbsp;». Pour ajouter une variable après coup, utilisez <code>stats::update(plan, nouvelle = ...)</code>.</p>
 </div>
 </div>
 </section><section id="estimer-avec-le-plan" class="level2" data-number="7.5"><h2 data-number="7.5" class="anchored" data-anchor-id="estimer-avec-le-plan">

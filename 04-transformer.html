@@ -696,7 +696,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <code>==</code> compare, <code>=</code> nomme&nbsp;; <code>%in%</code> teste l’appartenance à une liste.</li>
 <li>
 <code><a href="https://rdrr.io/pkg/dplyr/man/case-and-replace-when.html">dplyr::case_when()</a></code> pour les recodages en plusieurs modalités, avec <code>.default</code>.</li>
-<li>Ne jamais faire la moyenne des valeurs plausibles d’un élève&nbsp;; ne pas filtrer la base avant de créer le plan de sondage.</li>
+<li>Ne jamais faire la moyenne des valeurs plausibles d’un élève&nbsp;; garder les poids (<code>rwgt0</code>) et toutes les répliques (<code>rwgt1</code>, <code>rwgt2</code>…) quand on sélectionne des colonnes.</li>
 </ul></section><section id="exercices" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="exercices">Exercices</h2>
 <div class="exercice">
 <p><strong>Exercice 4.1 (Essentiel).</strong> Complétez le code pour obtenir, par pays, le nombre d’élèves et l’âge moyen (non pondéré) des <strong>filles</strong>.</p>
