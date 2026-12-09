@@ -414,7 +414,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   
 
 
-</header><div class="callout callout-style-default callout-tip callout-titled">
+</header><div class="cell" data-layout-align="center">
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Les résultats de ce chapitre
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Les résultats affichés sont calculés par l’atelier sur les micro-données PASEC2024 (tous les pays évalués à chaque niveau&nbsp;: 2e année, 6e année et fin de collège). Aucune donnée individuelle n’est publiée&nbsp;: si une sortie montre des lignes d’élèves, elle vient du jeu simulé. Sur le jeu simulé, le même code donne d’autres chiffres&nbsp;; la démarche est la même.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -481,8 +496,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="header-section-number">18.2</span> Le début de scolarité (2e année)</h2>
 <p>En 2e année, le test est passé <strong>individuellement et oralement</strong>&nbsp;; le questionnaire de l’élève est court (préfixe <code>qe2a_</code>). Le fichier se lit et se prépare comme celui de 6e année, avec <code>cfg = cfg2</code>. Sans les données réelles, <code>pasec_lire()</code> crée un jeu simulé de trois pays fictifs.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves2</span> <span class="op">&lt;-</span> <span class="fu">pasec_lire</span><span class="op">(</span>cfg <span class="op">=</span> <span class="va">cfg2</span><span class="op">)</span></span>
-<span><span class="va">v2</span> <span class="op">&lt;-</span> <span class="va">cfg2</span><span class="op">$</span><span class="va">variables</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves2</span> <span class="op">&lt;-</span> <span class="fu">pasec_lire</span><span class="op">(</span>cfg <span class="op">=</span> <span class="va">cfg2</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell" data-layout-align="center">
+<p>Ici, les résultats portent sur les vraies données des 16 pays évalués en 2e année&nbsp;: seule la lecture du fichier diffère (voir l’encadré en tête du chapitre). Les sorties de ce chapitre affichent les libellés du fichier («&nbsp;SENEGAL&nbsp;»)&nbsp;: pour un tableau publié, remplacez-les par les noms de publication avec <code>pasec_nom_pays(ID_PAYS)</code> (<a href="16-tableaux-publication.html" class="quarto-xref"><span>chapitre 16</span></a>).</p>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">v2</span> <span class="op">&lt;-</span> <span class="va">cfg2</span><span class="op">$</span><span class="va">variables</span></span>
 <span><span class="va">base2</span> <span class="op">&lt;-</span> <span class="va">eleves2</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span></span>
 <span>    PAYS  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">PAYS</span><span class="op">)</span>,</span>
@@ -491,47 +511,78 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>  <span class="op">)</span></span>
 <span><span class="va">plan2</span> <span class="op">&lt;-</span> <span class="fu">pasec_design</span><span class="op">(</span><span class="va">base2</span>, cfg <span class="op">=</span> <span class="va">cfg2</span><span class="op">)</span></span>
 <span><span class="fu">pasec_seuil</span><span class="op">(</span><span class="va">plan2</span>, <span class="st">"LECT"</span>, par <span class="op">=</span> <span class="st">"PAYS"</span>, cfg <span class="op">=</span> <span class="va">cfg2</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 5</span></span>
-<span><span class="co">#&gt;   terme  estimation erreur_type ic_bas ic_haut</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;       &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Pays A       61.8        4.00   54.0    69.6</span></span>
-<span><span class="co">#&gt; 2 Pays B       73.7        4.90   64.1    83.3</span></span>
-<span><span class="co">#&gt; 3 Pays C       47.2        4.22   39.0    55.5</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; # A tibble: 16 × 5</span></span>
+<span><span class="co">#&gt;    terme         estimation erreur_type ic_bas ic_haut</span></span>
+<span><span class="co">#&gt;    &lt;chr&gt;              &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt;  1 BENIN               41.5        2.73   36.1    46.8</span></span>
+<span><span class="co">#&gt;  2 BURUNDI             77.8        2.04   73.8    81.8</span></span>
+<span><span class="co">#&gt;  3 CAMEROUN            48.6        2.64   43.4    53.8</span></span>
+<span><span class="co">#&gt;  4 CONGO               72.3        3.01   66.4    78.2</span></span>
+<span><span class="co">#&gt;  5 CÔTE D'IVOIRE       47.5        2.82   41.9    53.0</span></span>
+<span><span class="co">#&gt;  6 DJIBOUTI            63.6        3.15   57.4    69.8</span></span>
+<span><span class="co">#&gt;  7 GABON               79.6        2.32   75.1    84.1</span></span>
+<span><span class="co">#&gt;  8 GUINEE              51.7        4.09   43.7    59.7</span></span>
+<span><span class="co">#&gt;  9 GUINÉE BISSAU       89.9        2.23   85.5    94.3</span></span>
+<span><span class="co">#&gt; 10 MADAGASCAR          60.4        2.39   55.7    65.1</span></span>
+<span><span class="co">#&gt; 11 MALI                36.8        3.77   29.4    44.2</span></span>
+<span><span class="co">#&gt; 12 NIGERIA             66.0        2.26   61.6    70.5</span></span>
+<span><span class="co">#&gt; 13 SAO TOME            78.9        1.53   75.9    81.9</span></span>
+<span><span class="co">#&gt; 14 SENEGAL             72.3        2.45   67.5    77.1</span></span>
+<span><span class="co">#&gt; 15 TCHAD               44.3        3.40   37.7    51.0</span></span>
+<span><span class="co">#&gt; 16 TOGO                21.4        2.27   16.9    25.8</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><code>pasec_design()</code> calcule l’atteinte du seuil et les niveaux avec les bornes de la 2e année, parce qu’on lui passe <code>cfg2</code>. Oublier <code>cfg = cfg2</code> appliquerait en silence les seuils de la 6e année&nbsp;: c’est l’erreur la plus probable de ce chapitre.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_niveaux</span><span class="op">(</span><span class="va">plan2</span>, <span class="st">"MATHS"</span>, par <span class="op">=</span> <span class="cn">NULL</span>, cfg <span class="op">=</span> <span class="va">cfg2</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_niveaux</span><span class="op">(</span><span class="va">plan2</span>, <span class="st">"MATHS"</span>, par <span class="op">=</span> <span class="cn">NULL</span>, cfg <span class="op">=</span> <span class="va">cfg2</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 4 × 5</span></span>
 <span><span class="co">#&gt;   terme            estimation erreur_type ic_bas ic_haut</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;                 &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Sous le niveau 1       11.0        1.68   7.69    14.3</span></span>
-<span><span class="co">#&gt; 2 Niveau 1               24.7        2.07  20.7     28.8</span></span>
-<span><span class="co">#&gt; 3 Niveau 2               31.5        2.07  27.4     35.5</span></span>
-<span><span class="co">#&gt; 4 Niveau 3               32.8        2.33  28.2     37.4</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; 1 Sous le niveau 1       8.15       0.631   6.92    9.39</span></span>
+<span><span class="co">#&gt; 2 Niveau 1              20.8        0.768  19.3    22.3 </span></span>
+<span><span class="co">#&gt; 3 Niveau 2              31.8        1.14   29.6    34.1 </span></span>
+<span><span class="co">#&gt; 4 Niveau 3              39.3        1.42   36.5    42.1</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>En mathématiques, la 2e année compte quatre catégories, du «&nbsp;sous le niveau 1&nbsp;» au niveau 3&nbsp;; le seuil est le niveau 2.</p>
+<p>En mathématiques, la 2e année compte quatre catégories, du «&nbsp;sous le niveau 1&nbsp;» au niveau 3&nbsp;; le seuil est le niveau 2. Avec <code>par = NULL</code>, les pourcentages portent sur l’ensemble des élèves de tous les pays du fichier, chaque pays pesant selon son nombre d’élèves&nbsp;: ce n’est pas la moyenne PASEC, qui est la moyenne simple des pays.</p>
 </section><section id="sans-indice-socio-économique" class="level2" data-number="18.3"><h2 data-number="18.3" class="anchored" data-anchor-id="sans-indice-socio-économique">
 <span class="header-section-number">18.3</span> Sans indice socio-économique</h2>
-<p>Le fichier de 2e année ne contient <strong>pas d’indice socio-économique</strong> (<code>SES</code>). Le seul repère sur le ménage est le questionnaire parents (<code>qp…</code>), qui pose deux problèmes. D’abord, il <strong>manque souvent</strong>&nbsp;: dans les données diffusées, environ 37&nbsp;% des élèves de 2e année (en part pondérée) n’ont pas de réponse valide à la question <code>qp05</code>, contre environ 11&nbsp;% en 6e année et 5&nbsp;% au collège. Ensuite, rien ne garantit qu’elle soit <strong>due au hasard</strong>&nbsp;: son niveau varie beaucoup d’un pays à l’autre (de 1&nbsp;% à plus de 60&nbsp;% des élèves de 2e année), et son lien avec les scores aussi. Il faut donc la mesurer, puis comparer les scores des répondants et des non-répondants.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># 1 = pas de réponse valide à qp05 (case vide, code 6 ou 9), comme dans le texte</span></span>
+<p>Le fichier de 2e année ne contient <strong>pas d’indice socio-économique</strong> (<code>SES</code>). Le seul repère sur le ménage est le questionnaire parents (<code>qp…</code>), qui pose deux problèmes. D’abord, il <strong>manque souvent</strong>&nbsp;: en moyenne sur les 16 pays, 37&nbsp;% des élèves de 2e année (part pondérée dans chaque pays) n’ont pas de réponse valide à la question <code>qp05</code>, contre 12&nbsp;% en 6e année et 6&nbsp;% au collège. Ensuite, rien ne garantit que cette non-réponse soit <strong>due au hasard</strong>&nbsp;: son niveau varie d’un pays à l’autre (de 1&nbsp;% à 70&nbsp;% des élèves de 2e année), et son lien avec les scores peut varier aussi. Il faut donc la mesurer, puis comparer les scores des répondants et des non-répondants.</p>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># 1 = pas de réponse valide à qp05 (case vide, code 6 ou 9), comme dans le texte</span></span>
 <span><span class="va">plan2</span> <span class="op">&lt;-</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/update.html">update</a></span><span class="op">(</span><span class="va">plan2</span>, sans_qp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="fu">pasec_recoder_manquants</span><span class="op">(</span><span class="va">qp05</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/svyby.html">svyby</a></span><span class="op">(</span><span class="op">~</span><span class="va">sans_qp</span>, <span class="op">~</span><span class="va">PAYS</span>, <span class="va">plan2</span>, <span class="fu">survey</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/survey/man/surveysummary.html">svymean</a></span><span class="op">)</span></span>
-<span><span class="co">#&gt;          PAYS   sans_qp         se</span></span>
-<span><span class="co">#&gt; Pays A Pays A 0.3442835 0.03435984</span></span>
-<span><span class="co">#&gt; Pays B Pays B 0.4060113 0.04479042</span></span>
-<span><span class="co">#&gt; Pays C Pays C 0.4193590 0.04781169</span></span>
-<span><span class="fu">pasec_ecart</span><span class="op">(</span><span class="va">plan2</span>, <span class="st">"LECT"</span>, <span class="st">"sans_qp"</span>, controles <span class="op">=</span> <span class="st">"PAYS"</span>, cfg <span class="op">=</span> <span class="va">cfg2</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span><span class="co">#&gt;                        PAYS    sans_qp          se</span></span>
+<span><span class="co">#&gt; BENIN                 BENIN 0.01368051 0.003928184</span></span>
+<span><span class="co">#&gt; BURUNDI             BURUNDI 0.17337933 0.025261731</span></span>
+<span><span class="co">#&gt; CAMEROUN           CAMEROUN 0.41234846 0.027029830</span></span>
+<span><span class="co">#&gt; CONGO                 CONGO 0.32484426 0.047196175</span></span>
+<span><span class="co">#&gt; CÔTE D'IVOIRE CÔTE D'IVOIRE 0.46224712 0.033803322</span></span>
+<span><span class="co">#&gt; DJIBOUTI           DJIBOUTI 0.10951180 0.031867427</span></span>
+<span><span class="co">#&gt; GABON                 GABON 0.62744337 0.029656929</span></span>
+<span><span class="co">#&gt; GUINEE               GUINEE 0.65892699 0.020506748</span></span>
+<span><span class="co">#&gt; GUINÉE BISSAU GUINÉE BISSAU 0.22762435 0.026736023</span></span>
+<span><span class="co">#&gt; MADAGASCAR       MADAGASCAR 0.23199597 0.033667121</span></span>
+<span><span class="co">#&gt; MALI                   MALI 0.69954384 0.022611625</span></span>
+<span><span class="co">#&gt; NIGERIA             NIGERIA 0.36931861 0.044505573</span></span>
+<span><span class="co">#&gt; SAO TOME           SAO TOME 0.62205298 0.010144113</span></span>
+<span><span class="co">#&gt; SENEGAL             SENEGAL 0.54573708 0.020758116</span></span>
+<span><span class="co">#&gt; TCHAD                 TCHAD 0.38696660 0.043472999</span></span>
+<span><span class="co">#&gt; TOGO                   TOGO 0.07777466 0.020994227</span></span>
+<span><span class="va">ecart_qp2</span> <span class="op">&lt;-</span> <span class="fu">pasec_ecart</span><span class="op">(</span><span class="va">plan2</span>, <span class="st">"LECT"</span>, <span class="st">"sans_qp"</span>, controles <span class="op">=</span> <span class="st">"PAYS"</span>, cfg <span class="op">=</span> <span class="va">cfg2</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="va">terme</span> <span class="op">==</span> <span class="st">"sans_qp"</span><span class="op">)</span></span>
+<span><span class="va">ecart_qp2</span></span>
 <span><span class="co">#&gt; # A tibble: 1 × 6</span></span>
 <span><span class="co">#&gt;   terme   estimation erreur_type ic_bas ic_haut p_valeur</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;        &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 sans_qp      -19.2        8.15  -35.2   -3.20   0.0187</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; 1 sans_qp       2.66        9.94  -16.8    22.1    0.789</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Un écart négatif signifie que les élèves sans questionnaire parents ont, en moyenne, des scores plus faibles&nbsp;; s’il est significatif, toute analyse fondée sur les réponses des parents porte sur une population <strong>plus favorisée que l’ensemble</strong> des élèves. Sur les fichiers diffusés (16 pays, à pays donné), cet écart n’est pas significatif en 2e année&nbsp;; en 6e année, les élèves sans réponse à <code>qp05</code> ont environ 17 points de moins en lecture. Ces chiffres sont des calculs de l’atelier, pas des résultats publiés par le PASEC.</p>
+<div class="cell" data-layout-align="center">
+<p>Un écart négatif signifie que les élèves sans questionnaire parents ont, en moyenne, des scores plus faibles&nbsp;; s’il est significatif, toute analyse fondée sur les réponses des parents porte sur des élèves <strong>aux scores plus élevés que l’ensemble</strong> des élèves. Sur les vraies données, à pays donné, en 2e année (16 pays), l’écart n’est pas significatif au seuil de 5&nbsp;% (2,7 points, IC à 95&nbsp;%&nbsp;: −16,8 à 22,1&nbsp;; p = 0,789)&nbsp;: ce résultat ne prouve pas l’absence de sélectivité, l’intervalle restant compatible avec des écarts dans les deux sens&nbsp;; en 6e année (16 pays), les élèves sans réponse à <code>qp05</code> ont en moyenne 16,6 points de moins en lecture (IC à 95&nbsp;%&nbsp;: −22,9 à −10,3&nbsp;; p &lt; 0,001). Ces chiffres sont des calculs de l’atelier, pas des résultats publiés par le PASEC.</p>
+</div>
 <p>On peut tout de même construire un repère de niveau de vie, par exemple le nombre de biens que le ménage déclare posséder (<code>qp28_1</code> à <code>qp28_8</code>). Il ne vaut que pour les ménages qui ont répondu.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">biens_qp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="st">"qp28_"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">8</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">biens_qp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="st">"qp28_"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">8</span><span class="op">)</span></span>
 <span><span class="va">base2</span> <span class="op">&lt;-</span> <span class="va">base2</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/across.html">across</a></span><span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/tidyselect/man/all_of.html">all_of</a></span><span class="op">(</span><span class="va">biens_qp</span><span class="op">)</span>, \<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fl">2</span> <span class="op">-</span> <span class="fu">pasec_recoder_manquants</span><span class="op">(</span><span class="va">x</span><span class="op">)</span>, .names <span class="op">=</span> <span class="st">"b_{.col}"</span><span class="op">)</span>,</span>
 <span>                nb_biens_qp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/colSums.html">rowSums</a></span><span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/across.html">across</a></span><span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/tidyselect/man/starts_with.html">starts_with</a></span><span class="op">(</span><span class="st">"b_qp28"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
@@ -540,9 +591,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span><span class="fu">pasec_ecart</span><span class="op">(</span><span class="va">plan2_rep</span>, <span class="st">"LECT"</span>, <span class="st">"nb_biens_qp"</span>, controles <span class="op">=</span> <span class="st">"PAYS"</span>, cfg <span class="op">=</span> <span class="va">cfg2</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="va">terme</span> <span class="op">==</span> <span class="st">"nb_biens_qp"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 1 × 6</span></span>
-<span><span class="co">#&gt;   terme       estimation erreur_type ic_bas ic_haut p_valeur</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;            &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 nb_biens_qp       6.54        2.54   1.56    11.5   0.0101</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt;   terme       estimation erreur_type ic_bas ic_haut  p_valeur</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;            &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;     &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 nb_biens_qp       12.6        2.88   6.95    18.2 0.0000122</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>L’estimation donne l’écart de score associé à un bien de plus, <strong>parmi les élèves dont les parents ont répondu à toutes les questions sur les biens</strong>. Une note doit le dire, et donner la part des élèves concernés.</p>
 <div class="callout callout-style-default callout-important callout-titled">
@@ -562,8 +613,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="header-section-number">18.4</span> La fin de collège</h2>
 <p>Le fichier du collège suit la même logique, avec d’autres préfixes&nbsp;: <code>qec_</code> pour l’élève, <code>qdc_</code> pour le chef d’établissement et <code>qpc_</code> pour les enseignants. Il couvre 14 pays (ni le Cameroun ni le Nigéria) et compte 90 répliques.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves10</span> <span class="op">&lt;-</span> <span class="fu">pasec_lire</span><span class="op">(</span>cfg <span class="op">=</span> <span class="va">cfg10</span><span class="op">)</span></span>
-<span><span class="va">v10</span> <span class="op">&lt;-</span> <span class="va">cfg10</span><span class="op">$</span><span class="va">variables</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves10</span> <span class="op">&lt;-</span> <span class="fu">pasec_lire</span><span class="op">(</span>cfg <span class="op">=</span> <span class="va">cfg10</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Ici, les résultats portent sur les vraies données des 14 pays évalués en fin de collège.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">v10</span> <span class="op">&lt;-</span> <span class="va">cfg10</span><span class="op">$</span><span class="va">variables</span></span>
 <span><span class="va">base10</span> <span class="op">&lt;-</span> <span class="va">eleves10</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span></span>
 <span>    PAYS  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">PAYS</span><span class="op">)</span>,</span>
@@ -573,13 +627,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span><span class="va">plan10</span> <span class="op">&lt;-</span> <span class="fu">pasec_design</span><span class="op">(</span><span class="va">base10</span>, cfg <span class="op">=</span> <span class="va">cfg10</span><span class="op">)</span></span>
 <span><span class="fu">pasec_niveaux</span><span class="op">(</span><span class="va">plan10</span>, <span class="st">"MATHS"</span>, par <span class="op">=</span> <span class="cn">NULL</span>, cfg <span class="op">=</span> <span class="va">cfg10</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 5 × 5</span></span>
-<span><span class="co">#&gt;   terme    estimation erreur_type  ic_bas ic_haut</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;         &lt;dbl&gt;       &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Niveau 1     37.0         2.80  31.5     42.5  </span></span>
-<span><span class="co">#&gt; 2 Niveau 2     39.6         2.29  35.2     44.1  </span></span>
-<span><span class="co">#&gt; 3 Niveau 3     15.5         1.38  12.8     18.2  </span></span>
-<span><span class="co">#&gt; 4 Niveau 4      7.59        0.995  5.64     9.54 </span></span>
-<span><span class="co">#&gt; 5 Niveau 5      0.253       0.143 -0.0265   0.532</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt;   terme    estimation erreur_type ic_bas ic_haut</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;         &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 Niveau 1      37.0        0.875  35.2    38.7 </span></span>
+<span><span class="co">#&gt; 2 Niveau 2      38.5        0.553  37.4    39.6 </span></span>
+<span><span class="co">#&gt; 3 Niveau 3      14.5        0.518  13.5    15.5 </span></span>
+<span><span class="co">#&gt; 4 Niveau 4       8.54       0.510   7.54    9.54</span></span>
+<span><span class="co">#&gt; 5 Niveau 5       1.46       0.161   1.15    1.78</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>En mathématiques, l’échelle du collège compte cinq niveaux, sans catégorie «&nbsp;sous le niveau 1&nbsp;».</p>
 <p>Rappelons aussi que les élèves évalués en fin de collège sont ceux qui y sont parvenus. Dans plusieurs pays, une part importante d’une génération n’achève pas le primaire&nbsp;: le rapport sur le primaire donne, pour cinq pays, des taux d’achèvement de 47,5&nbsp;% à 79,0&nbsp;% (tableau 1.2, données de l’ISU). Un résultat du collège décrit donc une <strong>population sélectionnée</strong>, pas toute la génération.</p>
@@ -587,13 +641,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="header-section-number">18.4.1</span> Deux enseignants par élève</h3>
 <p>Chaque élève de collège est relié à <strong>deux enseignants</strong>&nbsp;: celui de mathématiques (suffixe <code>_math</code>) et celui de langue (suffixe <code>_langue</code>). Les mêmes questions apparaissent deux fois.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ens10</span> <span class="op">&lt;-</span> <span class="fu">pasec_lire</span><span class="op">(</span><span class="st">"enseignants"</span>, cfg <span class="op">=</span> <span class="va">cfg10</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/grep.html">grep</a></span><span class="op">(</span><span class="st">"^qpc_05"</span>, <span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">ens10</span><span class="op">)</span>, value <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ens10</span> <span class="op">&lt;-</span> <span class="fu">pasec_lire</span><span class="op">(</span><span class="st">"enseignants"</span>, cfg <span class="op">=</span> <span class="va">cfg10</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/grep.html">grep</a></span><span class="op">(</span><span class="st">"^qpc_05"</span>, <span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">ens10</span><span class="op">)</span>, value <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "qpc_05_math"   "qpc_05_langue"</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>La règle est simple&nbsp;: on relie <strong>l’enseignant de mathématiques aux scores de mathématiques</strong>, et l’enseignant de langue aux scores de lecture. Exemple avec la durée de la formation initiale (<code>qpc_05_…</code>, deux ans ou plus = modalités 4 et 5).</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">plan10</span> <span class="op">&lt;-</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/update.html">update</a></span><span class="op">(</span><span class="va">plan10</span>,   <span class="co"># NA si le questionnaire manque ou la réponse est invalide</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">plan10</span> <span class="op">&lt;-</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/update.html">update</a></span><span class="op">(</span><span class="va">plan10</span>,   <span class="co"># NA si le questionnaire manque ou la réponse est invalide</span></span>
 <span>  formation_2ans_math   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="fu">pasec_recoder_manquants</span><span class="op">(</span><span class="va">qpc_05_math</span><span class="op">)</span> <span class="op">&gt;=</span> <span class="fl">4</span><span class="op">)</span>,</span>
 <span>  formation_2ans_langue <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="fu">pasec_recoder_manquants</span><span class="op">(</span><span class="va">qpc_05_langue</span><span class="op">)</span> <span class="op">&gt;=</span> <span class="fl">4</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu">pasec_ecart_brut_controle</span><span class="op">(</span><span class="va">plan10</span>, <span class="st">"MATHS"</span>, <span class="st">"formation_2ans_math"</span>, controles <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"SES"</span>, <span class="st">"PAYS"</span><span class="op">)</span>, cfg <span class="op">=</span> <span class="va">cfg10</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -602,47 +658,50 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span><span class="co">#&gt; # A tibble: 1 × 5</span></span>
 <span><span class="co">#&gt;    brut controle et_controle p_controle n_eleves</span></span>
 <span><span class="co">#&gt;   &lt;dbl&gt;    &lt;dbl&gt;       &lt;dbl&gt;      &lt;dbl&gt;    &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1  14.5     11.0        11.2      0.323     2220</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; 1 -1.26     5.50        4.66      0.238    49935</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><code>pasec_ecart_brut_controle()</code> estime l’écart brut puis l’écart à caractéristiques égales sur les mêmes élèves&nbsp;: ceux dont l’enseignant a répondu et dont l’indice <code>SES</code> est renseigné (colonne <code>n_eleves</code>). Les colonnes ont été renommées pour l’affichage&nbsp;: <code>et_controle</code> et <code>p_controle</code> sont l’erreur-type et la p-valeur de l’écart contrôlé. La variable vient du questionnaire enseignant&nbsp;: elle ne varie qu’entre écoles. Le résultat repose donc sur le nombre d’écoles, et non d’élèves (<a href="14-richesse.html" class="quarto-xref"><span>Chapitre 14</span></a>). Il décrit une <strong>association</strong>, pas l’effet d’une formation plus longue.</p>
+<p><code>pasec_ecart_brut_controle()</code> estime l’écart brut puis l’écart à caractéristiques égales sur les mêmes élèves&nbsp;: ceux dont l’enseignant a répondu et dont l’indice <code>SES</code> est renseigné (colonne <code>n_eleves</code>). Les colonnes ont été renommées pour l’affichage&nbsp;: <code>et_controle</code> et <code>p_controle</code> sont l’erreur-type et la p-valeur de l’écart contrôlé. La variable vient du questionnaire enseignant&nbsp;: elle ne varie qu’entre écoles. Le résultat repose donc sur le nombre d’écoles, et non d’élèves (<a href="14-richesse.html" class="quarto-xref"><span>chapitre 14</span></a>). Il décrit une <strong>association</strong>, pas l’effet d’une formation plus longue.</p>
 </section></section><section id="comparer-les-niveaux-sans-les-confondre" class="level2" data-number="18.5"><h2 data-number="18.5" class="anchored" data-anchor-id="comparer-les-niveaux-sans-les-confondre">
 <span class="header-section-number">18.5</span> Comparer les niveaux sans les confondre</h2>
 <p>Ce qu’on peut comparer d’un niveau à l’autre, ce sont des <strong>indicateurs relatifs</strong>, calculés chacun sur sa propre échelle et dits comme tels. Exemple&nbsp;: l’écart entre filles et garçons dans la part d’élèves au-dessus du seuil, à chaque niveau.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ecart_fg</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">plan</span>, <span class="va">cfg</span>, <span class="va">niveau</span><span class="op">)</span> <span class="op">{</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ecart_fg</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">plan</span>, <span class="va">cfg</span>, <span class="va">niveau</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">c_fg</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>`Filles - garçons` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>Garçon <span class="op">=</span> <span class="op">-</span><span class="fl">1</span>, Fille <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
 <span>  <span class="fu">purrr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/purrr/man/map_dfr.html">map_dfr</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"LECT"</span>, <span class="st">"MATHS"</span><span class="op">)</span>, \<span class="op">(</span><span class="va">dom</span><span class="op">)</span></span>
 <span>    <span class="fu">pasec_contrastes</span><span class="op">(</span><span class="va">plan</span>, <span class="va">dom</span>, <span class="st">"sexe"</span>, <span class="va">c_fg</span>, type <span class="op">=</span> <span class="st">"seuil"</span>, cfg <span class="op">=</span> <span class="va">cfg</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>      <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/transmute.html">transmute</a></span><span class="op">(</span>niveau <span class="op">=</span> <span class="va">niveau</span>, domaine <span class="op">=</span> <span class="va">cfg</span><span class="op">$</span><span class="va">domaines</span><span class="op">[[</span><span class="va">dom</span><span class="op">]</span><span class="op">]</span>,</span>
 <span>                       ecart_points_pct <span class="op">=</span> <span class="fl">100</span> <span class="op">*</span> <span class="va">estimation</span>, erreur_type <span class="op">=</span> <span class="fl">100</span> <span class="op">*</span> <span class="va">erreur_type</span>, <span class="va">p_valeur</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
-<span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/bind_rows.html">bind_rows</a></span><span class="op">(</span></span>
+<span><span class="va">fg</span> <span class="op">&lt;-</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/bind_rows.html">bind_rows</a></span><span class="op">(</span></span>
 <span>  <span class="fu">ecart_fg</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">plan2</span>, <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">sexe</span><span class="op">)</span><span class="op">)</span>, <span class="va">cfg2</span>, <span class="st">"2e année"</span><span class="op">)</span>,</span>
 <span>  <span class="fu">ecart_fg</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">plan</span>, <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">sexe</span><span class="op">)</span><span class="op">)</span>, <span class="va">PASEC</span>, <span class="st">"6e année"</span><span class="op">)</span>,</span>
 <span>  <span class="fu">ecart_fg</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">plan10</span>, <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">sexe</span><span class="op">)</span><span class="op">)</span>, <span class="va">cfg10</span>, <span class="st">"Fin de collège"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
+<span><span class="va">fg</span></span>
 <span><span class="co">#&gt; # A tibble: 6 × 5</span></span>
-<span><span class="co">#&gt;   niveau         domaine       ecart_points_pct erreur_type p_valeur</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;          &lt;chr&gt;                    &lt;dbl&gt;       &lt;dbl&gt;    &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 2e année       Langue                  0.0822        2.52   0.974 </span></span>
-<span><span class="co">#&gt; 2 2e année       Mathématiques           1.20          3.39   0.723 </span></span>
-<span><span class="co">#&gt; 3 6e année       Lecture                 5.70          2.24   0.0108</span></span>
-<span><span class="co">#&gt; 4 6e année       Mathématiques          -3.26          2.37   0.169 </span></span>
-<span><span class="co">#&gt; 5 Fin de collège Lecture                 3.51          2.39   0.142 </span></span>
-<span><span class="co">#&gt; 6 Fin de collège Mathématiques          -3.21          1.76   0.0680</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt;   niveau         domaine       ecart_points_pct erreur_type   p_valeur</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;          &lt;chr&gt;                    &lt;dbl&gt;       &lt;dbl&gt;      &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 2e année       Langue                   0.378       1.12  0.734     </span></span>
+<span><span class="co">#&gt; 2 2e année       Mathématiques           -1.83        1.23  0.135     </span></span>
+<span><span class="co">#&gt; 3 6e année       Lecture                  3.98        0.886 0.00000711</span></span>
+<span><span class="co">#&gt; 4 6e année       Mathématiques            0.708       0.651 0.277     </span></span>
+<span><span class="co">#&gt; 5 Fin de collège Lecture                  2.77        1.20  0.0213    </span></span>
+<span><span class="co">#&gt; 6 Fin de collège Mathématiques           -2.02        0.974 0.0382</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Chaque ligne se lit dans son propre niveau&nbsp;: «&nbsp;en 2e année, la part de filles au-dessus du seuil en langue dépasse celle des garçons de … points de pourcentage&nbsp;». On peut dire si l’écart est significatif à chaque niveau, et s’il change de signe. On ne peut pas dire que l’écart «&nbsp;se creuse&nbsp;» ou «&nbsp;se résorbe&nbsp;» au fil de la scolarité&nbsp;: les seuils sont placés différemment dans chaque distribution, et ce ne sont pas les mêmes élèves.</p>
+<p>Chaque ligne se lit dans son propre niveau&nbsp;: «&nbsp;en 2e année, l’écart entre filles et garçons dans la part d’élèves au-dessus du seuil en langue (0,4 point de pourcentage) n’est pas significatif au seuil de 5&nbsp;%&nbsp;: on ne peut pas conclure à une différence&nbsp;». On peut dire si l’écart est significatif à chaque niveau, et s’il change de signe. On ne peut pas dire que l’écart «&nbsp;se creuse&nbsp;» ou «&nbsp;se résorbe&nbsp;» au fil de la scolarité&nbsp;: les seuils sont placés différemment dans chaque distribution, et ce ne sont pas les mêmes élèves.</p>
+<div class="cell" data-layout-align="center">
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Les données simulées
+<span class="screen-reader-only">Note</span>Des agrégats sur plusieurs pays
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Les trois jeux simulés de ce chapitre sont indépendants et leurs résultats sont inventés. Avec les vraies données, ajoutez la source et l’année, et restreignez-vous aux pays évalués aux niveaux que vous comparez.</p>
+<p>Chaque ligne du tableau réunit tous les pays évalués à ce niveau, chaque pays pesant selon son nombre d’élèves&nbsp;: ce ne sont pas des moyennes PASEC, qui sont des moyennes simples des pays. La 2e année et la 6e année portent sur les mêmes 16 pays&nbsp;; la fin de collège sur 14 pays (tous évalués aux deux autres niveaux)&nbsp;: la ligne de la fin de collège ne porte donc pas sur les mêmes pays que les autres. Pour une comparaison publiée, restreignez-vous aux pays évalués aux niveaux que vous comparez, présentez les résultats pays par pays et citez la source («&nbsp;Source&nbsp;: PASEC2024 (CONFEMEN). Calculs de l’auteur.&nbsp;»). Les chiffres officiels sont ceux des rapports internationaux PASEC2024.</p>
+</div>
 </div>
 </div>
 </section><section id="à-retenir" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="à-retenir">À retenir</h2>
@@ -650,7 +709,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>
 <code>pasec_config("2A")</code> et <code>pasec_config("10A")</code> donnent la configuration d’un niveau&nbsp;; passez-la à <strong>toutes</strong> les fonctions avec <code>cfg =</code>.</li>
 <li>Chaque niveau a sa propre échelle et ses propres seuils&nbsp;: pas de progression d’un niveau à l’autre.</li>
-<li>En 2e année, pas d’indice socio-économique, et un questionnaire parents souvent manquant, de façon sélective&nbsp;: donnez le taux de réponse.</li>
+<li>En 2e année, pas d’indice socio-économique, et un questionnaire parents souvent manquant, dont la sélectivité doit être vérifiée en comparant répondants et non-répondants&nbsp;: donnez le taux de réponse.</li>
 <li>Au collège, deux enseignants par élève&nbsp;: reliez chaque enseignant au domaine qu’il enseigne.</li>
 <li>Les élèves de fin de collège sont une population sélectionnée.</li>
 </ul></section><section id="exercices" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="exercices">Exercices</h2>
@@ -658,7 +717,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Exercice 18.1 (Essentiel).</strong> Calculez, pour chaque pays, le score moyen et la part d’élèves au-dessus du seuil en mathématiques en 2e année. Vérifiez que le seuil utilisé est bien 489,03.</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -667,25 +726,51 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">cfg2</span><span class="op">$</span><span class="va">seuil</span><span class="op">[[</span><span class="st">"MATHS"</span><span class="op">]</span><span class="op">]</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">cfg2</span><span class="op">$</span><span class="va">seuil</span><span class="op">[[</span><span class="st">"MATHS"</span><span class="op">]</span><span class="op">]</span></span>
 <span><span class="co">#&gt; [1] 489.03</span></span>
 <span><span class="fu">pasec_moyenne</span><span class="op">(</span><span class="va">plan2</span>, <span class="st">"MATHS"</span>, par <span class="op">=</span> <span class="st">"PAYS"</span>, cfg <span class="op">=</span> <span class="va">cfg2</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 5</span></span>
-<span><span class="co">#&gt;   terme  estimation erreur_type ic_bas ic_haut</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;       &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Pays A       537.        9.19   519.    555.</span></span>
-<span><span class="co">#&gt; 2 Pays B       570.       13.3    544.    596.</span></span>
-<span><span class="co">#&gt; 3 Pays C       508.       10.6    487.    528.</span></span>
+<span><span class="co">#&gt; # A tibble: 16 × 5</span></span>
+<span><span class="co">#&gt;    terme         estimation erreur_type ic_bas ic_haut</span></span>
+<span><span class="co">#&gt;    &lt;chr&gt;              &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt;  1 BENIN               495.        5.30   484.    505.</span></span>
+<span><span class="co">#&gt;  2 BURUNDI             596.        3.52   589.    603.</span></span>
+<span><span class="co">#&gt;  3 CAMEROUN            510.        6.25   498.    522.</span></span>
+<span><span class="co">#&gt;  4 CONGO               611.        6.12   599.    623.</span></span>
+<span><span class="co">#&gt;  5 CÔTE D'IVOIRE       528.        5.63   516.    539.</span></span>
+<span><span class="co">#&gt;  6 DJIBOUTI            547.        7.84   532.    563.</span></span>
+<span><span class="co">#&gt;  7 GABON               603.        6.90   590.    617.</span></span>
+<span><span class="co">#&gt;  8 GUINEE              563.        9.10   545.    581.</span></span>
+<span><span class="co">#&gt;  9 GUINÉE BISSAU       593.        5.63   582.    604.</span></span>
+<span><span class="co">#&gt; 10 MADAGASCAR          550.        2.85   544.    556.</span></span>
+<span><span class="co">#&gt; 11 MALI                511.        8.99   493.    528.</span></span>
+<span><span class="co">#&gt; 12 NIGERIA             555.        5.60   544.    566.</span></span>
+<span><span class="co">#&gt; 13 SAO TOME            553.        2.52   548.    558.</span></span>
+<span><span class="co">#&gt; 14 SENEGAL             555.        3.51   548.    562.</span></span>
+<span><span class="co">#&gt; 15 TCHAD               517.        5.89   505.    528.</span></span>
+<span><span class="co">#&gt; 16 TOGO                486.        6.63   473.    499.</span></span>
 <span><span class="fu">pasec_seuil</span><span class="op">(</span><span class="va">plan2</span>, <span class="st">"MATHS"</span>, par <span class="op">=</span> <span class="st">"PAYS"</span>, cfg <span class="op">=</span> <span class="va">cfg2</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 5</span></span>
-<span><span class="co">#&gt;   terme  estimation erreur_type ic_bas ic_haut</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;       &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Pays A       68.1        3.84   60.5    75.6</span></span>
-<span><span class="co">#&gt; 2 Pays B       76.8        4.52   68.0    85.7</span></span>
-<span><span class="co">#&gt; 3 Pays C       56.7        4.85   47.2    66.2</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; # A tibble: 16 × 5</span></span>
+<span><span class="co">#&gt;    terme         estimation erreur_type ic_bas ic_haut</span></span>
+<span><span class="co">#&gt;    &lt;chr&gt;              &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt;  1 BENIN               51.9       2.44    47.1    56.7</span></span>
+<span><span class="co">#&gt;  2 BURUNDI             96.3       0.670   94.9    97.6</span></span>
+<span><span class="co">#&gt;  3 CAMEROUN            58.6       2.32    54.1    63.2</span></span>
+<span><span class="co">#&gt;  4 CONGO               92.7       1.72    89.3    96.0</span></span>
+<span><span class="co">#&gt;  5 CÔTE D'IVOIRE       63.5       2.21    59.1    67.8</span></span>
+<span><span class="co">#&gt;  6 DJIBOUTI            74.9       3.69    67.7    82.1</span></span>
+<span><span class="co">#&gt;  7 GABON               92.4       1.51    89.4    95.3</span></span>
+<span><span class="co">#&gt;  8 GUINEE              76.8       2.48    72.0    81.7</span></span>
+<span><span class="co">#&gt;  9 GUINÉE BISSAU       89.7       1.90    85.9    93.4</span></span>
+<span><span class="co">#&gt; 10 MADAGASCAR          83.2       1.60    80.1    86.4</span></span>
+<span><span class="co">#&gt; 11 MALI                57.2       3.09    51.1    63.2</span></span>
+<span><span class="co">#&gt; 12 NIGERIA             73.5       1.58    70.4    76.6</span></span>
+<span><span class="co">#&gt; 13 SAO TOME            79.1       1.15    76.8    81.3</span></span>
+<span><span class="co">#&gt; 14 SENEGAL             79.2       1.78    75.7    82.6</span></span>
+<span><span class="co">#&gt; 15 TCHAD               62.5       2.89    56.8    68.1</span></span>
+<span><span class="co">#&gt; 16 TOGO                45.9       3.18    39.6    52.1</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Le seuil vient de <code>cfg2</code>. Si vous obtenez d’autres pourcentages, vérifiez que <code>cfg = cfg2</code> figure à la fois dans <code>pasec_design()</code> et dans <code>pasec_seuil()</code>.</p>
 </div>
@@ -695,7 +780,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Exercice 18.2 (Avancé).</strong> Au collège, la disponibilité d’un manuel pour l’enseignant de langue (<code>qpc_24_langue</code>) est-elle associée au score de lecture, à niveau socio-économique et pays égaux&nbsp;? Faites ensuite, à tort, le même calcul avec l’enseignant de mathématiques (<code>qpc_24_math</code>)&nbsp;: pourquoi ce second calcul n’a-t-il pas de sens&nbsp;?</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -704,21 +789,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">plan10</span> <span class="op">&lt;-</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/update.html">update</a></span><span class="op">(</span><span class="va">plan10</span>,</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">plan10</span> <span class="op">&lt;-</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/update.html">update</a></span><span class="op">(</span><span class="va">plan10</span>,</span>
 <span>  manuel_langue <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="fu">pasec_recoder_manquants</span><span class="op">(</span><span class="va">qpc_24_langue</span><span class="op">)</span> <span class="op">==</span> <span class="fl">1</span><span class="op">)</span>,</span>
 <span>  manuel_math   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="fu">pasec_recoder_manquants</span><span class="op">(</span><span class="va">qpc_24_math</span><span class="op">)</span> <span class="op">==</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu">pasec_ecart_brut_controle</span><span class="op">(</span><span class="va">plan10</span>, <span class="st">"LECT"</span>, <span class="st">"manuel_langue"</span>, controles <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"SES"</span>, <span class="st">"PAYS"</span><span class="op">)</span>, cfg <span class="op">=</span> <span class="va">cfg10</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span><span class="va">m_langue</span> <span class="op">&lt;-</span> <span class="fu">pasec_ecart_brut_controle</span><span class="op">(</span><span class="va">plan10</span>, <span class="st">"LECT"</span>, <span class="st">"manuel_langue"</span>, controles <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"SES"</span>, <span class="st">"PAYS"</span><span class="op">)</span>, cfg <span class="op">=</span> <span class="va">cfg10</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/transmute.html">transmute</a></span><span class="op">(</span>brut <span class="op">=</span> <span class="va">estimation_brut</span>, controle <span class="op">=</span> <span class="va">estimation_controle</span>,</span>
+<span>                   et_controle <span class="op">=</span> <span class="va">erreur_type_controle</span>, p_controle <span class="op">=</span> <span class="va">p_valeur_controle</span>, <span class="va">n_eleves</span><span class="op">)</span></span>
+<span><span class="va">m_langue</span></span>
+<span><span class="co">#&gt; # A tibble: 1 × 5</span></span>
+<span><span class="co">#&gt;    brut controle et_controle p_controle n_eleves</span></span>
+<span><span class="co">#&gt;   &lt;dbl&gt;    &lt;dbl&gt;       &lt;dbl&gt;      &lt;dbl&gt;    &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1  16.9     7.09        6.12      0.247    50795</span></span>
+<span><span class="co"># À tort : l'enseignant de mathématiques relié au score de lecture</span></span>
+<span><span class="fu">pasec_ecart_brut_controle</span><span class="op">(</span><span class="va">plan10</span>, <span class="st">"LECT"</span>, <span class="st">"manuel_math"</span>, controles <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"SES"</span>, <span class="st">"PAYS"</span><span class="op">)</span>, cfg <span class="op">=</span> <span class="va">cfg10</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/transmute.html">transmute</a></span><span class="op">(</span>brut <span class="op">=</span> <span class="va">estimation_brut</span>, controle <span class="op">=</span> <span class="va">estimation_controle</span>,</span>
 <span>                   et_controle <span class="op">=</span> <span class="va">erreur_type_controle</span>, p_controle <span class="op">=</span> <span class="va">p_valeur_controle</span>, <span class="va">n_eleves</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 1 × 5</span></span>
 <span><span class="co">#&gt;    brut controle et_controle p_controle n_eleves</span></span>
 <span><span class="co">#&gt;   &lt;dbl&gt;    &lt;dbl&gt;       &lt;dbl&gt;      &lt;dbl&gt;    &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1  22.5     16.5        13.5      0.219     2220</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; 1  18.8     5.31        3.35      0.113    52275</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>L’écart se lit à caractéristiques égales et sur le même échantillon (colonne <code>n_eleves</code>). Le second calcul relierait le manuel de l’enseignant de mathématiques au score de lecture&nbsp;: un éventuel écart traduirait seulement que les écoles où l’un des enseignants dispose d’un manuel diffèrent des autres (milieu, moyens), pas un lien avec l’enseignement de la lecture. Dans les deux cas, c’est une association, pas un effet.</p>
+<p>En lecture, l’écart brut entre les élèves dont l’enseignant de langue dispose d’un manuel et les autres est de 16,9 points. À niveau socio-économique et pays égaux, l’écart (7,1 points, erreur-type&nbsp;: 6,1&nbsp;; p = 0,247) n’est pas significatif au seuil de 5&nbsp;%&nbsp;: les données ne permettent pas de conclure à une association, sans prouver non plus son absence. L’écart se lit à caractéristiques égales et sur le même échantillon (colonne <code>n_eleves</code>). Le second calcul relierait le manuel de l’enseignant de mathématiques au score de lecture&nbsp;: un éventuel écart traduirait seulement que les écoles où l’un des enseignants dispose d’un manuel diffèrent des autres (milieu, moyens), pas un lien avec l’enseignement de la lecture. Dans les deux cas, c’est une association, pas un effet.</p>
 </div>
 </div>
 </div>
@@ -1143,7 +1237,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><img src="_commun/logo-cres.svg" class="img-fluid" alt="Logo du CRES"><img src="_commun/logo-confemen-pasec.png" class="img-fluid" alt="Logo de la CONFEMEN et du PASEC"><img src="_commun/logo-gates.png" class="img-fluid" alt="Logo de la Fondation Gates"></p>
 </div>
     <div class="nav-footer-right">
-<p>Données simulées&nbsp;: pas de résultats officiels</p>
+<p>Résultats agrégés&nbsp;: PASEC2024, calculs de l’atelier&nbsp;; lignes d’élèves simulées</p>
 </div>
   </div>
 </footer>

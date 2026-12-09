@@ -414,7 +414,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   
 
 
-</header><div class="callout callout-style-default callout-tip callout-titled">
+</header><div class="cell" data-layout-align="center">
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Les résultats de ce chapitre
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Les résultats affichés sont calculés par l’atelier sur les micro-données PASEC2024 (Sénégal, fin du primaire). Aucune donnée individuelle n’est publiée&nbsp;: si une sortie montre des lignes d’élèves, elle vient du jeu simulé. Sur le jeu simulé, le même code donne d’autres chiffres&nbsp;; la démarche est la même.</p>
+</div>
+</div>
+<p>Avec les données d’un seul pays, les analyses «&nbsp;pays par pays&nbsp;» ne portent ici que sur le Sénégal, et le pays disparaît des variables de contrôle.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -466,19 +482,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span><span class="kw">for</span> <span class="op">(</span><span class="va">p</span> <span class="kw">in</span> <span class="va">processus</span><span class="op">)</span> <span class="va">cfg</span><span class="op">$</span><span class="va">pv</span><span class="op">[[</span><span class="va">p</span><span class="op">]</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="va">p</span>, <span class="st">"_PV"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">profil</span> <span class="op">&lt;-</span> <span class="fu">purrr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/purrr/man/map_dfr.html">map_dfr</a></span><span class="op">(</span><span class="va">processus</span>, \<span class="op">(</span><span class="va">p</span><span class="op">)</span></span>
-<span>  <span class="fu">pasec_moyenne</span><span class="op">(</span><span class="va">plan</span>, <span class="va">p</span>, par <span class="op">=</span> <span class="st">"PAYS"</span>, cfg <span class="op">=</span> <span class="va">cfg</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span>processus <span class="op">=</span> <span class="va">p</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="fu">pasec_moyenne</span><span class="op">(</span><span class="va">plan</span>, <span class="va">p</span>, par <span class="op">=</span> <span class="st">"PAYS"</span>, cfg <span class="op">=</span> <span class="va">cfg</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span>processus <span class="op">=</span> <span class="va">p</span>, terme <span class="op">=</span> <span class="fu">pasec_nom_pays</span><span class="op">(</span><span class="va">terme</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>   <span class="co"># « SENEGAL » -&gt; « Sénégal »</span></span>
 <span><span class="va">profil</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html">select</a></span><span class="op">(</span><span class="va">processus</span>, <span class="va">terme</span>, <span class="va">estimation</span>, <span class="va">erreur_type</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">utils</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="fl">6</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 6 × 4</span></span>
-<span><span class="co">#&gt;   processus   terme  estimation erreur_type</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;       &lt;chr&gt;       &lt;dbl&gt;       &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 LECT_RECON  Pays A       508.        7.46</span></span>
-<span><span class="co">#&gt; 2 LECT_RECON  Pays B       537.        5.57</span></span>
-<span><span class="co">#&gt; 3 LECT_RECON  Pays C       478.        6.66</span></span>
-<span><span class="co">#&gt; 4 LECT_INFOEX Pays A       498.        7.33</span></span>
-<span><span class="co">#&gt; 5 LECT_INFOEX Pays B       527.        5.54</span></span>
-<span><span class="co">#&gt; 6 LECT_INFOEX Pays C       468.        7.16</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; # A tibble: 4 × 4</span></span>
+<span><span class="co">#&gt;   processus     terme   estimation erreur_type</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;         &lt;chr&gt;        &lt;dbl&gt;       &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 LECT_RECON    Sénégal       594.        5.36</span></span>
+<span><span class="co">#&gt; 2 LECT_INFOEX   Sénégal       550.        3.68</span></span>
+<span><span class="co">#&gt; 3 LECT_INFSIMP  Sénégal       534.        2.81</span></span>
+<span><span class="co">#&gt; 4 LECT_INTERCOM Sénégal       518.        2.91</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Pour lire un <strong>profil</strong>, on compare chaque processus à la moyenne du pays sur l’ensemble des processus&nbsp;: un processus nettement en dessous désigne une compétence à renforcer en priorité.</p>
+<p>Pour lire un <strong>profil</strong>, on compare chaque processus à la moyenne du pays sur l’ensemble des processus&nbsp;: un processus nettement en dessous signale une compétence moins bien maîtrisée, sous réserve que les sous-échelles soient comparables (encadré ci-dessous).</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">profil</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/group_by.html">group_by</a></span><span class="op">(</span><span class="va">terme</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -492,11 +507,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/facet_wrap.html">facet_wrap</a></span><span class="op">(</span><span class="op">~</span><span class="va">terme</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/labs.html">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Profil de compétences en lecture"</span>,</span>
 <span>       subtitle <span class="op">=</span> <span class="st">"Écart de chaque processus à la moyenne des processus du pays (points)"</span>,</span>
-<span>       x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="cn">NULL</span>, caption <span class="op">=</span> <span class="st">"Source : données simulées de l'atelier."</span><span class="op">)</span> <span class="op">+</span></span>
+<span>       x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="cn">NULL</span>, caption <span class="op">=</span> <span class="va">SOURCE_GRAPH</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">11</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure"><p><img src="14-richesse_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="672"></p>
+<figure class="figure"><p><img src="14-richesse_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Barres horizontales : écart de chaque processus de lecture (décoder, extraire, inférer, interpréter) à la moyenne des processus du pays, en points. Sénégal : écart le plus élevé pour « décoder », le plus bas pour « interpréter »." width="672"></p>
 </figure>
 </div>
 </div>
@@ -557,7 +572,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <p>Utilisez-les <strong>en priorité</strong> sur un indice construit vous-même&nbsp;: ils sont comparables entre pays et cohérents avec le rapport. Citez leur définition dans l’annexe technique.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -566,7 +581,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Le TP 3 construit un indice de possessions pour le comparer à <code>SES</code>. La méthode usuelle résume les biens possédés (0 ou 1) par leur <strong>première composante principale</strong>&nbsp;:</p>
 <div class="cell" data-layout-align="center">
@@ -576,11 +591,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span><span class="va">acp</span> <span class="op">&lt;-</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/prcomp.html">prcomp</a></span><span class="op">(</span><span class="va">poss</span>, scale. <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">acp</span><span class="op">)</span><span class="op">$</span><span class="va">importance</span><span class="op">[</span><span class="fl">2</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">]</span>            <span class="co"># part de variance des 3 premières composantes</span></span>
 <span><span class="co">#&gt;     PC1     PC2     PC3 </span></span>
-<span><span class="co">#&gt; 0.23983 0.06370 0.05749</span></span>
+<span><span class="co">#&gt; 0.18066 0.10861 0.08457</span></span>
 <span><span class="va">indice</span> <span class="op">&lt;-</span> <span class="va">acp</span><span class="op">$</span><span class="va">x</span><span class="op">[</span>, <span class="fl">1</span><span class="op">]</span></span>
 <span><span class="kw">if</span> <span class="op">(</span><span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/cor.html">cor</a></span><span class="op">(</span><span class="va">indice</span>, <span class="va">base</span><span class="op">$</span><span class="va">nb_biens</span><span class="op">)</span> <span class="op">&lt;</span> <span class="fl">0</span><span class="op">)</span> <span class="va">indice</span> <span class="op">&lt;-</span> <span class="op">-</span><span class="va">indice</span>   <span class="co"># orienter : + = plus de biens</span></span>
 <span><span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/cor.html">cor</a></span><span class="op">(</span><span class="va">indice</span>, <span class="va">base</span><span class="op">$</span><span class="va">SES</span>, use <span class="op">=</span> <span class="st">"complete.obs"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 0.8326488</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; [1] 0.849469</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Le signe d’une composante est arbitraire&nbsp;: on l’oriente. Les non-réponses sont ici remplacées par la moyenne de l’item, choix à écrire dans l’annexe technique. Un tel indice n’est ni pondéré comme l’indice officiel ni comparable entre pays&nbsp;: il sert à comprendre <code>SES</code>, pas à le remplacer.</p>
 </div>
@@ -588,21 +603,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <section id="le-gradient-socio-économique" class="level3" data-number="14.2.1"><h3 data-number="14.2.1" class="anchored" data-anchor-id="le-gradient-socio-économique">
 <span class="header-section-number">14.2.1</span> Le gradient socio-économique</h3>
-<p>Le gradient mesure de combien le score augmente quand le niveau socio-économique augmente d’un écart-type. C’est l’un des indicateurs d’<strong>équité</strong> les plus parlants pour un décideur.</p>
+<p>Le gradient mesure de combien le score varie quand l’indice socio-économique <code>SES</code> augmente de 10 points, soit un écart-type de son échelle internationale (moyenne 50, écart-type 10)&nbsp;; ce n’est pas l’écart-type de l’indice dans le pays. C’est l’un des indicateurs d’<strong>équité</strong> les plus parlants pour un décideur.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">plan</span> <span class="op">&lt;-</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/update.html">update</a></span><span class="op">(</span><span class="va">plan</span>, ses_et <span class="op">=</span> <span class="op">(</span><span class="va">SES</span> <span class="op">-</span> <span class="fl">50</span><span class="op">)</span> <span class="op">/</span> <span class="fl">10</span><span class="op">)</span></span>
 <span><span class="va">gradient</span> <span class="op">&lt;-</span> <span class="fu">purrr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/purrr/man/map_dfr.html">map_dfr</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/levels.html">levels</a></span><span class="op">(</span><span class="va">base</span><span class="op">$</span><span class="va">PAYS</span><span class="op">)</span>, \<span class="op">(</span><span class="va">p</span><span class="op">)</span></span>
 <span>  <span class="fu">pasec_ecart</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">plan</span>, <span class="va">PAYS</span> <span class="op">==</span> <span class="va">p</span><span class="op">)</span>, <span class="st">"LECT"</span>, <span class="st">"ses_et"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>    <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="va">terme</span> <span class="op">==</span> <span class="st">"ses_et"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span>PAYS <span class="op">=</span> <span class="va">p</span>, .before <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
+<span>    <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="va">terme</span> <span class="op">==</span> <span class="st">"ses_et"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span>PAYS <span class="op">=</span> <span class="fu">pasec_nom_pays</span><span class="op">(</span><span class="va">p</span><span class="op">)</span>, .before <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">gradient</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html">select</a></span><span class="op">(</span><span class="va">PAYS</span>, <span class="va">estimation</span>, <span class="va">erreur_type</span>, <span class="va">ic_bas</span>, <span class="va">ic_haut</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 5</span></span>
-<span><span class="co">#&gt;   PAYS   estimation erreur_type ic_bas ic_haut</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;       &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Pays A       39.6        2.85   34.0    45.2</span></span>
-<span><span class="co">#&gt; 2 Pays B       36.9        2.79   31.5    42.4</span></span>
-<span><span class="co">#&gt; 3 Pays C       36.1        3.50   29.2    42.9</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; # A tibble: 1 × 5</span></span>
+<span><span class="co">#&gt;   PAYS    estimation erreur_type ic_bas ic_haut</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;        &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 Sénégal       34.8        3.85   27.2    42.3</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Lecture&nbsp;: dans le pays A, un élève dont le niveau socio-économique est supérieur d’un écart-type obtient en moyenne 39,6 points de plus en lecture. Un gradient fort signale que l’école reproduit les inégalités sociales.</p>
+<p>Lecture&nbsp;: au Sénégal, un élève dont l’indice <code>SES</code> dépasse de 10 points celui d’un autre élève a en moyenne un score de lecture supérieur de 34,8 points (IC à 95&nbsp;% du gradient&nbsp;: 27,2 à 42,3). Un gradient fort signale que les acquis des élèves sont étroitement liés à leur origine sociale&nbsp;; il ne dit pas, à lui seul, ce qui produit ce lien.</p>
 <p>Le même message, en pourcentages au seuil, par quintile <strong>pondéré</strong> de l’indice&nbsp;:</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">base_q</span> <span class="op">&lt;-</span> <span class="va">base</span> <span class="op">|&gt;</span></span>
@@ -614,27 +627,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span><span class="co">#&gt; # A tibble: 5 × 5</span></span>
 <span><span class="co">#&gt;   terme estimation erreur_type ic_bas ic_haut</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;      &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Q1          18.6        1.97   14.8    22.5</span></span>
-<span><span class="co">#&gt; 2 Q2          31.2        2.88   25.5    36.8</span></span>
-<span><span class="co">#&gt; 3 Q3          37.9        3.36   31.3    44.5</span></span>
-<span><span class="co">#&gt; 4 Q4          48.0        2.94   42.3    53.8</span></span>
-<span><span class="co">#&gt; 5 Q5          59.3        2.89   53.6    65.0</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; 1 Q1          46.5        3.67   39.3    53.7</span></span>
+<span><span class="co">#&gt; 2 Q2          54.3        4.09   46.3    62.3</span></span>
+<span><span class="co">#&gt; 3 Q3          62.8        2.88   57.2    68.5</span></span>
+<span><span class="co">#&gt; 4 Q4          70.7        2.70   65.4    76.0</span></span>
+<span><span class="co">#&gt; 5 Q5          80.0        2.61   74.9    85.1</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Les quintiles se calculent <strong>dans chaque pays</strong> et <strong>avec les poids</strong>&nbsp;: sinon, ils ne partagent pas la population en cinq parts égales.</p>
 </section><section id="la-méthode-du-pasec-quintiles-bruités-appariés-aux-valeurs-plausibles" class="level3" data-number="14.2.2"><h3 data-number="14.2.2" class="anchored" data-anchor-id="la-méthode-du-pasec-quintiles-bruités-appariés-aux-valeurs-plausibles">
 <span class="header-section-number">14.2.2</span> La méthode du PASEC&nbsp;: quintiles bruités, appariés aux valeurs plausibles</h3>
-<p>L’indice SES prend peu de valeurs distinctes&nbsp;: beaucoup d’élèves ont exactement le même score, et une coupure tombe souvent au milieu d’un groupe d’ex aequo. Le manuel d’exploitation PASEC2019 (p.&nbsp;47-48) ajoute donc un petit bruit aléatoire N(0, 1) pour créer cinq versions de l’indice, forme les groupes <strong>nationaux</strong> de chacune, et croise la version <em>i</em> avec la valeur plausible <em>i</em>. Le rapport PASEC2024 publie ainsi l’écart entre quintiles extrêmes, Q5 − Q1 (graphiques 4.102 et 4.103&nbsp;; Sénégal&nbsp;: +74 points en lecture).</p>
+<p>L’indice SES prend peu de valeurs distinctes&nbsp;: beaucoup d’élèves ont exactement le même score, et une coupure tombe souvent au milieu d’un groupe d’ex aequo. Le manuel d’exploitation PASEC2019 (p.&nbsp;47-48) ajoute donc un petit bruit aléatoire N(0, 1) pour créer cinq versions de l’indice, forme les groupes <strong>nationaux</strong> de chacune, et croise la version <em>i</em> avec la valeur plausible <em>i</em>. Le rapport PASEC2024 publie ainsi l’écart entre quintiles extrêmes, Q5 − Q1 (graphiques 4.102 et 4.103&nbsp;; Sénégal&nbsp;: +74 points en lecture). Le bloc ci-dessous donne l’écart en points de pourcentage d’élèves au seuil&nbsp;; avec <code>type = "moyenne"</code>, il le donne en points de score, la mesure du rapport.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">base_q5</span> <span class="op">&lt;-</span> <span class="fu">pasec_quantiles_ses</span><span class="op">(</span><span class="va">base</span>, <span class="st">"SES"</span>, n <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span>
-<span><span class="fu">pasec_par_quantile_ses</span><span class="op">(</span><span class="va">base_q5</span>, <span class="st">"LECT"</span>, type <span class="op">=</span> <span class="st">"seuil"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html">grepl</a></span><span class="op">(</span><span class="st">"Q5 - Q1"</span>, <span class="va">terme</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 7</span></span>
-<span><span class="co">#&gt;   terme         estimation erreur_type ic_bas ic_haut var_echantillonnage</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;              &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;               &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 PYA : Q5 - Q1       41.5        4.44   32.8    50.2                18.3</span></span>
-<span><span class="co">#&gt; 2 PYB : Q5 - Q1       40.6        5.31   30.2    51.0                20.9</span></span>
-<span><span class="co">#&gt; 3 PYC : Q5 - Q1       38.8        6.09   26.9    50.7                24.1</span></span>
-<span><span class="co">#&gt; # ℹ 1 more variable: var_imputation &lt;dbl&gt;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu">pasec_par_quantile_ses</span><span class="op">(</span><span class="va">base_q5</span>, <span class="st">"LECT"</span>, type <span class="op">=</span> <span class="st">"seuil"</span>, par <span class="op">=</span> <span class="st">"PAYS"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html">grepl</a></span><span class="op">(</span><span class="st">"Q5 - Q1"</span>, <span class="va">terme</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span>terme <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="fu">pasec_nom_pays</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html">sub</a></span><span class="op">(</span><span class="st">" : .*"</span>, <span class="st">""</span>, <span class="va">terme</span><span class="op">)</span><span class="op">)</span>, <span class="st">":"</span>, <span class="fu"><a href="https://rdrr.io/r/base/grep.html">sub</a></span><span class="op">(</span><span class="st">".* : "</span>, <span class="st">""</span>, <span class="va">terme</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html">select</a></span><span class="op">(</span><span class="va">terme</span>, <span class="va">estimation</span>, <span class="va">erreur_type</span>, <span class="va">ic_bas</span>, <span class="va">ic_haut</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 1 × 5</span></span>
+<span><span class="co">#&gt;   terme             estimation erreur_type ic_bas ic_haut</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;                  &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 Sénégal : Q5 - Q1       34.7        4.74   25.4    43.9</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section></section><section id="le-questionnaire-parents" class="level2" data-number="14.3"><h2 data-number="14.3" class="anchored" data-anchor-id="le-questionnaire-parents">
 <span class="header-section-number">14.3</span> Le questionnaire parents</h2>
@@ -642,61 +654,61 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Il a une particularité&nbsp;: une partie des questionnaires <strong>n’est pas retournée</strong>. Toutes ses variables sont alors vides pour l’élève. Avant toute analyse, mesurez cette non-réponse et vérifiez si elle est liée au niveau des élèves.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">plan</span> <span class="op">&lt;-</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/update.html">update</a></span><span class="op">(</span><span class="va">plan</span>, sans_qp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">qp09</span><span class="op">)</span> <span class="op">&amp;</span> <span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">qp19</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/svyby.html">svyby</a></span><span class="op">(</span><span class="op">~</span><span class="va">sans_qp</span>, <span class="op">~</span><span class="va">PAYS</span>, <span class="va">plan</span>, <span class="fu">survey</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/survey/man/surveysummary.html">svymean</a></span><span class="op">)</span></span>
-<span><span class="co">#&gt;          PAYS   sans_qp         se</span></span>
-<span><span class="co">#&gt; Pays A Pays A 0.1198759 0.01133493</span></span>
-<span><span class="co">#&gt; Pays B Pays B 0.1221467 0.01028353</span></span>
-<span><span class="co">#&gt; Pays C Pays C 0.1317559 0.01150515</span></span>
-<span><span class="fu">pasec_ecart</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"LECT"</span>, <span class="st">"sans_qp"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="va">terme</span> <span class="op">==</span> <span class="st">"sans_qp"</span><span class="op">)</span></span>
+<span><span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/surveysummary.html">svymean</a></span><span class="op">(</span><span class="op">~</span><span class="va">sans_qp</span>, <span class="va">plan</span><span class="op">)</span></span>
+<span><span class="co">#&gt;             mean     SE</span></span>
+<span><span class="co">#&gt; sans_qp 0.062957 0.0103</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ecart_qp</span> <span class="op">&lt;-</span> <span class="fu">pasec_ecart</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"LECT"</span>, <span class="st">"sans_qp"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="va">terme</span> <span class="op">==</span> <span class="st">"sans_qp"</span><span class="op">)</span></span>
+<span><span class="va">ecart_qp</span></span>
 <span><span class="co">#&gt; # A tibble: 1 × 6</span></span>
 <span><span class="co">#&gt;   terme   estimation erreur_type ic_bas ic_haut p_valeur</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;        &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 sans_qp      -1.37        5.56  -12.3    9.53    0.805</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; 1 sans_qp      -23.7        7.71  -38.8   -8.62  0.00208</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Dans le jeu simulé, les questionnaires manquent au hasard&nbsp;: l’écart de score n’est pas significatif. Avec les vraies données, si les élèves sans questionnaire parents sont plus faibles, toute analyse sur <code>qp*</code> porte sur une population plus favorisée que l’ensemble&nbsp;: <strong>écrivez-le</strong>.</p>
+<p>Au Sénégal, le score de lecture des élèves sans questionnaire parents est inférieur de 23,7 points à celui des autres élèves (erreur-type&nbsp;: 7,7)&nbsp;; cet écart est significatif. Si les élèves sans questionnaire parents sont plus faibles, toute analyse sur <code>qp*</code> porte sur des élèves en moyenne plus performants que l’ensemble&nbsp;: <strong>écrivez-le</strong>. C’est le cas ici.</p>
 <p>Exemple d’analyse&nbsp;: le score selon le niveau d’éducation du parent répondant.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">plan</span> <span class="op">&lt;-</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/update.html">update</a></span><span class="op">(</span><span class="va">plan</span>, educ_parent <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/cut.html">cut</a></span><span class="op">(</span><span class="fu">pasec_recoder_manquants</span><span class="op">(</span><span class="va">qp09</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">3</span>, <span class="fl">4</span>, <span class="fl">7</span><span class="op">)</span>,</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">plan</span> <span class="op">&lt;-</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/update.html">update</a></span><span class="op">(</span><span class="va">plan</span>, educ_parent <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/cut.html">cut</a></span><span class="op">(</span><span class="fu">pasec_recoder_manquants</span><span class="op">(</span><span class="va">qp09</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">3</span>, <span class="fl">4</span>, <span class="fl">7</span><span class="op">)</span>,</span>
 <span>                                       labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Aucune, alphabétisation ou coranique"</span>,</span>
 <span>                                                  <span class="st">"Primaire"</span>, <span class="st">"Secondaire ou supérieur"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu">pasec_moyenne</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">plan</span>, <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">educ_parent</span><span class="op">)</span><span class="op">)</span>, <span class="st">"LECT"</span>, par <span class="op">=</span> <span class="st">"educ_parent"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 3 × 5</span></span>
 <span><span class="co">#&gt;   terme                                estimation erreur_type ic_bas ic_haut</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;                                     &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Aucune, alphabétisation ou coranique       471.        4.40   462.    479.</span></span>
-<span><span class="co">#&gt; 2 Primaire                                   507.        5.44   496.    518.</span></span>
-<span><span class="co">#&gt; 3 Secondaire ou supérieur                    530.        6.52   517.    543.</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; 1 Aucune, alphabétisation ou coranique       526.        3.83   519.    534.</span></span>
+<span><span class="co">#&gt; 2 Primaire                                   534.        4.46   525.    543.</span></span>
+<span><span class="co">#&gt; 3 Secondaire ou supérieur                    567.        4.15   559.    575.</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="variables-de-lenseignant-et-de-lécole-combien-décoles" class="level2" data-number="14.4"><h2 data-number="14.4" class="anchored" data-anchor-id="variables-de-lenseignant-et-de-lécole-combien-décoles">
 <span class="header-section-number">14.4</span> Variables de l’enseignant et de l’école&nbsp;: combien d’écoles&nbsp;?</h2>
 <p>Une variable de l’enseignant ou du directeur prend la même valeur pour tous les élèves de l’école. Le nombre d’<strong>observations indépendantes</strong> est donc le nombre d’écoles, pas d’élèves&nbsp;: c’est pour cela que les erreurs-types sont larges (effet de plan, chapitre 7).</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">base</span> <span class="op">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ecoles_sal</span> <span class="op">&lt;-</span> <span class="va">base</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span>salaire_regulier <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="fu">pasec_recoder_manquants</span><span class="op">(</span><span class="va">qep_17</span><span class="op">)</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">2</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Oui"</span>, <span class="st">"Non"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">salaire_regulier</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/group_by.html">group_by</a></span><span class="op">(</span><span class="va">PAYS</span>, <span class="va">salaire_regulier</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/summarise.html">summarise</a></span><span class="op">(</span>ecoles <span class="op">=</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/n_distinct.html">n_distinct</a></span><span class="op">(</span><span class="va">ID_ECOLE</span><span class="op">)</span>, eleves <span class="op">=</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/context.html">n</a></span><span class="op">(</span><span class="op">)</span>, .groups <span class="op">=</span> <span class="st">"drop"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 6 × 4</span></span>
-<span><span class="co">#&gt;   PAYS   salaire_regulier ecoles eleves</span></span>
-<span><span class="co">#&gt;   &lt;fct&gt;  &lt;fct&gt;             &lt;int&gt;  &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1 Pays A Oui                  54   1080</span></span>
-<span><span class="co">#&gt; 2 Pays A Non                   5    100</span></span>
-<span><span class="co">#&gt; 3 Pays B Oui                  44    880</span></span>
-<span><span class="co">#&gt; 4 Pays B Non                  13    260</span></span>
-<span><span class="co">#&gt; 5 Pays C Oui                  47    940</span></span>
-<span><span class="co">#&gt; 6 Pays C Non                  10    200</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="va">ecoles_sal</span></span>
+<span><span class="co">#&gt; # A tibble: 2 × 4</span></span>
+<span><span class="co">#&gt;   PAYS    salaire_regulier ecoles eleves</span></span>
+<span><span class="co">#&gt;   &lt;fct&gt;   &lt;fct&gt;             &lt;int&gt;  &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1 SENEGAL Oui                 152   3730</span></span>
+<span><span class="co">#&gt; 2 SENEGAL Non                   4     95</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>Au Sénégal, la question <code>qep_17</code> («&nbsp;Recevez-vous votre salaire de manière régulière&nbsp;?&nbsp;») est renseignée pour 3 825 élèves sur 4 805 (79,6&nbsp;%)&nbsp;: les autres, dont l’enseignant n’a pas répondu, sortent de l’analyse, et le résultat ne vaut que pour les élèves des enseignants répondants. La modalité «&nbsp;Non&nbsp;» repose sur 4 écoles (95 élèves)&nbsp;: c’est le nombre d’écoles, et non celui des élèves, qui fixe la précision. Règle des TP 3 et 6&nbsp;: une modalité de moins de 5 écoles ou de moins de 30 élèves n’est pas publiée. <strong>Elle n’est pas respectée ici&nbsp;: l’écart estimé ci-dessous n’est pas interprétable et n’est montré que pour illustrer le calcul.</strong></p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">plan</span> <span class="op">&lt;-</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/update.html">update</a></span><span class="op">(</span><span class="va">plan</span>, salaire_irregulier <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="fu">pasec_recoder_manquants</span><span class="op">(</span><span class="va">qep_17</span><span class="op">)</span> <span class="op">==</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu">pasec_ecart</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">plan</span>, <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">salaire_irregulier</span><span class="op">)</span><span class="op">)</span>, <span class="st">"LECT"</span>, <span class="st">"salaire_irregulier"</span>,</span>
-<span>            controles <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"ses_et"</span>, <span class="st">"milieu"</span>, <span class="st">"PAYS"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">plan</span> <span class="op">&lt;-</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/update.html">update</a></span><span class="op">(</span><span class="va">plan</span>, salaire_irregulier <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="fu">pasec_recoder_manquants</span><span class="op">(</span><span class="va">qep_17</span><span class="op">)</span> <span class="op">==</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">ecart_sal</span> <span class="op">&lt;-</span> <span class="fu">pasec_ecart</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">plan</span>, <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">salaire_irregulier</span><span class="op">)</span><span class="op">)</span>, <span class="st">"LECT"</span>, <span class="st">"salaire_irregulier"</span>,</span>
+<span>                         controles <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"ses_et"</span>, <span class="st">"milieu"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="va">terme</span> <span class="op">==</span> <span class="st">"salaire_irregulier"</span><span class="op">)</span></span>
+<span><span class="va">ecart_sal</span></span>
 <span><span class="co">#&gt; # A tibble: 1 × 6</span></span>
 <span><span class="co">#&gt;   terme              estimation erreur_type ic_bas ic_haut p_valeur</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;                   &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 salaire_irregulier      -7.48        7.42  -22.0    7.07    0.313</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; 1 salaire_irregulier      -49.8        16.5  -82.1   -17.6  0.00248</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Dans le jeu simulé, la modalité «&nbsp;Non&nbsp;» ne compte que 5 à 13 écoles par pays&nbsp;: l’incertitude est grande, et un écart de plusieurs points peut ne pas être significatif. Indiquez toujours le <strong>nombre d’écoles</strong> derrière une estimation sur une variable d’école.</p>
+<p>Avec si peu d’écoles dans la modalité «&nbsp;Non&nbsp;», cette estimation n’est pas interprétable&nbsp;: on ne la commente pas et on ne la publie pas, quelle que soit sa p-valeur. Indiquez toujours le <strong>nombre d’écoles</strong> derrière une estimation sur une variable d’école.</p>
 </section><section id="à-retenir" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="à-retenir">À retenir</h2>
 <ul>
 <li>Les sous-scores dessinent un profil de compétences&nbsp;; comparez de préférence des pays ou des groupes sur un même processus.</li>
@@ -705,10 +717,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Pour une variable d’école ou d’enseignant, l’information repose sur le nombre d’écoles&nbsp;: donnez-le.</li>
 </ul></section><section id="exercices" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="exercices">Exercices</h2>
 <div class="exercice">
-<p><strong>Exercice 14.1 (Essentiel).</strong> Dressez le profil de compétences en mathématiques (<code>MATHS_CONN</code>, <code>MATHS_APPL</code>, <code>MATHS_RESOU</code>) des filles et des garçons dans le pays B. Sur quel processus l’écart entre les sexes est-il le plus grand&nbsp;?</p>
+<p><strong>Exercice 14.1 (Essentiel).</strong> Dressez le profil de compétences en mathématiques (<code>MATHS_CONN</code>, <code>MATHS_APPL</code>, <code>MATHS_RESOU</code>) des filles et des garçons au Sénégal. Sur quel processus l’écart entre les sexes est-il le plus grand&nbsp;?</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -717,24 +729,29 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">cfg_m</span> <span class="op">&lt;-</span> <span class="va">PASEC</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">cfg_m</span> <span class="op">&lt;-</span> <span class="va">PASEC</span></span>
 <span><span class="va">proc_m</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"MATHS_CONN"</span>, <span class="st">"MATHS_APPL"</span>, <span class="st">"MATHS_RESOU"</span><span class="op">)</span></span>
-<span><span class="kw">for</span> <span class="op">(</span><span class="va">p</span> <span class="kw">in</span> <span class="va">proc_m</span><span class="op">)</span> <span class="va">cfg_m</span><span class="op">$</span><span class="va">pv</span><span class="op">[[</span><span class="va">p</span><span class="op">]</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="va">p</span>, <span class="st">"_PV"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">)</span></span>
-<span><span class="va">plan_b</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">plan</span>, <span class="va">PAYS</span> <span class="op">==</span> <span class="st">"Pays B"</span><span class="op">)</span></span>
-<span><span class="fu">purrr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/purrr/man/map_dfr.html">map_dfr</a></span><span class="op">(</span><span class="va">proc_m</span>, \<span class="op">(</span><span class="va">p</span><span class="op">)</span> <span class="fu">pasec_ecart</span><span class="op">(</span><span class="va">plan_b</span>, <span class="va">p</span>, <span class="st">"sexe"</span>, cfg <span class="op">=</span> <span class="va">cfg_m</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span><span class="kw">for</span> <span class="op">(</span><span class="va">p</span> <span class="kw">in</span> <span class="va">proc_m</span><span class="op">)</span> <span class="va">cfg_m</span><span class="op">$</span><span class="va">pv</span><span class="op">[[</span><span class="va">p</span><span class="op">]</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="va">p</span>, <span class="st">"_PV"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">plan_ex</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">plan</span>, <span class="va">PAYS</span> <span class="op">==</span> <span class="st">"SENEGAL"</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ecarts_sexe</span> <span class="op">&lt;-</span> <span class="fu">purrr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/purrr/man/map_dfr.html">map_dfr</a></span><span class="op">(</span><span class="va">proc_m</span>, \<span class="op">(</span><span class="va">p</span><span class="op">)</span> <span class="fu">pasec_ecart</span><span class="op">(</span><span class="va">plan_ex</span>, <span class="va">p</span>, <span class="st">"sexe"</span>, cfg <span class="op">=</span> <span class="va">cfg_m</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="va">terme</span> <span class="op">==</span> <span class="st">"sexeFille"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span>processus <span class="op">=</span> <span class="va">p</span>, .before <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html">select</a></span><span class="op">(</span><span class="va">processus</span>, <span class="va">estimation</span>, <span class="va">erreur_type</span>, <span class="va">p_valeur</span><span class="op">)</span></span>
+<span><span class="va">ecarts_sexe</span></span>
 <span><span class="co">#&gt; # A tibble: 3 × 4</span></span>
 <span><span class="co">#&gt;   processus   estimation erreur_type p_valeur</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;            &lt;dbl&gt;       &lt;dbl&gt;    &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 MATHS_CONN       -8.44        6.52    0.195</span></span>
-<span><span class="co">#&gt; 2 MATHS_APPL       -6.78        6.53    0.299</span></span>
-<span><span class="co">#&gt; 3 MATHS_RESOU      -6.21        7.97    0.436</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; 1 MATHS_CONN      -4.16         3.10   0.179 </span></span>
+<span><span class="co">#&gt; 2 MATHS_APPL       6.28         2.91   0.0308</span></span>
+<span><span class="co">#&gt; 3 MATHS_RESOU     -0.508        3.54   0.886</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><code>pasec_ecart()</code> donne directement l’écart filles − garçons sur chaque processus, avec son erreur-type. Ici, aucun écart n’est significatif&nbsp;: on ne peut pas désigner un processus où l’écart serait plus grand. Le dire est un résultat en soi.</p>
+<p><code>pasec_ecart()</code> donne directement l’écart filles − garçons sur chaque processus, avec son erreur-type. Ici, l’écart est significatif pour <code>MATHS_APPL</code> (6,3 points en faveur des filles). Pour affirmer qu’il est plus grand sur un processus que sur un autre, il faut tester la différence entre les écarts&nbsp;: comparer leur significativité ne suffit pas.</p>
 </div>
 </div>
 </div>
@@ -742,7 +759,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Exercice 14.2 (Avancé).</strong> Le gradient socio-économique est-il plus fort en milieu rural qu’en milieu urbain&nbsp;? Estimez le modèle <code>score ~ ses_et * milieu</code> et interprétez le terme d’interaction.</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -751,18 +768,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_ecart</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"LECT"</span>, <span class="st">"ses_et * milieu"</span>, controles <span class="op">=</span> <span class="st">"PAYS"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">interaction_ses</span> <span class="op">&lt;-</span> <span class="fu">pasec_ecart</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"LECT"</span>, <span class="st">"ses_et * milieu"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html">grepl</a></span><span class="op">(</span><span class="st">"ses_et"</span>, <span class="va">terme</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">interaction_ses</span></span>
 <span><span class="co">#&gt; # A tibble: 2 × 6</span></span>
 <span><span class="co">#&gt;   terme              estimation erreur_type ic_bas ic_haut p_valeur</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;                   &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 ses_et                  38.8         2.00   34.9   42.8  9.92e-84</span></span>
-<span><span class="co">#&gt; 2 ses_et:milieuRural      -3.32        3.42  -10.0    3.38 3.31e- 1</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; 1 ses_et                   33.3        3.89   25.7 40.9    1.18e-17</span></span>
+<span><span class="co">#&gt; 2 ses_et:milieuRural      -12.7        6.48  -25.4 -0.0432 4.92e- 2</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><code>ses_et</code> est le gradient en milieu urbain (modalité de référence)&nbsp;; <code>ses_et:milieuRural</code> est la différence de gradient entre rural et urbain. S’il n’est pas significatif, on ne peut pas conclure que le gradient diffère selon le milieu.</p>
+<p><code>ses_et</code> est le gradient en milieu urbain (modalité de référence)&nbsp;; <code>ses_et:milieuRural</code> est la différence de gradient entre rural et urbain. S’il n’est pas significatif, on ne peut pas conclure que le gradient diffère selon le milieu. Ici, il vaut −12,7 points (erreur-type&nbsp;: 6,5&nbsp;; IC à 95&nbsp;%&nbsp;: −25,4 à −0,0&nbsp;; p = 0,049)&nbsp;: il est tout juste significatif, avec une borne de l’intervalle proche de 0 ou une p-valeur proche de 0,05. Le résultat est fragile&nbsp;: les données suggèrent un gradient plus faible en milieu rural qu’en milieu urbain, sans permettre de l’affirmer solidement.</p>
 </div>
 </div>
 </div>
@@ -1187,7 +1205,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><img src="_commun/logo-cres.svg" class="img-fluid" alt="Logo du CRES"><img src="_commun/logo-confemen-pasec.png" class="img-fluid" alt="Logo de la CONFEMEN et du PASEC"><img src="_commun/logo-gates.png" class="img-fluid" alt="Logo de la Fondation Gates"></p>
 </div>
     <div class="nav-footer-right">
-<p>Données simulées&nbsp;: pas de résultats officiels</p>
+<p>Résultats agrégés&nbsp;: PASEC2024, calculs de l’atelier&nbsp;; lignes d’élèves simulées</p>
 </div>
   </div>
 </footer>

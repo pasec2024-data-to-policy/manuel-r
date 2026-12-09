@@ -418,7 +418,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   
 
 
-</header><div class="callout callout-style-default callout-tip callout-titled">
+</header><div class="cell" data-layout-align="center">
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Les résultats de ce chapitre
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Les résultats affichés sont calculés par l’atelier sur les micro-données PASEC2024 (Sénégal, fin du primaire). Aucune donnée individuelle n’est publiée&nbsp;: si une sortie montre des lignes d’élèves, elle vient du jeu simulé. Sur le jeu simulé, le même code donne d’autres chiffres&nbsp;; la démarche est la même.</p>
+</div>
+</div>
+<p>Avec les données d’un seul pays, les tableaux «&nbsp;par pays&nbsp;» du jeu simulé deviennent ici des tableaux par sexe ou par milieu, et le pays disparaît des contrôles du modèle ajusté.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -440,42 +456,41 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="header-section-number">11.1</span> Des estimations aux tableaux</h2>
 <p>Les fonctions <code>pasec_*()</code> renvoient des tableaux de données. On peut les arrondir et les afficher directement&nbsp;:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_seuil</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"LECT"</span>, par <span class="op">=</span> <span class="st">"PAYS"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_seuil</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"LECT"</span>, par <span class="op">=</span> <span class="st">"sexe"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/across.html">across</a></span><span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/tidyselect/man/where.html">where</a></span><span class="op">(</span><span class="va">is.numeric</span><span class="op">)</span>, \<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">x</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 5</span></span>
+<span><span class="co">#&gt; # A tibble: 2 × 5</span></span>
 <span><span class="co">#&gt;   terme  estimation erreur_type ic_bas ic_haut</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;       &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Pays A       39.8         3.5   33      46.6</span></span>
-<span><span class="co">#&gt; 2 Pays B       51.2         3.1   45.1    57.3</span></span>
-<span><span class="co">#&gt; 3 Pays C       26.9         2.4   22.1    31.7</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; 1 Garçon       62.1         2.5   57.3    66.9</span></span>
+<span><span class="co">#&gt; 2 Fille        62.8         2.4   58.2    67.4</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Pour une publication, le package <code>gtsummary</code> produit des tableaux soignés, et <code>flextable</code> les exporte vers Word. Les fonctions de l’atelier (<code>R/pasec_tableaux.R</code>) les adaptent aux estimations PASEC.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_theme_tableaux</span><span class="op">(</span><span class="op">)</span>          <span class="co"># français, virgule décimale, présentation compacte</span></span>
 <span></span>
 <span><span class="fu">pasec_gts_estimations</span><span class="op">(</span></span>
-<span>  <span class="st">"Lecture"</span>       <span class="op">=</span> <span class="fu">pasec_seuil</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"LECT"</span>, par <span class="op">=</span> <span class="st">"PAYS"</span><span class="op">)</span>,</span>
-<span>  <span class="st">"Mathématiques"</span> <span class="op">=</span> <span class="fu">pasec_seuil</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"MATHS"</span>, par <span class="op">=</span> <span class="st">"PAYS"</span><span class="op">)</span>,</span>
-<span>  titre_ligne <span class="op">=</span> <span class="st">"Pays"</span></span>
+<span>  <span class="st">"Lecture"</span>       <span class="op">=</span> <span class="fu">pasec_seuil</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"LECT"</span>, par <span class="op">=</span> <span class="st">"sexe"</span><span class="op">)</span>,</span>
+<span>  <span class="st">"Mathématiques"</span> <span class="op">=</span> <span class="fu">pasec_seuil</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"MATHS"</span>, par <span class="op">=</span> <span class="st">"sexe"</span><span class="op">)</span>,</span>
+<span>  titre_ligne <span class="op">=</span> <span class="st">"Sexe"</span></span>
 <span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="suecupnrsp" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#suecupnrsp table {
+<div id="usyhubckpn" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#usyhubckpn table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#suecupnrsp thead, #suecupnrsp tbody, #suecupnrsp tfoot, #suecupnrsp tr, #suecupnrsp td, #suecupnrsp th {
+#usyhubckpn thead, #usyhubckpn tbody, #usyhubckpn tfoot, #usyhubckpn tr, #usyhubckpn td, #usyhubckpn th {
   border-style: none;
 }
 
-#suecupnrsp p {
+#usyhubckpn p {
   margin: 0;
   padding: 0;
 }
 
-#suecupnrsp .gt_table {
+#usyhubckpn .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -501,12 +516,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-left-color: #D3D3D3;
 }
 
-#suecupnrsp .gt_caption {
+#usyhubckpn .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#suecupnrsp .gt_title {
+#usyhubckpn .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -518,7 +533,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-width: 0;
 }
 
-#suecupnrsp .gt_subtitle {
+#usyhubckpn .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -530,7 +545,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-top-width: 0;
 }
 
-#suecupnrsp .gt_heading {
+#usyhubckpn .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -542,13 +557,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#suecupnrsp .gt_bottom_border {
+#usyhubckpn .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#suecupnrsp .gt_col_headings {
+#usyhubckpn .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -563,7 +578,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#suecupnrsp .gt_col_heading {
+#usyhubckpn .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -583,7 +598,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   overflow-x: hidden;
 }
 
-#suecupnrsp .gt_column_spanner_outer {
+#usyhubckpn .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -595,15 +610,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 4px;
 }
 
-#suecupnrsp .gt_column_spanner_outer:first-child {
+#usyhubckpn .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#suecupnrsp .gt_column_spanner_outer:last-child {
+#usyhubckpn .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#suecupnrsp .gt_column_spanner {
+#usyhubckpn .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -615,11 +630,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   width: 100%;
 }
 
-#suecupnrsp .gt_spanner_row {
+#usyhubckpn .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#suecupnrsp .gt_group_heading {
+#usyhubckpn .gt_group_heading {
   padding-top: 1px;
   padding-bottom: 1px;
   padding-left: 5px;
@@ -645,7 +660,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   text-align: left;
 }
 
-#suecupnrsp .gt_empty_group_heading {
+#usyhubckpn .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -660,15 +675,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   vertical-align: middle;
 }
 
-#suecupnrsp .gt_from_md > :first-child {
+#usyhubckpn .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#suecupnrsp .gt_from_md > :last-child {
+#usyhubckpn .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#suecupnrsp .gt_row {
+#usyhubckpn .gt_row {
   padding-top: 1px;
   padding-bottom: 1px;
   padding-left: 5px;
@@ -687,7 +702,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   overflow-x: hidden;
 }
 
-#suecupnrsp .gt_stub {
+#usyhubckpn .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -700,7 +715,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#suecupnrsp .gt_stub_row_group {
+#usyhubckpn .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -714,15 +729,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   vertical-align: top;
 }
 
-#suecupnrsp .gt_row_group_first td {
+#usyhubckpn .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#suecupnrsp .gt_row_group_first th {
+#usyhubckpn .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#suecupnrsp .gt_summary_row {
+#usyhubckpn .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -732,16 +747,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#suecupnrsp .gt_first_summary_row {
+#usyhubckpn .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#suecupnrsp .gt_first_summary_row.thick {
+#usyhubckpn .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#suecupnrsp .gt_last_summary_row {
+#usyhubckpn .gt_last_summary_row {
   padding-top: 1px;
   padding-bottom: 1px;
   padding-left: 5px;
@@ -751,7 +766,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#suecupnrsp .gt_grand_summary_row {
+#usyhubckpn .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -761,7 +776,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#suecupnrsp .gt_first_grand_summary_row {
+#usyhubckpn .gt_first_grand_summary_row {
   padding-top: 1px;
   padding-bottom: 1px;
   padding-left: 5px;
@@ -771,7 +786,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-top-color: #D3D3D3;
 }
 
-#suecupnrsp .gt_last_grand_summary_row_top {
+#usyhubckpn .gt_last_grand_summary_row_top {
   padding-top: 1px;
   padding-bottom: 1px;
   padding-left: 5px;
@@ -781,11 +796,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#suecupnrsp .gt_striped {
+#usyhubckpn .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#suecupnrsp .gt_table_body {
+#usyhubckpn .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -794,7 +809,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#suecupnrsp .gt_footnotes {
+#usyhubckpn .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -808,7 +823,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#suecupnrsp .gt_footnote {
+#usyhubckpn .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 1px;
@@ -817,7 +832,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#suecupnrsp .gt_sourcenotes {
+#usyhubckpn .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -831,7 +846,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#suecupnrsp .gt_sourcenote {
+#usyhubckpn .gt_sourcenote {
   font-size: 90%;
   padding-top: 1px;
   padding-bottom: 1px;
@@ -839,78 +854,78 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#suecupnrsp .gt_left {
+#usyhubckpn .gt_left {
   text-align: left;
 }
 
-#suecupnrsp .gt_center {
+#usyhubckpn .gt_center {
   text-align: center;
 }
 
-#suecupnrsp .gt_right {
+#usyhubckpn .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#suecupnrsp .gt_font_normal {
+#usyhubckpn .gt_font_normal {
   font-weight: normal;
 }
 
-#suecupnrsp .gt_font_bold {
+#usyhubckpn .gt_font_bold {
   font-weight: bold;
 }
 
-#suecupnrsp .gt_font_italic {
+#usyhubckpn .gt_font_italic {
   font-style: italic;
 }
 
-#suecupnrsp .gt_super {
+#usyhubckpn .gt_super {
   font-size: 65%;
 }
 
-#suecupnrsp .gt_footnote_marks {
+#usyhubckpn .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#suecupnrsp .gt_asterisk {
+#usyhubckpn .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#suecupnrsp .gt_indent_1 {
+#usyhubckpn .gt_indent_1 {
   text-indent: 5px;
 }
 
-#suecupnrsp .gt_indent_2 {
+#usyhubckpn .gt_indent_2 {
   text-indent: 10px;
 }
 
-#suecupnrsp .gt_indent_3 {
+#usyhubckpn .gt_indent_3 {
   text-indent: 15px;
 }
 
-#suecupnrsp .gt_indent_4 {
+#usyhubckpn .gt_indent_4 {
   text-indent: 20px;
 }
 
-#suecupnrsp .gt_indent_5 {
+#usyhubckpn .gt_indent_5 {
   text-indent: 25px;
 }
 
-#suecupnrsp .katex-display {
+#usyhubckpn .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#suecupnrsp div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#usyhubckpn div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
 <table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
 <thead><tr class="gt_col_headings header">
-<th id="label" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col"><strong>Pays</strong></th>
+<th id="label" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col"><strong>Sexe</strong></th>
 <th id="Lecture" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">
 <strong>Lecture</strong><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
 </th>
@@ -920,19 +935,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr></thead>
 <tbody class="gt_table_body">
 <tr class="odd">
-<td class="gt_row gt_left" headers="label">Pays A</td>
-<td class="gt_row gt_center" headers="Lecture">39,8 (3,5)</td>
-<td class="gt_row gt_center" headers="Mathématiques">25,4 (2,3)</td>
+<td class="gt_row gt_left" headers="label">Garçon</td>
+<td class="gt_row gt_center" headers="Lecture">62,1 (2,5)</td>
+<td class="gt_row gt_center" headers="Mathématiques">59,2 (2,4)</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="label">Pays B</td>
-<td class="gt_row gt_center" headers="Lecture">51,2 (3,1)</td>
-<td class="gt_row gt_center" headers="Mathématiques">37,6 (2,6)</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_left" headers="label">Pays C</td>
-<td class="gt_row gt_center" headers="Lecture">26,9 (2,4)</td>
-<td class="gt_row gt_center" headers="Mathématiques">15,9 (2,0)</td>
+<td class="gt_row gt_left" headers="label">Fille</td>
+<td class="gt_row gt_center" headers="Lecture">62,8 (2,4)</td>
+<td class="gt_row gt_center" headers="Mathématiques">59,8 (2,6)</td>
 </tr>
 </tbody>
 <tfoot><tr class="gt_footnotes odd">
@@ -947,33 +957,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="header-section-number">11.2</span> Un tableau de régression</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">m1</span> <span class="op">&lt;-</span> <span class="fu">pasec_ecart</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"LECT"</span>, <span class="st">"milieu"</span><span class="op">)</span></span>
-<span><span class="va">m2</span> <span class="op">&lt;-</span> <span class="fu">pasec_ecart</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"LECT"</span>, <span class="st">"milieu"</span>, controles <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"sexe"</span>, <span class="st">"nb_biens"</span>, <span class="st">"preprim"</span>, <span class="st">"PAYS"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">m2</span> <span class="op">&lt;-</span> <span class="fu">pasec_ecart</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"LECT"</span>, <span class="st">"milieu"</span>, controles <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"sexe"</span>, <span class="st">"nb_biens"</span>, <span class="st">"preprim"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">pasec_gts_regression</span><span class="op">(</span></span>
 <span>  <span class="st">"Modèle 1 : brut"</span> <span class="op">=</span> <span class="va">m1</span>,</span>
 <span>  <span class="st">"Modèle 2 : ajusté"</span> <span class="op">=</span> <span class="va">m2</span>,</span>
 <span>  libelles <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>milieuRural <span class="op">=</span> <span class="st">"Milieu rural (réf. : urbain)"</span>, sexeFille <span class="op">=</span> <span class="st">"Fille (réf. : garçon)"</span>,</span>
-<span>               nb_biens <span class="op">=</span> <span class="st">"Nombre de biens"</span>, preprim <span class="op">=</span> <span class="st">"A fréquenté le pré-primaire"</span>,</span>
-<span>               <span class="st">"PAYSPays B"</span> <span class="op">=</span> <span class="st">"Pays B (réf. : pays A)"</span>, <span class="st">"PAYSPays C"</span> <span class="op">=</span> <span class="st">"Pays C (réf. : pays A)"</span><span class="op">)</span></span>
+<span>               nb_biens <span class="op">=</span> <span class="st">"Nombre de biens"</span>, preprim <span class="op">=</span> <span class="st">"A fréquenté le pré-primaire"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="qgaitjzhvc" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#qgaitjzhvc table {
+<div id="eladufgvia" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#eladufgvia table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#qgaitjzhvc thead, #qgaitjzhvc tbody, #qgaitjzhvc tfoot, #qgaitjzhvc tr, #qgaitjzhvc td, #qgaitjzhvc th {
+#eladufgvia thead, #eladufgvia tbody, #eladufgvia tfoot, #eladufgvia tr, #eladufgvia td, #eladufgvia th {
   border-style: none;
 }
 
-#qgaitjzhvc p {
+#eladufgvia p {
   margin: 0;
   padding: 0;
 }
 
-#qgaitjzhvc .gt_table {
+#eladufgvia .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -999,12 +1008,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-left-color: #D3D3D3;
 }
 
-#qgaitjzhvc .gt_caption {
+#eladufgvia .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#qgaitjzhvc .gt_title {
+#eladufgvia .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1016,7 +1025,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-width: 0;
 }
 
-#qgaitjzhvc .gt_subtitle {
+#eladufgvia .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1028,7 +1037,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-top-width: 0;
 }
 
-#qgaitjzhvc .gt_heading {
+#eladufgvia .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1040,13 +1049,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#qgaitjzhvc .gt_bottom_border {
+#eladufgvia .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#qgaitjzhvc .gt_col_headings {
+#eladufgvia .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1061,7 +1070,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#qgaitjzhvc .gt_col_heading {
+#eladufgvia .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1081,7 +1090,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   overflow-x: hidden;
 }
 
-#qgaitjzhvc .gt_column_spanner_outer {
+#eladufgvia .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1093,15 +1102,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 4px;
 }
 
-#qgaitjzhvc .gt_column_spanner_outer:first-child {
+#eladufgvia .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#qgaitjzhvc .gt_column_spanner_outer:last-child {
+#eladufgvia .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#qgaitjzhvc .gt_column_spanner {
+#eladufgvia .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1113,11 +1122,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   width: 100%;
 }
 
-#qgaitjzhvc .gt_spanner_row {
+#eladufgvia .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#qgaitjzhvc .gt_group_heading {
+#eladufgvia .gt_group_heading {
   padding-top: 1px;
   padding-bottom: 1px;
   padding-left: 5px;
@@ -1143,7 +1152,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   text-align: left;
 }
 
-#qgaitjzhvc .gt_empty_group_heading {
+#eladufgvia .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1158,15 +1167,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   vertical-align: middle;
 }
 
-#qgaitjzhvc .gt_from_md > :first-child {
+#eladufgvia .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#qgaitjzhvc .gt_from_md > :last-child {
+#eladufgvia .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#qgaitjzhvc .gt_row {
+#eladufgvia .gt_row {
   padding-top: 1px;
   padding-bottom: 1px;
   padding-left: 5px;
@@ -1185,7 +1194,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   overflow-x: hidden;
 }
 
-#qgaitjzhvc .gt_stub {
+#eladufgvia .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1198,7 +1207,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#qgaitjzhvc .gt_stub_row_group {
+#eladufgvia .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1212,15 +1221,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   vertical-align: top;
 }
 
-#qgaitjzhvc .gt_row_group_first td {
+#eladufgvia .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#qgaitjzhvc .gt_row_group_first th {
+#eladufgvia .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#qgaitjzhvc .gt_summary_row {
+#eladufgvia .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1230,16 +1239,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#qgaitjzhvc .gt_first_summary_row {
+#eladufgvia .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#qgaitjzhvc .gt_first_summary_row.thick {
+#eladufgvia .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#qgaitjzhvc .gt_last_summary_row {
+#eladufgvia .gt_last_summary_row {
   padding-top: 1px;
   padding-bottom: 1px;
   padding-left: 5px;
@@ -1249,7 +1258,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#qgaitjzhvc .gt_grand_summary_row {
+#eladufgvia .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1259,7 +1268,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#qgaitjzhvc .gt_first_grand_summary_row {
+#eladufgvia .gt_first_grand_summary_row {
   padding-top: 1px;
   padding-bottom: 1px;
   padding-left: 5px;
@@ -1269,7 +1278,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-top-color: #D3D3D3;
 }
 
-#qgaitjzhvc .gt_last_grand_summary_row_top {
+#eladufgvia .gt_last_grand_summary_row_top {
   padding-top: 1px;
   padding-bottom: 1px;
   padding-left: 5px;
@@ -1279,11 +1288,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#qgaitjzhvc .gt_striped {
+#eladufgvia .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#qgaitjzhvc .gt_table_body {
+#eladufgvia .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1292,7 +1301,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#qgaitjzhvc .gt_footnotes {
+#eladufgvia .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1306,7 +1315,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#qgaitjzhvc .gt_footnote {
+#eladufgvia .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 1px;
@@ -1315,7 +1324,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#qgaitjzhvc .gt_sourcenotes {
+#eladufgvia .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1329,7 +1338,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#qgaitjzhvc .gt_sourcenote {
+#eladufgvia .gt_sourcenote {
   font-size: 90%;
   padding-top: 1px;
   padding-bottom: 1px;
@@ -1337,72 +1346,72 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#qgaitjzhvc .gt_left {
+#eladufgvia .gt_left {
   text-align: left;
 }
 
-#qgaitjzhvc .gt_center {
+#eladufgvia .gt_center {
   text-align: center;
 }
 
-#qgaitjzhvc .gt_right {
+#eladufgvia .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#qgaitjzhvc .gt_font_normal {
+#eladufgvia .gt_font_normal {
   font-weight: normal;
 }
 
-#qgaitjzhvc .gt_font_bold {
+#eladufgvia .gt_font_bold {
   font-weight: bold;
 }
 
-#qgaitjzhvc .gt_font_italic {
+#eladufgvia .gt_font_italic {
   font-style: italic;
 }
 
-#qgaitjzhvc .gt_super {
+#eladufgvia .gt_super {
   font-size: 65%;
 }
 
-#qgaitjzhvc .gt_footnote_marks {
+#eladufgvia .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#qgaitjzhvc .gt_asterisk {
+#eladufgvia .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#qgaitjzhvc .gt_indent_1 {
+#eladufgvia .gt_indent_1 {
   text-indent: 5px;
 }
 
-#qgaitjzhvc .gt_indent_2 {
+#eladufgvia .gt_indent_2 {
   text-indent: 10px;
 }
 
-#qgaitjzhvc .gt_indent_3 {
+#eladufgvia .gt_indent_3 {
   text-indent: 15px;
 }
 
-#qgaitjzhvc .gt_indent_4 {
+#eladufgvia .gt_indent_4 {
   text-indent: 20px;
 }
 
-#qgaitjzhvc .gt_indent_5 {
+#eladufgvia .gt_indent_5 {
   text-indent: 25px;
 }
 
-#qgaitjzhvc .katex-display {
+#eladufgvia .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#qgaitjzhvc div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#eladufgvia div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1419,38 +1428,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody class="gt_table_body">
 <tr class="odd">
 <td class="gt_row gt_left" headers="label">Constante</td>
-<td class="gt_row gt_center" headers="Modèle 1 : brut">510,3*** (5,7)</td>
-<td class="gt_row gt_center" headers="Modèle 2 : ajusté">441,7*** (7,7)</td>
+<td class="gt_row gt_center" headers="Modèle 1 : brut">572,2*** (6,2)</td>
+<td class="gt_row gt_center" headers="Modèle 2 : ajusté">548,2*** (7,5)</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="label">Milieu rural (réf.&nbsp;: urbain)</td>
-<td class="gt_row gt_center" headers="Modèle 1 : brut">-26,5** (8,7)</td>
-<td class="gt_row gt_center" headers="Modèle 2 : ajusté">-11,9 (6,9)</td>
+<td class="gt_row gt_center" headers="Modèle 1 : brut">−50,0*** (8,9)</td>
+<td class="gt_row gt_center" headers="Modèle 2 : ajusté">−44,8*** (8,1)</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="label">Fille (réf.&nbsp;: garçon)</td>
 <td class="gt_row gt_center" headers="Modèle 1 : brut"></td>
-<td class="gt_row gt_center" headers="Modèle 2 : ajusté">11,0** (3,8)</td>
+<td class="gt_row gt_center" headers="Modèle 2 : ajusté">5,2 (2,9)</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="label">Nombre de biens</td>
 <td class="gt_row gt_center" headers="Modèle 1 : brut"></td>
-<td class="gt_row gt_center" headers="Modèle 2 : ajusté">9,8*** (0,7)</td>
+<td class="gt_row gt_center" headers="Modèle 2 : ajusté">1,6 (0,9)</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="label">A fréquenté le pré-primaire</td>
 <td class="gt_row gt_center" headers="Modèle 1 : brut"></td>
-<td class="gt_row gt_center" headers="Modèle 2 : ajusté">13,2*** (3,7)</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_left" headers="label">Pays B (réf.&nbsp;: pays A)</td>
-<td class="gt_row gt_center" headers="Modèle 1 : brut"></td>
-<td class="gt_row gt_center" headers="Modèle 2 : ajusté">29,5*** (8,0)</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_left" headers="label">Pays C (réf.&nbsp;: pays A)</td>
-<td class="gt_row gt_center" headers="Modèle 1 : brut"></td>
-<td class="gt_row gt_center" headers="Modèle 2 : ajusté">-27,0*** (7,6)</td>
+<td class="gt_row gt_center" headers="Modèle 2 : ajusté">18,5*** (4,3)</td>
 </tr>
 </tbody>
 <tfoot><tr class="gt_footnotes odd">
@@ -1477,36 +1476,38 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section><section id="décrire-les-caractéristiques-des-élèves" class="level2" data-number="11.3"><h2 data-number="11.3" class="anchored" data-anchor-id="décrire-les-caractéristiques-des-élèves">
 <span class="header-section-number">11.3</span> Décrire les caractéristiques des élèves</h2>
-<p>Pour les variables de contexte (sans valeurs plausibles), <code><a href="https://rdrr.io/pkg/gtsummary/man/tbl_svysummary.html">gtsummary::tbl_svysummary()</a></code> produit directement un tableau descriptif pondéré. Il demande un plan «&nbsp;classique&nbsp;»&nbsp;: <code>pasec_design_lin()</code> le crée (écoles en grappes, strates). Les pourcentages pondérés sont identiques à ceux du plan à réplication.</p>
+<p>Pour les variables de contexte (sans valeurs plausibles), <code><a href="https://rdrr.io/pkg/gtsummary/man/tbl_svysummary.html">gtsummary::tbl_svysummary()</a></code> produit directement un tableau descriptif pondéré. Il demande un plan «&nbsp;classique&nbsp;»&nbsp;: <code>pasec_design_lin()</code> le crée (écoles en grappes, strates). Les pourcentages pondérés sont identiques à ceux du plan à réplication. Par défaut, l’en-tête de chaque colonne donne l’effectif <strong>pondéré</strong> (la population estimée), que le lecteur peut prendre pour la taille de l’échantillon&nbsp;: on le retire ici, et une note précise que les pourcentages sont pondérés.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_design_lin</span><span class="op">(</span><span class="va">base</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">gtsummary</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/gtsummary/man/tbl_svysummary.html">tbl_svysummary</a></span><span class="op">(</span></span>
-<span>    by <span class="op">=</span> <span class="va">PAYS</span>,</span>
-<span>    include <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">sexe</span>, <span class="va">milieu</span>, <span class="va">preprim</span>, <span class="va">cantine</span><span class="op">)</span>,</span>
-<span>    label <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="va">sexe</span> <span class="op">~</span> <span class="st">"Sexe"</span>, <span class="va">milieu</span> <span class="op">~</span> <span class="st">"Milieu"</span>, <span class="va">preprim</span> <span class="op">~</span> <span class="st">"A fréquenté le pré-primaire"</span>,</span>
+<span>    by <span class="op">=</span> <span class="va">milieu</span>,</span>
+<span>    include <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">sexe</span>, <span class="va">preprim</span>, <span class="va">cantine</span><span class="op">)</span>,</span>
+<span>    label <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="va">sexe</span> <span class="op">~</span> <span class="st">"Sexe"</span>, <span class="va">preprim</span> <span class="op">~</span> <span class="st">"A fréquenté le pré-primaire"</span>,</span>
 <span>                 <span class="va">cantine</span> <span class="op">~</span> <span class="st">"École avec cantine"</span><span class="op">)</span>,</span>
 <span>    statistic <span class="op">=</span> <span class="fu">gtsummary</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/gtsummary/man/select_helpers.html">all_categorical</a></span><span class="op">(</span><span class="op">)</span> <span class="op">~</span> <span class="st">"{p} %"</span>,</span>
 <span>    missing <span class="op">=</span> <span class="st">"no"</span></span>
 <span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">gtsummary</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/gtsummary/man/modify.html">modify_header</a></span><span class="op">(</span><span class="va">label</span> <span class="op">~</span> <span class="st">"**Caractéristique**"</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu">gtsummary</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/gtsummary/man/modify.html">modify_header</a></span><span class="op">(</span><span class="va">label</span> <span class="op">~</span> <span class="st">"**Caractéristique**"</span>,</span>
+<span>                           <span class="fu">gtsummary</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/gtsummary/man/select_helpers.html">all_stat_cols</a></span><span class="op">(</span><span class="op">)</span> <span class="op">~</span> <span class="st">"**{level}**"</span><span class="op">)</span> <span class="op">|&gt;</span>   <span class="co"># en-têtes sans effectif</span></span>
+<span>  <span class="fu">gtsummary</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/gtsummary/man/modify_footnote2.html">modify_footnote_header</a></span><span class="op">(</span><span class="st">"Pourcentages pondérés."</span>, columns <span class="op">=</span> <span class="fu">gtsummary</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/gtsummary/man/select_helpers.html">all_stat_cols</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="egtrsfwsyg" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#egtrsfwsyg table {
+<div id="oofzjsrevl" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#oofzjsrevl table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#egtrsfwsyg thead, #egtrsfwsyg tbody, #egtrsfwsyg tfoot, #egtrsfwsyg tr, #egtrsfwsyg td, #egtrsfwsyg th {
+#oofzjsrevl thead, #oofzjsrevl tbody, #oofzjsrevl tfoot, #oofzjsrevl tr, #oofzjsrevl td, #oofzjsrevl th {
   border-style: none;
 }
 
-#egtrsfwsyg p {
+#oofzjsrevl p {
   margin: 0;
   padding: 0;
 }
 
-#egtrsfwsyg .gt_table {
+#oofzjsrevl .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1532,12 +1533,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-left-color: #D3D3D3;
 }
 
-#egtrsfwsyg .gt_caption {
+#oofzjsrevl .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#egtrsfwsyg .gt_title {
+#oofzjsrevl .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1549,7 +1550,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-width: 0;
 }
 
-#egtrsfwsyg .gt_subtitle {
+#oofzjsrevl .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1561,7 +1562,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-top-width: 0;
 }
 
-#egtrsfwsyg .gt_heading {
+#oofzjsrevl .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1573,13 +1574,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#egtrsfwsyg .gt_bottom_border {
+#oofzjsrevl .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#egtrsfwsyg .gt_col_headings {
+#oofzjsrevl .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1594,7 +1595,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#egtrsfwsyg .gt_col_heading {
+#oofzjsrevl .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1614,7 +1615,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   overflow-x: hidden;
 }
 
-#egtrsfwsyg .gt_column_spanner_outer {
+#oofzjsrevl .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1626,15 +1627,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 4px;
 }
 
-#egtrsfwsyg .gt_column_spanner_outer:first-child {
+#oofzjsrevl .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#egtrsfwsyg .gt_column_spanner_outer:last-child {
+#oofzjsrevl .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#egtrsfwsyg .gt_column_spanner {
+#oofzjsrevl .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1646,11 +1647,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   width: 100%;
 }
 
-#egtrsfwsyg .gt_spanner_row {
+#oofzjsrevl .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#egtrsfwsyg .gt_group_heading {
+#oofzjsrevl .gt_group_heading {
   padding-top: 1px;
   padding-bottom: 1px;
   padding-left: 5px;
@@ -1676,7 +1677,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   text-align: left;
 }
 
-#egtrsfwsyg .gt_empty_group_heading {
+#oofzjsrevl .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1691,15 +1692,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   vertical-align: middle;
 }
 
-#egtrsfwsyg .gt_from_md > :first-child {
+#oofzjsrevl .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#egtrsfwsyg .gt_from_md > :last-child {
+#oofzjsrevl .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#egtrsfwsyg .gt_row {
+#oofzjsrevl .gt_row {
   padding-top: 1px;
   padding-bottom: 1px;
   padding-left: 5px;
@@ -1718,7 +1719,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   overflow-x: hidden;
 }
 
-#egtrsfwsyg .gt_stub {
+#oofzjsrevl .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1731,7 +1732,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#egtrsfwsyg .gt_stub_row_group {
+#oofzjsrevl .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1745,15 +1746,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   vertical-align: top;
 }
 
-#egtrsfwsyg .gt_row_group_first td {
+#oofzjsrevl .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#egtrsfwsyg .gt_row_group_first th {
+#oofzjsrevl .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#egtrsfwsyg .gt_summary_row {
+#oofzjsrevl .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1763,16 +1764,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#egtrsfwsyg .gt_first_summary_row {
+#oofzjsrevl .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#egtrsfwsyg .gt_first_summary_row.thick {
+#oofzjsrevl .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#egtrsfwsyg .gt_last_summary_row {
+#oofzjsrevl .gt_last_summary_row {
   padding-top: 1px;
   padding-bottom: 1px;
   padding-left: 5px;
@@ -1782,7 +1783,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#egtrsfwsyg .gt_grand_summary_row {
+#oofzjsrevl .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1792,7 +1793,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#egtrsfwsyg .gt_first_grand_summary_row {
+#oofzjsrevl .gt_first_grand_summary_row {
   padding-top: 1px;
   padding-bottom: 1px;
   padding-left: 5px;
@@ -1802,7 +1803,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-top-color: #D3D3D3;
 }
 
-#egtrsfwsyg .gt_last_grand_summary_row_top {
+#oofzjsrevl .gt_last_grand_summary_row_top {
   padding-top: 1px;
   padding-bottom: 1px;
   padding-left: 5px;
@@ -1812,11 +1813,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#egtrsfwsyg .gt_striped {
+#oofzjsrevl .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#egtrsfwsyg .gt_table_body {
+#oofzjsrevl .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1825,7 +1826,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#egtrsfwsyg .gt_footnotes {
+#oofzjsrevl .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1839,7 +1840,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#egtrsfwsyg .gt_footnote {
+#oofzjsrevl .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 1px;
@@ -1848,7 +1849,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#egtrsfwsyg .gt_sourcenotes {
+#oofzjsrevl .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1862,7 +1863,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#egtrsfwsyg .gt_sourcenote {
+#oofzjsrevl .gt_sourcenote {
   font-size: 90%;
   padding-top: 1px;
   padding-bottom: 1px;
@@ -1870,95 +1871,88 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#egtrsfwsyg .gt_left {
+#oofzjsrevl .gt_left {
   text-align: left;
 }
 
-#egtrsfwsyg .gt_center {
+#oofzjsrevl .gt_center {
   text-align: center;
 }
 
-#egtrsfwsyg .gt_right {
+#oofzjsrevl .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#egtrsfwsyg .gt_font_normal {
+#oofzjsrevl .gt_font_normal {
   font-weight: normal;
 }
 
-#egtrsfwsyg .gt_font_bold {
+#oofzjsrevl .gt_font_bold {
   font-weight: bold;
 }
 
-#egtrsfwsyg .gt_font_italic {
+#oofzjsrevl .gt_font_italic {
   font-style: italic;
 }
 
-#egtrsfwsyg .gt_super {
+#oofzjsrevl .gt_super {
   font-size: 65%;
 }
 
-#egtrsfwsyg .gt_footnote_marks {
+#oofzjsrevl .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#egtrsfwsyg .gt_asterisk {
+#oofzjsrevl .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#egtrsfwsyg .gt_indent_1 {
+#oofzjsrevl .gt_indent_1 {
   text-indent: 5px;
 }
 
-#egtrsfwsyg .gt_indent_2 {
+#oofzjsrevl .gt_indent_2 {
   text-indent: 10px;
 }
 
-#egtrsfwsyg .gt_indent_3 {
+#oofzjsrevl .gt_indent_3 {
   text-indent: 15px;
 }
 
-#egtrsfwsyg .gt_indent_4 {
+#oofzjsrevl .gt_indent_4 {
   text-indent: 20px;
 }
 
-#egtrsfwsyg .gt_indent_5 {
+#oofzjsrevl .gt_indent_5 {
   text-indent: 25px;
 }
 
-#egtrsfwsyg .katex-display {
+#oofzjsrevl .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#egtrsfwsyg div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#oofzjsrevl div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
 <table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
 <colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
 </colgroup>
 <thead><tr class="gt_col_headings header">
 <th id="label" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col"><strong>Caractéristique</strong></th>
 <th id="stat_1" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">
-<strong>Pays A</strong><br>
-N = 67 296<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
+<strong>Urbain</strong><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
 </th>
 <th id="stat_2" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">
-<strong>Pays B</strong><br>
-N = 62 761<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
-</th>
-<th id="stat_3" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">
-<strong>Pays C</strong><br>
-N = 67 971<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
+<strong>Rural</strong><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span>
 </th>
 </tr></thead>
 <tbody class="gt_table_body">
@@ -1966,54 +1960,31 @@ N = 67 971<span class="gt_footnote_marks" style="white-space:nowrap;font-style
 <td class="gt_row gt_left" headers="label">Sexe</td>
 <td class="gt_row gt_center" headers="stat_1"><br></td>
 <td class="gt_row gt_center" headers="stat_2"><br></td>
-<td class="gt_row gt_center" headers="stat_3"><br></td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Garçon</td>
-<td class="gt_row gt_center" headers="stat_1">51&nbsp;%</td>
-<td class="gt_row gt_center" headers="stat_2">49&nbsp;%</td>
-<td class="gt_row gt_center" headers="stat_3">50&nbsp;%</td>
+<td class="gt_row gt_center" headers="stat_1">44&nbsp;%</td>
+<td class="gt_row gt_center" headers="stat_2">41&nbsp;%</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Fille</td>
-<td class="gt_row gt_center" headers="stat_1">49&nbsp;%</td>
-<td class="gt_row gt_center" headers="stat_2">51&nbsp;%</td>
-<td class="gt_row gt_center" headers="stat_3">50&nbsp;%</td>
+<td class="gt_row gt_center" headers="stat_1">56&nbsp;%</td>
+<td class="gt_row gt_center" headers="stat_2">59&nbsp;%</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="label">Milieu</td>
-<td class="gt_row gt_center" headers="stat_1"><br></td>
-<td class="gt_row gt_center" headers="stat_2"><br></td>
-<td class="gt_row gt_center" headers="stat_3"><br></td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Urbain</td>
-<td class="gt_row gt_center" headers="stat_1">31&nbsp;%</td>
-<td class="gt_row gt_center" headers="stat_2">32&nbsp;%</td>
-<td class="gt_row gt_center" headers="stat_3">28&nbsp;%</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Rural</td>
-<td class="gt_row gt_center" headers="stat_1">69&nbsp;%</td>
-<td class="gt_row gt_center" headers="stat_2">68&nbsp;%</td>
-<td class="gt_row gt_center" headers="stat_3">72&nbsp;%</td>
-</tr>
-<tr class="odd">
 <td class="gt_row gt_left" headers="label">A fréquenté le pré-primaire</td>
-<td class="gt_row gt_center" headers="stat_1">30&nbsp;%</td>
-<td class="gt_row gt_center" headers="stat_2">32&nbsp;%</td>
-<td class="gt_row gt_center" headers="stat_3">31&nbsp;%</td>
+<td class="gt_row gt_center" headers="stat_1">59&nbsp;%</td>
+<td class="gt_row gt_center" headers="stat_2">38&nbsp;%</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td class="gt_row gt_left" headers="label">École avec cantine</td>
-<td class="gt_row gt_center" headers="stat_1">47&nbsp;%</td>
-<td class="gt_row gt_center" headers="stat_2">60&nbsp;%</td>
-<td class="gt_row gt_center" headers="stat_3">62&nbsp;%</td>
+<td class="gt_row gt_center" headers="stat_1">25&nbsp;%</td>
+<td class="gt_row gt_center" headers="stat_2">21&nbsp;%</td>
 </tr>
 </tbody>
 <tfoot><tr class="gt_footnotes odd">
-<td colspan="4" class="gt_footnote">
-<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span> </td>
+<td colspan="3" class="gt_footnote">
+<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span> Pourcentages pondérés.</td>
 </tr></tfoot>
 </table>
 </div>
@@ -2029,7 +2000,7 @@ N = 67 971<span class="gt_footnote_marks" style="white-space:nowrap;font-style
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Le <a href="16-tableaux-publication.html" class="quarto-xref"><span>Chapitre 16</span></a> construit pas à pas, sur les 16 pays, un tableau du niveau d’un rapport international. On y trouve les en-têtes regroupés, la moyenne PASEC en gras, la position des pays, le gras conditionnel et l’export Word au style du CRES.</p>
+<p>Le <a href="16-tableaux-publication.html" class="quarto-xref"><span>chapitre 16</span></a> construit pas à pas, sur les 16 pays, un tableau du niveau d’un rapport international. On y trouve les en-têtes regroupés, la moyenne PASEC en gras, la position des pays, le gras conditionnel et l’export Word au style du CRES.</p>
 </div>
 </div>
 </section><section id="exporter-dans-word" class="level2" data-number="11.4"><h2 data-number="11.4" class="anchored" data-anchor-id="exporter-dans-word">
@@ -2037,10 +2008,10 @@ N = 67 971<span class="gt_footnote_marks" style="white-space:nowrap;font-style
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_exporter_word</span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span></span>
-<span>    <span class="st">"Tableau 1. Pourcentage d'élèves au seuil, par pays"</span> <span class="op">=</span></span>
-<span>      <span class="fu">pasec_gts_estimations</span><span class="op">(</span><span class="st">"Lecture"</span> <span class="op">=</span> <span class="fu">pasec_seuil</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"LECT"</span>, par <span class="op">=</span> <span class="st">"PAYS"</span><span class="op">)</span>,</span>
-<span>                            <span class="st">"Mathématiques"</span> <span class="op">=</span> <span class="fu">pasec_seuil</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"MATHS"</span>, par <span class="op">=</span> <span class="st">"PAYS"</span><span class="op">)</span>,</span>
-<span>                            titre_ligne <span class="op">=</span> <span class="st">"Pays"</span><span class="op">)</span>,</span>
+<span>    <span class="st">"Tableau 1. Pourcentage d'élèves au seuil, par milieu"</span> <span class="op">=</span></span>
+<span>      <span class="fu">pasec_gts_estimations</span><span class="op">(</span><span class="st">"Lecture"</span> <span class="op">=</span> <span class="fu">pasec_seuil</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"LECT"</span>, par <span class="op">=</span> <span class="st">"milieu"</span><span class="op">)</span>,</span>
+<span>                            <span class="st">"Mathématiques"</span> <span class="op">=</span> <span class="fu">pasec_seuil</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"MATHS"</span>, par <span class="op">=</span> <span class="st">"milieu"</span><span class="op">)</span>,</span>
+<span>                            titre_ligne <span class="op">=</span> <span class="st">"Milieu"</span><span class="op">)</span>,</span>
 <span>    <span class="st">"Tableau 2. Écart rural-urbain en lecture"</span> <span class="op">=</span></span>
 <span>      <span class="fu">pasec_gts_regression</span><span class="op">(</span><span class="st">"Brut"</span> <span class="op">=</span> <span class="va">m1</span>, <span class="st">"Ajusté"</span> <span class="op">=</span> <span class="va">m2</span><span class="op">)</span></span>
 <span>  <span class="op">)</span>,</span>
@@ -2102,7 +2073,7 @@ Figure&nbsp;11.1: Un document Quarto dans RStudio&nbsp;: le bouton Render (1), l
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fr</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span>, <span class="va">d</span> <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/formatc.html">formatC</a></span><span class="op">(</span><span class="va">x</span>, format <span class="op">=</span> <span class="st">"f"</span>, digits <span class="op">=</span> <span class="va">d</span>, decimal.mark <span class="op">=</span> <span class="st">","</span>, big.mark <span class="op">=</span> <span class="st">" "</span><span class="op">)</span></span>
 <span><span class="va">s</span> <span class="op">&lt;-</span> <span class="fu">pasec_seuil</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"LECT"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="fu">fr</span><span class="op">(</span><span class="va">s</span><span class="op">$</span><span class="va">estimation</span><span class="op">)</span>, <span class="st">" % (IC à 95 % : "</span>, <span class="fu">fr</span><span class="op">(</span><span class="va">s</span><span class="op">$</span><span class="va">ic_bas</span><span class="op">)</span>, <span class="st">" – "</span>, <span class="fu">fr</span><span class="op">(</span><span class="va">s</span><span class="op">$</span><span class="va">ic_haut</span><span class="op">)</span>, <span class="st">")"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "39,0 % (IC à 95 % : 35,0 – 43,0)"</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; [1] "62,5 % (IC à 95 % : 58,4 – 66,6)"</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -2128,7 +2099,7 @@ Figure&nbsp;11.1: Un document Quarto dans RStudio&nbsp;: le bouton Render (1), l
 <p><strong>Exercice 11.1 (Essentiel).</strong> Produisez un tableau du score moyen en lecture et en mathématiques par milieu (urbain, rural), avec <code>pasec_gts_estimations()</code>.</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2137,7 +2108,7 @@ Figure&nbsp;11.1: Un document Quarto dans RStudio&nbsp;: le bouton Render (1), l
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_gts_estimations</span><span class="op">(</span></span>
@@ -2146,23 +2117,23 @@ Figure&nbsp;11.1: Un document Quarto dans RStudio&nbsp;: le bouton Render (1), l
 <span>  titre_ligne <span class="op">=</span> <span class="st">"Milieu"</span></span>
 <span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="oaodnrinku" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#oaodnrinku table {
+<div id="tucqnnkhtg" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#tucqnnkhtg table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#oaodnrinku thead, #oaodnrinku tbody, #oaodnrinku tfoot, #oaodnrinku tr, #oaodnrinku td, #oaodnrinku th {
+#tucqnnkhtg thead, #tucqnnkhtg tbody, #tucqnnkhtg tfoot, #tucqnnkhtg tr, #tucqnnkhtg td, #tucqnnkhtg th {
   border-style: none;
 }
 
-#oaodnrinku p {
+#tucqnnkhtg p {
   margin: 0;
   padding: 0;
 }
 
-#oaodnrinku .gt_table {
+#tucqnnkhtg .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2188,12 +2159,12 @@ Figure&nbsp;11.1: Un document Quarto dans RStudio&nbsp;: le bouton Render (1), l
   border-left-color: #D3D3D3;
 }
 
-#oaodnrinku .gt_caption {
+#tucqnnkhtg .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#oaodnrinku .gt_title {
+#tucqnnkhtg .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2205,7 +2176,7 @@ Figure&nbsp;11.1: Un document Quarto dans RStudio&nbsp;: le bouton Render (1), l
   border-bottom-width: 0;
 }
 
-#oaodnrinku .gt_subtitle {
+#tucqnnkhtg .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2217,7 +2188,7 @@ Figure&nbsp;11.1: Un document Quarto dans RStudio&nbsp;: le bouton Render (1), l
   border-top-width: 0;
 }
 
-#oaodnrinku .gt_heading {
+#tucqnnkhtg .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2229,13 +2200,13 @@ Figure&nbsp;11.1: Un document Quarto dans RStudio&nbsp;: le bouton Render (1), l
   border-right-color: #D3D3D3;
 }
 
-#oaodnrinku .gt_bottom_border {
+#tucqnnkhtg .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#oaodnrinku .gt_col_headings {
+#tucqnnkhtg .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2250,7 +2221,7 @@ Figure&nbsp;11.1: Un document Quarto dans RStudio&nbsp;: le bouton Render (1), l
   border-right-color: #D3D3D3;
 }
 
-#oaodnrinku .gt_col_heading {
+#tucqnnkhtg .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2270,7 +2241,7 @@ Figure&nbsp;11.1: Un document Quarto dans RStudio&nbsp;: le bouton Render (1), l
   overflow-x: hidden;
 }
 
-#oaodnrinku .gt_column_spanner_outer {
+#tucqnnkhtg .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2282,15 +2253,15 @@ Figure&nbsp;11.1: Un document Quarto dans RStudio&nbsp;: le bouton Render (1), l
   padding-right: 4px;
 }
 
-#oaodnrinku .gt_column_spanner_outer:first-child {
+#tucqnnkhtg .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#oaodnrinku .gt_column_spanner_outer:last-child {
+#tucqnnkhtg .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#oaodnrinku .gt_column_spanner {
+#tucqnnkhtg .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2302,11 +2273,11 @@ Figure&nbsp;11.1: Un document Quarto dans RStudio&nbsp;: le bouton Render (1), l
   width: 100%;
 }
 
-#oaodnrinku .gt_spanner_row {
+#tucqnnkhtg .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#oaodnrinku .gt_group_heading {
+#tucqnnkhtg .gt_group_heading {
   padding-top: 1px;
   padding-bottom: 1px;
   padding-left: 5px;
@@ -2332,7 +2303,7 @@ Figure&nbsp;11.1: Un document Quarto dans RStudio&nbsp;: le bouton Render (1), l
   text-align: left;
 }
 
-#oaodnrinku .gt_empty_group_heading {
+#tucqnnkhtg .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2347,15 +2318,15 @@ Figure&nbsp;11.1: Un document Quarto dans RStudio&nbsp;: le bouton Render (1), l
   vertical-align: middle;
 }
 
-#oaodnrinku .gt_from_md > :first-child {
+#tucqnnkhtg .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#oaodnrinku .gt_from_md > :last-child {
+#tucqnnkhtg .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#oaodnrinku .gt_row {
+#tucqnnkhtg .gt_row {
   padding-top: 1px;
   padding-bottom: 1px;
   padding-left: 5px;
@@ -2374,7 +2345,7 @@ Figure&nbsp;11.1: Un document Quarto dans RStudio&nbsp;: le bouton Render (1), l
   overflow-x: hidden;
 }
 
-#oaodnrinku .gt_stub {
+#tucqnnkhtg .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2387,7 +2358,7 @@ Figure&nbsp;11.1: Un document Quarto dans RStudio&nbsp;: le bouton Render (1), l
   padding-right: 5px;
 }
 
-#oaodnrinku .gt_stub_row_group {
+#tucqnnkhtg .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2401,15 +2372,15 @@ Figure&nbsp;11.1: Un document Quarto dans RStudio&nbsp;: le bouton Render (1), l
   vertical-align: top;
 }
 
-#oaodnrinku .gt_row_group_first td {
+#tucqnnkhtg .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#oaodnrinku .gt_row_group_first th {
+#tucqnnkhtg .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#oaodnrinku .gt_summary_row {
+#tucqnnkhtg .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2419,16 +2390,16 @@ Figure&nbsp;11.1: Un document Quarto dans RStudio&nbsp;: le bouton Render (1), l
   padding-right: 5px;
 }
 
-#oaodnrinku .gt_first_summary_row {
+#tucqnnkhtg .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#oaodnrinku .gt_first_summary_row.thick {
+#tucqnnkhtg .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#oaodnrinku .gt_last_summary_row {
+#tucqnnkhtg .gt_last_summary_row {
   padding-top: 1px;
   padding-bottom: 1px;
   padding-left: 5px;
@@ -2438,7 +2409,7 @@ Figure&nbsp;11.1: Un document Quarto dans RStudio&nbsp;: le bouton Render (1), l
   border-bottom-color: #D3D3D3;
 }
 
-#oaodnrinku .gt_grand_summary_row {
+#tucqnnkhtg .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2448,7 +2419,7 @@ Figure&nbsp;11.1: Un document Quarto dans RStudio&nbsp;: le bouton Render (1), l
   padding-right: 5px;
 }
 
-#oaodnrinku .gt_first_grand_summary_row {
+#tucqnnkhtg .gt_first_grand_summary_row {
   padding-top: 1px;
   padding-bottom: 1px;
   padding-left: 5px;
@@ -2458,7 +2429,7 @@ Figure&nbsp;11.1: Un document Quarto dans RStudio&nbsp;: le bouton Render (1), l
   border-top-color: #D3D3D3;
 }
 
-#oaodnrinku .gt_last_grand_summary_row_top {
+#tucqnnkhtg .gt_last_grand_summary_row_top {
   padding-top: 1px;
   padding-bottom: 1px;
   padding-left: 5px;
@@ -2468,11 +2439,11 @@ Figure&nbsp;11.1: Un document Quarto dans RStudio&nbsp;: le bouton Render (1), l
   border-bottom-color: #D3D3D3;
 }
 
-#oaodnrinku .gt_striped {
+#tucqnnkhtg .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#oaodnrinku .gt_table_body {
+#tucqnnkhtg .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2481,7 +2452,7 @@ Figure&nbsp;11.1: Un document Quarto dans RStudio&nbsp;: le bouton Render (1), l
   border-bottom-color: #D3D3D3;
 }
 
-#oaodnrinku .gt_footnotes {
+#tucqnnkhtg .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2495,7 +2466,7 @@ Figure&nbsp;11.1: Un document Quarto dans RStudio&nbsp;: le bouton Render (1), l
   border-right-color: #D3D3D3;
 }
 
-#oaodnrinku .gt_footnote {
+#tucqnnkhtg .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 1px;
@@ -2504,7 +2475,7 @@ Figure&nbsp;11.1: Un document Quarto dans RStudio&nbsp;: le bouton Render (1), l
   padding-right: 5px;
 }
 
-#oaodnrinku .gt_sourcenotes {
+#tucqnnkhtg .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2518,7 +2489,7 @@ Figure&nbsp;11.1: Un document Quarto dans RStudio&nbsp;: le bouton Render (1), l
   border-right-color: #D3D3D3;
 }
 
-#oaodnrinku .gt_sourcenote {
+#tucqnnkhtg .gt_sourcenote {
   font-size: 90%;
   padding-top: 1px;
   padding-bottom: 1px;
@@ -2526,72 +2497,72 @@ Figure&nbsp;11.1: Un document Quarto dans RStudio&nbsp;: le bouton Render (1), l
   padding-right: 5px;
 }
 
-#oaodnrinku .gt_left {
+#tucqnnkhtg .gt_left {
   text-align: left;
 }
 
-#oaodnrinku .gt_center {
+#tucqnnkhtg .gt_center {
   text-align: center;
 }
 
-#oaodnrinku .gt_right {
+#tucqnnkhtg .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#oaodnrinku .gt_font_normal {
+#tucqnnkhtg .gt_font_normal {
   font-weight: normal;
 }
 
-#oaodnrinku .gt_font_bold {
+#tucqnnkhtg .gt_font_bold {
   font-weight: bold;
 }
 
-#oaodnrinku .gt_font_italic {
+#tucqnnkhtg .gt_font_italic {
   font-style: italic;
 }
 
-#oaodnrinku .gt_super {
+#tucqnnkhtg .gt_super {
   font-size: 65%;
 }
 
-#oaodnrinku .gt_footnote_marks {
+#tucqnnkhtg .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#oaodnrinku .gt_asterisk {
+#tucqnnkhtg .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#oaodnrinku .gt_indent_1 {
+#tucqnnkhtg .gt_indent_1 {
   text-indent: 5px;
 }
 
-#oaodnrinku .gt_indent_2 {
+#tucqnnkhtg .gt_indent_2 {
   text-indent: 10px;
 }
 
-#oaodnrinku .gt_indent_3 {
+#tucqnnkhtg .gt_indent_3 {
   text-indent: 15px;
 }
 
-#oaodnrinku .gt_indent_4 {
+#tucqnnkhtg .gt_indent_4 {
   text-indent: 20px;
 }
 
-#oaodnrinku .gt_indent_5 {
+#tucqnnkhtg .gt_indent_5 {
   text-indent: 25px;
 }
 
-#oaodnrinku .katex-display {
+#tucqnnkhtg .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#oaodnrinku div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#tucqnnkhtg div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2608,13 +2579,13 @@ Figure&nbsp;11.1: Un document Quarto dans RStudio&nbsp;: le bouton Render (1), l
 <tbody class="gt_table_body">
 <tr class="odd">
 <td class="gt_row gt_left" headers="label">Urbain</td>
-<td class="gt_row gt_center" headers="Lecture">510,3 (5,7)</td>
-<td class="gt_row gt_center" headers="Mathématiques">476,2 (6,1)</td>
+<td class="gt_row gt_center" headers="Lecture">572,2 (6,2)</td>
+<td class="gt_row gt_center" headers="Mathématiques">558,3 (7,8)</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="label">Rural</td>
-<td class="gt_row gt_center" headers="Lecture">483,9 (6,1)</td>
-<td class="gt_row gt_center" headers="Mathématiques">452,3 (5,4)</td>
+<td class="gt_row gt_center" headers="Lecture">522,2 (5,2)</td>
+<td class="gt_row gt_center" headers="Mathématiques">526,3 (5,7)</td>
 </tr>
 </tbody>
 <tfoot><tr class="gt_footnotes odd">
@@ -2629,10 +2600,10 @@ Figure&nbsp;11.1: Un document Quarto dans RStudio&nbsp;: le bouton Render (1), l
 </div>
 </div>
 <div class="exercice">
-<p><strong>Exercice 11.2 (Avancé).</strong> Créez un document Quarto <code>note_test.qmd</code> au format Word qui affiche, dans une phrase, le pourcentage d’élèves au seuil en mathématiques dans le pays C avec son intervalle de confiance, suivi du tableau de l’exercice 11.1. Rendez-le, puis modifiez le seuil dans <code>R/config.R</code> et rendez-le de nouveau&nbsp;: que se passe-t-il&nbsp;?</p>
+<p><strong>Exercice 11.2 (Avancé).</strong> Créez un document Quarto <code>note_test.qmd</code> au format Word qui affiche, dans une phrase, le pourcentage d’élèves au seuil en mathématiques au Sénégal avec son intervalle de confiance, suivi du tableau de l’exercice 11.1. Rendez-le, puis modifiez le seuil dans <code>R/config.R</code> et rendez-le de nouveau&nbsp;: que se passe-t-il&nbsp;?</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2641,8 +2612,9 @@ Figure&nbsp;11.1: Un document Quarto dans RStudio&nbsp;: le bouton Render (1), l
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
+<div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Note test"</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span><span class="co"> docx</span></span>
@@ -2655,11 +2627,12 @@ Figure&nbsp;11.1: Un document Quarto dans RStudio&nbsp;: le bouton Render (1), l
 <span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/pasec_fonctions.R"</span>, <span class="at">encoding =</span> <span class="st">"UTF-8"</span>)</span>
 <span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/pasec_tableaux.R"</span>, <span class="at">encoding =</span> <span class="st">"UTF-8"</span>)</span>
 <span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>plan <span class="ot">&lt;-</span> <span class="fu">pasec_design</span>(<span class="fu">readRDS</span>(<span class="st">"data/base_analytique.rds"</span>))</span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>c_math <span class="ot">&lt;-</span> <span class="fu">pasec_seuil</span>(<span class="fu">subset</span>(plan, PAYS <span class="sc">==</span> <span class="st">"Pays C"</span>), <span class="st">"MATHS"</span>)</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>p_math <span class="ot">&lt;-</span> <span class="fu">pasec_seuil</span>(<span class="fu">subset</span>(plan, PAYS <span class="sc">==</span> <span class="st">"SENEGAL"</span>), <span class="st">"MATHS"</span>)</span>
 <span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>Dans le pays C, <span class="in">`{r} round(c_math$estimation, 1)`</span> % des élèves atteignent le seuil en</span>
-<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>mathématiques (IC à 95 % : <span class="in">`{r} round(c_math$ic_bas, 1)`</span>–<span class="in">`{r} round(c_math$ic_haut, 1)`</span> %).</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>Au Sénégal, <span class="in">`{r} round(p_math$estimation, 1)`</span> % des élèves atteignent le seuil en</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>mathématiques (IC à 95 % : <span class="in">`{r} round(p_math$ic_bas, 1)`</span>–<span class="in">`{r} round(p_math$ic_haut, 1)`</span> %).</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p>Après modification du seuil, tous les chiffres du document changent au rendu suivant, sans aucune intervention manuelle. C’est tout l’intérêt d’un rapport reproductible (remettez ensuite le seuil exact&nbsp;!).</p>
 </div>
 </div>
@@ -3085,7 +3058,7 @@ Figure&nbsp;11.1: Un document Quarto dans RStudio&nbsp;: le bouton Render (1), l
 <p><img src="_commun/logo-cres.svg" class="img-fluid" alt="Logo du CRES"><img src="_commun/logo-confemen-pasec.png" class="img-fluid" alt="Logo de la CONFEMEN et du PASEC"><img src="_commun/logo-gates.png" class="img-fluid" alt="Logo de la Fondation Gates"></p>
 </div>
     <div class="nav-footer-right">
-<p>Données simulées&nbsp;: pas de résultats officiels</p>
+<p>Résultats agrégés&nbsp;: PASEC2024, calculs de l’atelier&nbsp;; lignes d’élèves simulées</p>
 </div>
   </div>
 </footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});

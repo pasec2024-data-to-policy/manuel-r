@@ -425,7 +425,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   
 
 
-</header><div class="callout callout-style-default callout-tip callout-titled">
+</header><div class="cell" data-layout-align="center">
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Les résultats de ce chapitre
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Les résultats affichés sont calculés par l’atelier sur les micro-données PASEC2024 (Sénégal et Côte d’Ivoire, fin du primaire). Aucune donnée individuelle n’est publiée&nbsp;: si une sortie montre des lignes d’élèves, elle vient du jeu simulé. Sur le jeu simulé, le même code donne d’autres chiffres&nbsp;; la démarche est la même.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -457,11 +472,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <strong>Les élèves d’une même école se ressemblent.</strong> 28 élèves d’une même école apportent moins d’information que 28 élèves tirés dans 28 écoles différentes. Les formules habituelles de l’erreur-type, qui supposent un tirage au hasard simple, <strong>sous-estiment</strong> l’incertitude.</li>
 </ul></section><section id="pourquoi-pondérer-un-exemple" class="level2" data-number="7.2"><h2 data-number="7.2" class="anchored" data-anchor-id="pourquoi-pondérer-un-exemple">
 <span class="header-section-number">7.2</span> Pourquoi pondérer&nbsp;: un exemple</h2>
-<p>Préparons une petite base avec le pays, le sexe et la localisation de l’école.</p>
+<p>Préparons une petite base avec le pays, le sexe et la localisation de l’école. Les exemples portent sur le Sénégal&nbsp;; pour illustrer les comparaisons, on lui adjoint un second pays (Côte d’Ivoire). Ces comparaisons montrent la méthode&nbsp;: elles ne classent pas les pays.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">base</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">pays_1</span> <span class="op">&lt;-</span> <span class="st">"Sénégal"</span>        <span class="co"># pays des exemples</span></span>
+<span><span class="va">pays_2</span> <span class="op">&lt;-</span> <span class="st">"Côte d'Ivoire"</span>  <span class="co"># pays de comparaison</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">base</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span></span>
-<span>    PAYS    <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">PAYS</span><span class="op">)</span>,</span>
+<span>    PAYS    <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="fu">pasec_nom_pays</span><span class="op">(</span><span class="va">PAYS</span><span class="op">)</span><span class="op">)</span>,   <span class="co"># nom de publication (« SENEGAL » -&gt; « Sénégal »)</span></span>
 <span>    fille   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="fu">pasec_recoder_manquants</span><span class="op">(</span><span class="va">qe6a_03</span><span class="op">)</span> <span class="op">==</span> <span class="fl">2</span><span class="op">)</span>,</span>
 <span>    rural   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="fu">pasec_recoder_manquants</span><span class="op">(</span><span class="va">qde_19</span><span class="op">)</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fl">3</span><span class="op">:</span><span class="fl">4</span><span class="op">)</span>,</span>
 <span>    cantine <span class="op">=</span> <span class="fl">2</span> <span class="op">-</span> <span class="fu">pasec_recoder_manquants</span><span class="op">(</span><span class="va">qde_101</span><span class="op">)</span>,</span>
@@ -474,23 +493,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>    rural_non_pondere <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">rural</span><span class="op">)</span>,</span>
 <span>    rural_pondere     <span class="op">=</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/weighted.mean.html">weighted.mean</a></span><span class="op">(</span><span class="va">rural</span>, <span class="va">rwgt0</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 3</span></span>
-<span><span class="co">#&gt;   PAYS   rural_non_pondere rural_pondere</span></span>
-<span><span class="co">#&gt;   &lt;fct&gt;              &lt;dbl&gt;         &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Pays A             0.433         0.693</span></span>
-<span><span class="co">#&gt; 2 Pays B             0.433         0.677</span></span>
-<span><span class="co">#&gt; 3 Pays C             0.433         0.718</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Les élèves des écoles rurales ont des poids plus élevés&nbsp;: ils sont <strong>sous-représentés</strong> dans l’échantillon par rapport à leur part dans la population. Sans pondération, on sous-estime la part des élèves ruraux, et l’on biaise tout indicateur qui en dépend, à commencer par le score moyen national.</p>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">base</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/group_by.html">group_by</a></span><span class="op">(</span><span class="va">rural</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/summarise.html">summarise</a></span><span class="op">(</span>poids_moyen <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">rwgt0</span><span class="op">)</span>, n <span class="op">=</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/context.html">n</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 2 × 3</span></span>
-<span><span class="co">#&gt;   rural poids_moyen     n</span></span>
-<span><span class="co">#&gt;   &lt;dbl&gt;       &lt;dbl&gt; &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1     0        29.5  2040</span></span>
-<span><span class="co">#&gt; 2     1        88.4  1560</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt;   PAYS          rural_non_pondere rural_pondere</span></span>
+<span><span class="co">#&gt;   &lt;fct&gt;                     &lt;dbl&gt;         &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 Côte d'Ivoire             0.471         0.527</span></span>
+<span><span class="co">#&gt; 2 Sénégal                   0.516         0.569</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Dans chaque pays, la part pondérée des élèves ruraux dépasse la part non pondérée&nbsp;: les élèves des écoles rurales ont en moyenne des poids plus élevés (bloc suivant). Ils sont donc <strong>sous-représentés</strong> dans l’échantillon par rapport à leur part dans la population. Sans pondération, on sous-estimerait la part des élèves ruraux, et l’on biaiserait tout indicateur qui en dépend, à commencer par le score moyen national.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">base</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/group_by.html">group_by</a></span><span class="op">(</span><span class="va">PAYS</span>, <span class="va">rural</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/summarise.html">summarise</a></span><span class="op">(</span>poids_moyen <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">rwgt0</span><span class="op">)</span>, n <span class="op">=</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/context.html">n</a></span><span class="op">(</span><span class="op">)</span>, .groups <span class="op">=</span> <span class="st">"drop"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 4 × 4</span></span>
+<span><span class="co">#&gt;   PAYS          rural poids_moyen     n</span></span>
+<span><span class="co">#&gt;   &lt;fct&gt;         &lt;dbl&gt;       &lt;dbl&gt; &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1 Côte d'Ivoire     0       149.   2435</span></span>
+<span><span class="co">#&gt; 2 Côte d'Ivoire     1       186.   2172</span></span>
+<span><span class="co">#&gt; 3 Sénégal           0        63.4  2326</span></span>
+<span><span class="co">#&gt; 4 Sénégal           1        78.4  2479</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -502,15 +522,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>La somme des poids d’un pays estime l’effectif des élèves de la population cible (ici, des élèves fictifs de fin de primaire).</p>
+<p>La somme des poids d’un pays estime l’effectif des élèves de la population cible (ici, les élèves de fin de primaire de chaque pays).</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">base</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/group_by.html">group_by</a></span><span class="op">(</span><span class="va">PAYS</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/summarise.html">summarise</a></span><span class="op">(</span>population_estimee <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">rwgt0</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 2</span></span>
-<span><span class="co">#&gt;   PAYS   population_estimee</span></span>
-<span><span class="co">#&gt;   &lt;fct&gt;               &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Pays A             67296.</span></span>
-<span><span class="co">#&gt; 2 Pays B             62761.</span></span>
-<span><span class="co">#&gt; 3 Pays C             67971.</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">base</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/group_by.html">group_by</a></span><span class="op">(</span><span class="va">PAYS</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/summarise.html">summarise</a></span><span class="op">(</span>population_estimee <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">rwgt0</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 2 × 2</span></span>
+<span><span class="co">#&gt;   PAYS          population_estimee</span></span>
+<span><span class="co">#&gt;   &lt;fct&gt;                      &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 Côte d'Ivoire            768555.</span></span>
+<span><span class="co">#&gt; 2 Sénégal                  341756.</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Ce sont donc des <strong>poids nationaux</strong>&nbsp;: ils conviennent à toute estimation pour un pays. Pour une moyenne «&nbsp;tous pays&nbsp;» comme la moyenne PASEC, où chaque pays compte pour un, voir <a href="09-comparer-modeliser.html#sec-moyenne-pasec" class="quarto-xref"><span>Section 9.2.1</span></a>.</p>
 </div>
@@ -524,9 +543,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>on recalcule l’estimation avec chaque jeu de poids répliqués&nbsp;;</li>
 <li>la dispersion des estimations répliquées autour de l’estimation complète mesure l’erreur d’échantillonnage.</li>
 </ol>
-<p>Le PASEC fournit directement les <strong>100 poids répliqués</strong> en fin de primaire (90 en fin de collège, 50 en 2e année)&nbsp;: vous n’avez pas à les construire. Ce sont les variables <code>rwgt1</code> à <code>rwgt100</code>&nbsp;; <code>rwgt0</code> est le poids final. Le fichier n’indique pas les paires d’écoles, mais on les retrouve en comparant une réplique au poids final&nbsp;:</p>
+<p>Le PASEC fournit directement les <strong>100 poids répliqués</strong> en fin de primaire (90 en fin de collège, 50 en 2e année)&nbsp;: vous n’avez pas à les construire. Ce sont les variables <code>rwgt1</code> à <code>rwgt100</code>&nbsp;; <code>rwgt0</code> est le poids final. Le fichier n’indique pas les paires d’écoles, mais on les retrouve en comparant une réplique au poids final. Pour ne publier aucun identifiant d’école réel, l’exemple suivant utilise le jeu simulé de l’atelier, dont les poids répliqués sont construits selon la même méthode&nbsp;:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">base</span> <span class="op">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">simule</span> <span class="op">&lt;-</span> <span class="fu">haven</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/haven/man/read_dta.html">read_dta</a></span><span class="op">(</span><span class="st">"data/simule/PASEC2024_6A.dta"</span><span class="op">)</span>   <span class="co"># jeu simulé de l'atelier</span></span>
+<span><span class="va">simule</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="va">PAYS</span> <span class="op">==</span> <span class="st">"Pays A"</span>, <span class="va">rwgt1</span> <span class="op">!=</span> <span class="va">rwgt0</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/distinct.html">distinct</a></span><span class="op">(</span><span class="va">ID_ECOLE</span>, <span class="va">rwgt0</span>, <span class="va">rwgt1</span>, <span class="va">rwgt2</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 2 × 4</span></span>
@@ -535,37 +555,38 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span><span class="co">#&gt; 1       13  14.5   0    14.5</span></span>
 <span><span class="co">#&gt; 2       17  19.3  38.6  19.3</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Dans le pays A, la réplique 1 ne modifie que deux écoles&nbsp;: la paire 1. L’une a son poids doublé, l’autre un poids nul. Dans la réplique 2, qui concerne une autre paire, leurs poids sont inchangés. La fonction de l’atelier <code>pasec_controle_repliques()</code> vérifie cette structure pour toutes les répliques.</p>
+<p>Dans le pays A du jeu simulé, la réplique 1 ne modifie que deux écoles&nbsp;: la paire 1. L’une a son poids doublé, l’autre un poids nul. Dans la réplique 2, qui concerne une autre paire, leurs poids sont inchangés. La fonction de l’atelier <code>pasec_controle_repliques()</code> vérifie cette structure pour toutes les répliques.</p>
 <section id="faire-le-calcul-une-fois-à-la-main" class="level3" data-number="7.3.1"><h3 data-number="7.3.1" class="anchored" data-anchor-id="faire-le-calcul-une-fois-à-la-main">
 <span class="header-section-number">7.3.1</span> Faire le calcul une fois à la main</h3>
-<p>Proportion d’élèves ruraux dans le pays A, et son erreur-type&nbsp;:</p>
+<p>Proportion d’élèves ruraux au Sénégal, et son erreur-type&nbsp;:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">pa</span> <span class="op">&lt;-</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="va">base</span>, <span class="va">PAYS</span> <span class="op">==</span> <span class="st">"Pays A"</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">pa</span> <span class="op">&lt;-</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="va">base</span>, <span class="va">PAYS</span> <span class="op">==</span> <span class="va">pays_1</span><span class="op">)</span></span>
 <span><span class="va">theta</span>   <span class="op">&lt;-</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/weighted.mean.html">weighted.mean</a></span><span class="op">(</span><span class="va">pa</span><span class="op">$</span><span class="va">rural</span>, <span class="va">pa</span><span class="op">$</span><span class="va">rwgt0</span><span class="op">)</span></span>
 <span><span class="va">theta_h</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">vapply</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">100</span>, \<span class="op">(</span><span class="va">h</span><span class="op">)</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/weighted.mean.html">weighted.mean</a></span><span class="op">(</span><span class="va">pa</span><span class="op">$</span><span class="va">rural</span>, <span class="va">pa</span><span class="op">[[</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="st">"rwgt"</span>, <span class="va">h</span><span class="op">)</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">numeric</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">erreur_type</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="op">(</span><span class="va">theta_h</span> <span class="op">-</span> <span class="va">theta</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>estimation <span class="op">=</span> <span class="va">theta</span>, erreur_type <span class="op">=</span> <span class="va">erreur_type</span><span class="op">)</span></span>
 <span><span class="co">#&gt;  estimation erreur_type </span></span>
-<span><span class="co">#&gt;  0.69346851  0.05516933</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt;  0.56876817  0.03633208</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>La formule JK2 est la racine de la somme des carrés des écarts entre chaque estimation répliquée et l’estimation complète. Un pays de 60 écoles ne compte que 30 paires&nbsp;: les autres répliques sont égales au poids final dans ce pays et ne contribuent pas à la variance.</p>
+<p>La formule JK2 est la racine de la somme des carrés des écarts entre chaque estimation répliquée et l’estimation complète. Un pays de 60 écoles ne compterait que 30 paires&nbsp;: les autres répliques y seraient égales au poids final et ne contribueraient pas à la variance.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">theta_h</span> <span class="op">!=</span> <span class="va">theta</span><span class="op">)</span>    <span class="co"># répliques qui modifient l'estimation dans le pays A</span></span>
-<span><span class="co">#&gt; [1] 30</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">theta_h</span> <span class="op">!=</span> <span class="va">theta</span><span class="op">)</span>    <span class="co"># répliques qui modifient l'estimation</span></span>
+<span><span class="co">#&gt; [1] 95</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>Ici, 95 des 100 répliques modifient l’estimation. L’échantillon du Sénégal compte 194 écoles&nbsp;: seules 98 répliques y changent au moins un poids (une par paire d’écoles)&nbsp;; les 2 autres sont égales au poids final. Dans 3 répliques, les poids changent sans modifier l’estimation.</p>
 <p>Comparons avec la formule «&nbsp;naïve&nbsp;» d’un tirage aléatoire simple&nbsp;:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">pa</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">pa</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="va">theta</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">theta</span><span class="op">)</span> <span class="op">/</span> <span class="va">n</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 0.01330946</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; [1] 0.007144574</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>L’erreur-type naïve est <strong>beaucoup plus petite</strong>&nbsp;: elle ignore que les élèves d’une même école partagent la même localisation. Avec elle, on déclarerait significatifs des écarts qui ne le sont pas.</p>
+<p>L’erreur-type naïve est <strong>beaucoup plus petite</strong> (environ 5 fois)&nbsp;: elle ignore que les élèves d’une même école partagent la même localisation. Avec elle, on déclarerait significatifs des écarts qui ne le sont pas.</p>
 </section></section><section id="le-plan-de-sondage-avec-survey" class="level2" data-number="7.4"><h2 data-number="7.4" class="anchored" data-anchor-id="le-plan-de-sondage-avec-survey">
 <span class="header-section-number">7.4</span> Le plan de sondage avec <code>survey</code>
 </h2>
 <p>Le package <code>survey</code> fait ces calculs pour toutes les statistiques. On déclare une fois le <strong>plan de sondage</strong>, puis on l’utilise pour toutes les estimations.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">plan</span> <span class="op">&lt;-</span> <span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/svrepdesign.html">svrepdesign</a></span><span class="op">(</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">plan</span> <span class="op">&lt;-</span> <span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/svrepdesign.html">svrepdesign</a></span><span class="op">(</span></span>
 <span>  data       <span class="op">=</span> <span class="va">base</span>,</span>
 <span>  weights    <span class="op">=</span> <span class="op">~</span><span class="va">rwgt0</span>,      <span class="co"># poids final</span></span>
 <span>  repweights <span class="op">=</span> <span class="st">"^rwgt[1-9][0-9]*$"</span>,    <span class="co"># les 100 poids répliqués (expression régulière)</span></span>
@@ -580,7 +601,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>La fonction de l’atelier <code>pasec_design()</code> fait exactement cela, en lisant les noms des variables dans <code>R/config.R</code>, et ajoute les indicateurs de seuil et de niveau calculés sur chaque valeur plausible&nbsp;:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">plan</span> <span class="op">&lt;-</span> <span class="fu">pasec_design</span><span class="op">(</span><span class="va">base</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">plan</span> <span class="op">&lt;-</span> <span class="fu">pasec_design</span><span class="op">(</span><span class="va">base</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -599,78 +620,76 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="header-section-number">7.5</span> Estimer avec le plan</h2>
 <section id="moyennes-et-proportions" class="level3" data-number="7.5.1"><h3 data-number="7.5.1" class="anchored" data-anchor-id="moyennes-et-proportions">
 <span class="header-section-number">7.5.1</span> Moyennes et proportions</h3>
+<p>Sans regroupement, une estimation porte sur l’ensemble des élèves du plan, ici les deux pays réunis&nbsp;: chaque pays y pèse selon son effectif d’élèves. Ce n’est pas une moyenne PASEC (<a href="09-comparer-modeliser.html#sec-moyenne-pasec" class="quarto-xref"><span>Section 9.2.1</span></a>).</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/surveysummary.html">svymean</a></span><span class="op">(</span><span class="op">~</span><span class="va">rural</span>, <span class="va">plan</span><span class="op">)</span>                       <span class="co"># proportion d'élèves ruraux, tous pays</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/surveysummary.html">svymean</a></span><span class="op">(</span><span class="op">~</span><span class="va">rural</span>, <span class="va">plan</span><span class="op">)</span>                       <span class="co"># proportion d'élèves ruraux, pays réunis</span></span>
 <span><span class="co">#&gt;          mean     SE</span></span>
-<span><span class="co">#&gt; rural 0.69657 0.0367</span></span>
+<span><span class="co">#&gt; rural 0.53965 0.0267</span></span>
 <span><span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/surveysummary.html">svymean</a></span><span class="op">(</span><span class="op">~</span><span class="va">preprim</span>, <span class="va">plan</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>       <span class="co"># pré-primaire, réponses manquantes exclues</span></span>
 <span><span class="co">#&gt;            mean     SE</span></span>
-<span><span class="co">#&gt; preprim 0.31079 0.0097</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; preprim 0.35595 0.0125</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Pour une variable catégorielle (facteur), <code><a href="https://rdrr.io/pkg/survey/man/surveysummary.html">survey::svymean()</a></code> donne la répartition&nbsp;:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">plan</span> <span class="op">&lt;-</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/update.html">update</a></span><span class="op">(</span><span class="va">plan</span>, faim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="fu">pasec_recoder_manquants</span><span class="op">(</span><span class="va">qe6a_16</span><span class="op">)</span>, levels <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">4</span>,</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">plan</span> <span class="op">&lt;-</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/update.html">update</a></span><span class="op">(</span><span class="va">plan</span>, faim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="fu">pasec_recoder_manquants</span><span class="op">(</span><span class="va">qe6a_16</span><span class="op">)</span>, levels <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">4</span>,</span>
 <span>                                   labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Toujours"</span>, <span class="st">"Souvent"</span>, <span class="st">"Parfois"</span>, <span class="st">"Jamais"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/surveysummary.html">svymean</a></span><span class="op">(</span><span class="op">~</span><span class="va">faim</span>, <span class="va">plan</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="co">#&gt;                  mean     SE</span></span>
-<span><span class="co">#&gt; faimToujours 0.090075 0.0071</span></span>
-<span><span class="co">#&gt; faimSouvent  0.246086 0.0086</span></span>
-<span><span class="co">#&gt; faimParfois  0.369389 0.0094</span></span>
-<span><span class="co">#&gt; faimJamais   0.294450 0.0083</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt;                 mean     SE</span></span>
+<span><span class="co">#&gt; faimToujours 0.17136 0.0152</span></span>
+<span><span class="co">#&gt; faimSouvent  0.28272 0.0224</span></span>
+<span><span class="co">#&gt; faimParfois  0.27924 0.0130</span></span>
+<span><span class="co">#&gt; faimJamais   0.26667 0.0160</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="par-groupe" class="level3" data-number="7.5.2"><h3 data-number="7.5.2" class="anchored" data-anchor-id="par-groupe">
 <span class="header-section-number">7.5.2</span> Par groupe</h3>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/svyby.html">svyby</a></span><span class="op">(</span><span class="op">~</span><span class="va">preprim</span>, <span class="op">~</span><span class="va">PAYS</span>, <span class="va">plan</span>, <span class="fu">survey</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/survey/man/surveysummary.html">svymean</a></span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="co">#&gt;          PAYS   preprim         se</span></span>
-<span><span class="co">#&gt; Pays A Pays A 0.3029119 0.01728974</span></span>
-<span><span class="co">#&gt; Pays B Pays B 0.3189945 0.01688025</span></span>
-<span><span class="co">#&gt; Pays C Pays C 0.3110508 0.01451511</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/svyby.html">svyby</a></span><span class="op">(</span><span class="op">~</span><span class="va">preprim</span>, <span class="op">~</span><span class="va">PAYS</span>, <span class="va">plan</span>, <span class="fu">survey</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/survey/man/surveysummary.html">svymean</a></span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="co">#&gt;                        PAYS   preprim         se</span></span>
+<span><span class="co">#&gt; Côte d'Ivoire Côte d'Ivoire 0.3038166 0.01561363</span></span>
+<span><span class="co">#&gt; Sénégal             Sénégal 0.4730206 0.02114671</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="intervalles-de-confiance" class="level3" data-number="7.5.3"><h3 data-number="7.5.3" class="anchored" data-anchor-id="intervalles-de-confiance">
 <span class="header-section-number">7.5.3</span> Intervalles de confiance</h3>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">est</span> <span class="op">&lt;-</span> <span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/svyby.html">svyby</a></span><span class="op">(</span><span class="op">~</span><span class="va">preprim</span>, <span class="op">~</span><span class="va">PAYS</span>, <span class="va">plan</span>, <span class="fu">survey</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/survey/man/surveysummary.html">svymean</a></span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">est</span> <span class="op">&lt;-</span> <span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/svyby.html">svyby</a></span><span class="op">(</span><span class="op">~</span><span class="va">preprim</span>, <span class="op">~</span><span class="va">PAYS</span>, <span class="va">plan</span>, <span class="fu">survey</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/survey/man/surveysummary.html">svymean</a></span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/confint.html">confint</a></span><span class="op">(</span><span class="va">est</span><span class="op">)</span></span>
-<span><span class="co">#&gt;            2.5 %    97.5 %</span></span>
-<span><span class="co">#&gt; Pays A 0.2690247 0.3367992</span></span>
-<span><span class="co">#&gt; Pays B 0.2859098 0.3520792</span></span>
-<span><span class="co">#&gt; Pays C 0.2826017 0.3394999</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt;                   2.5 %    97.5 %</span></span>
+<span><span class="co">#&gt; Côte d'Ivoire 0.2732144 0.3344187</span></span>
+<span><span class="co">#&gt; Sénégal       0.4315738 0.5144674</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>L’intervalle à 95&nbsp;% vaut approximativement l’estimation ± 1,96 erreur-type. Il se lit&nbsp;: «&nbsp;avec ce type d’échantillon, 95&nbsp;% des intervalles construits ainsi contiennent la vraie valeur&nbsp;».</p>
 </section><section id="sous-population" class="level3" data-number="7.5.4"><h3 data-number="7.5.4" class="anchored" data-anchor-id="sous-population">
 <span class="header-section-number">7.5.4</span> Sous-population</h3>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">plan_ruraux</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">plan</span>, <span class="va">rural</span> <span class="op">==</span> <span class="fl">1</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">plan_ruraux</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">plan</span>, <span class="va">rural</span> <span class="op">==</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/surveysummary.html">svymean</a></span><span class="op">(</span><span class="op">~</span><span class="va">cantine</span>, <span class="va">plan_ruraux</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt;            mean     SE</span></span>
-<span><span class="co">#&gt; cantine 0.60541 0.0564</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; cantine 0.27965 0.0401</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="totaux" class="level3" data-number="7.5.5"><h3 data-number="7.5.5" class="anchored" data-anchor-id="totaux">
 <span class="header-section-number">7.5.5</span> Totaux</h3>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/surveysummary.html">svytotal</a></span><span class="op">(</span><span class="op">~</span><span class="va">rural</span>, <span class="va">plan</span><span class="op">)</span>             <span class="co"># nombre estimé d'élèves ruraux</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/surveysummary.html">svytotal</a></span><span class="op">(</span><span class="op">~</span><span class="va">rural</span>, <span class="va">plan</span><span class="op">)</span>             <span class="co"># nombre estimé d'élèves ruraux</span></span>
 <span><span class="co">#&gt;        total    SE</span></span>
-<span><span class="co">#&gt; rural 137941 10611</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; rural 599179 48129</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section></section><section id="la-syntaxe-tidyverse-srvyr" class="level2" data-number="7.6"><h2 data-number="7.6" class="anchored" data-anchor-id="la-syntaxe-tidyverse-srvyr">
 <span class="header-section-number">7.6</span> La syntaxe tidyverse&nbsp;: <code>srvyr</code>
 </h2>
 <p>Le package <code>srvyr</code> offre la même chose avec les verbes de <code>dplyr</code>. Les résultats sont identiques&nbsp;; choisissez la syntaxe qui vous convient.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">plan_srvyr</span> <span class="op">&lt;-</span> <span class="fu">srvyr</span><span class="fu">::</span><span class="fu"><a href="http://gdfe.co/srvyr/reference/as_survey_rep.html">as_survey_rep</a></span><span class="op">(</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">plan_srvyr</span> <span class="op">&lt;-</span> <span class="fu">srvyr</span><span class="fu">::</span><span class="fu"><a href="http://gdfe.co/srvyr/reference/as_survey_rep.html">as_survey_rep</a></span><span class="op">(</span></span>
 <span>  <span class="va">base</span>, weights <span class="op">=</span> <span class="va">rwgt0</span>, repweights <span class="op">=</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/tidyselect/man/starts_with.html">matches</a></span><span class="op">(</span><span class="st">"^rwgt[1-9][0-9]*$"</span><span class="op">)</span>,</span>
 <span>  type <span class="op">=</span> <span class="st">"JK2"</span>, combined_weights <span class="op">=</span> <span class="cn">TRUE</span>, mse <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">plan_srvyr</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/group_by.html">group_by</a></span><span class="op">(</span><span class="va">PAYS</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/summarise.html">summarise</a></span><span class="op">(</span>preprim <span class="op">=</span> <span class="fu">srvyr</span><span class="fu">::</span><span class="fu"><a href="http://gdfe.co/srvyr/reference/survey_mean.html">survey_mean</a></span><span class="op">(</span><span class="va">preprim</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span>, vartype <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"se"</span>, <span class="st">"ci"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 5</span></span>
-<span><span class="co">#&gt;   PAYS   preprim preprim_se preprim_low preprim_upp</span></span>
-<span><span class="co">#&gt;   &lt;fct&gt;    &lt;dbl&gt;      &lt;dbl&gt;       &lt;dbl&gt;       &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Pays A   0.303     0.0173       0.268       0.338</span></span>
-<span><span class="co">#&gt; 2 Pays B   0.319     0.0169       0.285       0.353</span></span>
-<span><span class="co">#&gt; 3 Pays C   0.311     0.0145       0.281       0.341</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; # A tibble: 2 × 5</span></span>
+<span><span class="co">#&gt;   PAYS          preprim preprim_se preprim_low preprim_upp</span></span>
+<span><span class="co">#&gt;   &lt;fct&gt;           &lt;dbl&gt;      &lt;dbl&gt;       &lt;dbl&gt;       &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 Côte d'Ivoire   0.304     0.0156       0.273       0.335</span></span>
+<span><span class="co">#&gt; 2 Sénégal         0.473     0.0211       0.431       0.515</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="que-publier" class="level2" data-number="7.7"><h2 data-number="7.7" class="anchored" data-anchor-id="que-publier">
 <span class="header-section-number">7.7</span> Que publier&nbsp;?</h2>
@@ -700,16 +719,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">base</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/group_by.html">group_by</a></span><span class="op">(</span><span class="va">PAYS</span>, <span class="va">rural</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/summarise.html">summarise</a></span><span class="op">(</span>ecoles <span class="op">=</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/n_distinct.html">n_distinct</a></span><span class="op">(</span><span class="va">ID_ECOLE</span><span class="op">)</span>, eleves <span class="op">=</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/context.html">n</a></span><span class="op">(</span><span class="op">)</span>, .groups <span class="op">=</span> <span class="st">"drop"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 6 × 4</span></span>
-<span><span class="co">#&gt;   PAYS   rural ecoles eleves</span></span>
-<span><span class="co">#&gt;   &lt;fct&gt;  &lt;dbl&gt;  &lt;int&gt;  &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1 Pays A     0     34    680</span></span>
-<span><span class="co">#&gt; 2 Pays A     1     26    520</span></span>
-<span><span class="co">#&gt; 3 Pays B     0     34    680</span></span>
-<span><span class="co">#&gt; 4 Pays B     1     26    520</span></span>
-<span><span class="co">#&gt; 5 Pays C     0     34    680</span></span>
-<span><span class="co">#&gt; 6 Pays C     1     26    520</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">base</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/group_by.html">group_by</a></span><span class="op">(</span><span class="va">PAYS</span>, <span class="va">rural</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/summarise.html">summarise</a></span><span class="op">(</span>ecoles <span class="op">=</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/n_distinct.html">n_distinct</a></span><span class="op">(</span><span class="va">ID_ECOLE</span><span class="op">)</span>, eleves <span class="op">=</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/context.html">n</a></span><span class="op">(</span><span class="op">)</span>, .groups <span class="op">=</span> <span class="st">"drop"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 4 × 4</span></span>
+<span><span class="co">#&gt;   PAYS          rural ecoles eleves</span></span>
+<span><span class="co">#&gt;   &lt;fct&gt;         &lt;dbl&gt;  &lt;int&gt;  &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1 Côte d'Ivoire     0     95   2435</span></span>
+<span><span class="co">#&gt; 2 Côte d'Ivoire     1     99   2172</span></span>
+<span><span class="co">#&gt; 3 Sénégal           0     89   2326</span></span>
+<span><span class="co">#&gt; 4 Sénégal           1    105   2479</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="à-retenir" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="à-retenir">À retenir</h2>
 <ul>
@@ -725,7 +742,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Exercice 7.1 (Essentiel).</strong> Estimez, pour chaque pays, la part des élèves dont l’école a une cantine, avec l’intervalle de confiance à 95&nbsp;%. Comparez avec la part non pondérée.</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -734,31 +751,29 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">est</span> <span class="op">&lt;-</span> <span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/svyby.html">svyby</a></span><span class="op">(</span><span class="op">~</span><span class="va">cantine</span>, <span class="op">~</span><span class="va">PAYS</span>, <span class="va">plan</span>, <span class="fu">survey</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/survey/man/surveysummary.html">svymean</a></span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">est</span> <span class="op">&lt;-</span> <span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/svyby.html">svyby</a></span><span class="op">(</span><span class="op">~</span><span class="va">cantine</span>, <span class="op">~</span><span class="va">PAYS</span>, <span class="va">plan</span>, <span class="fu">survey</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/survey/man/surveysummary.html">svymean</a></span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="va">est</span>, <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/confint.html">confint</a></span><span class="op">(</span><span class="va">est</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt;          PAYS   cantine         se     2.5 %    97.5 %</span></span>
-<span><span class="co">#&gt; Pays A Pays A 0.4710630 0.07724132 0.3196728 0.6224532</span></span>
-<span><span class="co">#&gt; Pays B Pays B 0.5979886 0.08690676 0.4276545 0.7683228</span></span>
-<span><span class="co">#&gt; Pays C Pays C 0.6208585 0.07876935 0.4664734 0.7752436</span></span>
+<span><span class="co">#&gt;                        PAYS   cantine         se     2.5 %    97.5 %</span></span>
+<span><span class="co">#&gt; Côte d'Ivoire Côte d'Ivoire 0.3264570 0.04174401 0.2446403 0.4082738</span></span>
+<span><span class="co">#&gt; Sénégal             Sénégal 0.2303412 0.03431512 0.1630848 0.2975976</span></span>
 <span><span class="va">base</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/group_by.html">group_by</a></span><span class="op">(</span><span class="va">PAYS</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/summarise.html">summarise</a></span><span class="op">(</span>non_pondere <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">cantine</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 2</span></span>
-<span><span class="co">#&gt;   PAYS   non_pondere</span></span>
-<span><span class="co">#&gt;   &lt;fct&gt;        &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Pays A       0.417</span></span>
-<span><span class="co">#&gt; 2 Pays B       0.5  </span></span>
-<span><span class="co">#&gt; 3 Pays C       0.517</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; # A tibble: 2 × 2</span></span>
+<span><span class="co">#&gt;   PAYS          non_pondere</span></span>
+<span><span class="co">#&gt;   &lt;fct&gt;               &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 Côte d'Ivoire       0.332</span></span>
+<span><span class="co">#&gt; 2 Sénégal             0.262</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
 </div>
 <div class="exercice">
-<p><strong>Exercice 7.2 (Essentiel).</strong> Calculez à la main, avec les 100 poids répliqués, l’erreur-type de la part des filles dans le pays B, puis vérifiez avec <code><a href="https://rdrr.io/pkg/survey/man/svyby.html">survey::svyby()</a></code>.</p>
+<p><strong>Exercice 7.2 (Essentiel).</strong> Calculez à la main, avec les 100 poids répliqués, l’erreur-type de la part des filles dans le pays de comparaison (Côte d’Ivoire), puis vérifiez avec <code><a href="https://rdrr.io/pkg/survey/man/svyby.html">survey::svyby()</a></code>.</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -767,29 +782,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">pb</span> <span class="op">&lt;-</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="va">base</span>, <span class="va">PAYS</span> <span class="op">==</span> <span class="st">"Pays B"</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">pb</span> <span class="op">&lt;-</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="va">base</span>, <span class="va">PAYS</span> <span class="op">==</span> <span class="va">pays_2</span><span class="op">)</span></span>
 <span><span class="va">t0</span> <span class="op">&lt;-</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/weighted.mean.html">weighted.mean</a></span><span class="op">(</span><span class="va">pb</span><span class="op">$</span><span class="va">fille</span>, <span class="va">pb</span><span class="op">$</span><span class="va">rwgt0</span><span class="op">)</span></span>
 <span><span class="va">th</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">vapply</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">100</span>, \<span class="op">(</span><span class="va">h</span><span class="op">)</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/weighted.mean.html">weighted.mean</a></span><span class="op">(</span><span class="va">pb</span><span class="op">$</span><span class="va">fille</span>, <span class="va">pb</span><span class="op">[[</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="st">"rwgt"</span>, <span class="va">h</span><span class="op">)</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">numeric</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>estimation <span class="op">=</span> <span class="va">t0</span>, erreur_type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="op">(</span><span class="va">th</span> <span class="op">-</span> <span class="va">t0</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;  estimation erreur_type </span></span>
-<span><span class="co">#&gt;  0.50629464  0.01255283</span></span>
+<span><span class="co">#&gt; 0.511167716 0.007682442</span></span>
 <span><span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/svyby.html">svyby</a></span><span class="op">(</span><span class="op">~</span><span class="va">fille</span>, <span class="op">~</span><span class="va">PAYS</span>, <span class="va">plan</span>, <span class="fu">survey</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/survey/man/surveysummary.html">svymean</a></span><span class="op">)</span></span>
-<span><span class="co">#&gt;          PAYS     fille         se</span></span>
-<span><span class="co">#&gt; Pays A Pays A 0.4872408 0.01616404</span></span>
-<span><span class="co">#&gt; Pays B Pays B 0.5062946 0.01255283</span></span>
-<span><span class="co">#&gt; Pays C Pays C 0.4954642 0.01950241</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt;                        PAYS     fille          se</span></span>
+<span><span class="co">#&gt; Côte d'Ivoire Côte d'Ivoire 0.5111677 0.007682442</span></span>
+<span><span class="co">#&gt; Sénégal             Sénégal 0.5788277 0.011678633</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
 </div>
 <div class="exercice">
-<p><strong>Exercice 7.3 (Avancé).</strong> L’<strong>effet de plan</strong> est le rapport entre la variance réelle et celle d’un tirage aléatoire simple de même taille. Calculez-le pour la part d’élèves ruraux et pour la part de filles. Pourquoi est-il beaucoup plus élevé pour la première&nbsp;?</p>
+<p><strong>Exercice 7.3 (Avancé).</strong> L’<strong>effet de plan</strong> est le rapport entre la variance réelle et celle d’un tirage aléatoire simple de même taille. Calculez-le pour la part d’élèves ruraux et pour la part de filles. Lequel est le plus élevé, et pourquoi&nbsp;?</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -798,15 +812,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/surveysummary.html">svymean</a></span><span class="op">(</span><span class="op">~</span><span class="va">rural</span> <span class="op">+</span> <span class="va">fille</span>, <span class="va">plan</span>, deff <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/surveysummary.html">svymean</a></span><span class="op">(</span><span class="op">~</span><span class="va">rural</span> <span class="op">+</span> <span class="va">fille</span>, <span class="va">plan</span>, deff <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt;            mean        SE    DEff</span></span>
-<span><span class="co">#&gt; rural 0.6965697 0.0366992 23.3581</span></span>
-<span><span class="co">#&gt; fille 0.4961021 0.0080281  0.9451</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; rural 0.5396498 0.0267254 27.2885</span></span>
+<span><span class="co">#&gt; fille 0.5319936 0.0060155  1.3795</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>La localisation est la <strong>même pour tous les élèves d’une école</strong>&nbsp;: la corrélation intra-école est maximale, et l’effet de plan très élevé. Le sexe varie à l’intérieur de chaque école&nbsp;: l’effet de plan est proche de 1. Les scores se situent entre les deux&nbsp;: les élèves d’une même école se ressemblent, sans être identiques.</p>
+<p>La localisation est la <strong>même pour tous les élèves d’une école</strong>&nbsp;: la corrélation intra-école est maximale, et l’effet de plan élevé (27,3 ici). Le sexe varie à l’intérieur de chaque école&nbsp;: l’effet de plan est proche de 1 (1,4). Pour les scores, l’effet de plan se situe en général entre les deux&nbsp;: les élèves d’une même école se ressemblent, sans être identiques.</p>
 </div>
 </div>
 </div>
@@ -1231,7 +1245,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><img src="_commun/logo-cres.svg" class="img-fluid" alt="Logo du CRES"><img src="_commun/logo-confemen-pasec.png" class="img-fluid" alt="Logo de la CONFEMEN et du PASEC"><img src="_commun/logo-gates.png" class="img-fluid" alt="Logo de la Fondation Gates"></p>
 </div>
     <div class="nav-footer-right">
-<p>Données simulées&nbsp;: pas de résultats officiels</p>
+<p>Résultats agrégés&nbsp;: PASEC2024, calculs de l’atelier&nbsp;; lignes d’élèves simulées</p>
 </div>
   </div>
 </footer>

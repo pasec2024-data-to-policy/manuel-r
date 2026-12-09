@@ -449,7 +449,23 @@ window.Quarto = {
   
 
 
-</header><div class="callout callout-style-default callout-tip callout-titled">
+</header><div class="cell" data-layout-align="center">
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Les résultats de ce chapitre
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Les résultats affichés sont calculés par l’atelier sur les micro-données PASEC2024 (Sénégal, fin du primaire). Aucune donnée individuelle n’est publiée&nbsp;: si une sortie montre des lignes d’élèves, elle vient du jeu simulé. Sur le jeu simulé, le même code donne d’autres chiffres&nbsp;; la démarche est la même.</p>
+</div>
+</div>
+<p>Les analyses de ce chapitre portent sur le Sénégal seul. Là où le jeu simulé compare des pays (argument <code>par = "PAYS"</code>), elles comparent ici les élèves des écoles urbaines et rurales (variable <code>rural</code>, qui vaut 1 pour une école rurale).</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -470,9 +486,10 @@ window.Quarto = {
 <section id="pourquoi-pas-un-score-unique-par-élève" class="level2" data-number="8.1"><h2 data-number="8.1" class="anchored" data-anchor-id="pourquoi-pas-un-score-unique-par-élève">
 <span class="header-section-number">8.1</span> Pourquoi pas un score unique par élève&nbsp;?</h2>
 <p>Chaque élève ne passe qu’<strong>un des cahiers tournants</strong> du test, soit une partie des items. Son score est donc mesuré avec une erreur importante. Si l’on donnait à chaque élève son «&nbsp;meilleur score estimé&nbsp;», la distribution des scores serait <strong>trop resserrée</strong>&nbsp;: on sous-estimerait la part des élèves en grande difficulté et celle des très bons élèves, et donc la part au seuil.</p>
-<p>La solution adoptée par le PASEC, comme par PISA, TIMSS et PIRLS&nbsp;: tirer pour chaque élève <strong>plusieurs scores possibles</strong> dans la distribution de son score probable, compte tenu de ses réponses et de ses caractéristiques. Ce sont les <strong>valeurs plausibles</strong> (<em>plausible values</em>, PV). Le PASEC en fournit <strong>cinq</strong> par domaine.</p>
+<p>La solution adoptée par le PASEC, comme par PISA, TIMSS et PIRLS&nbsp;: tirer pour chaque élève <strong>plusieurs scores possibles</strong> dans la distribution de son score probable, compte tenu de ses réponses et de ses caractéristiques. Ce sont les <strong>valeurs plausibles</strong> (<em>plausible values</em>, PV). Le PASEC en fournit <strong>cinq</strong> par domaine. Pour ne publier aucune donnée individuelle, les lignes ci-dessous viennent du jeu simulé de l’atelier&nbsp;:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">base</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html">select</a></span><span class="op">(</span><span class="va">ID_ELEVE</span>, <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/tidyselect/man/starts_with.html">starts_with</a></span><span class="op">(</span><span class="st">"LECT_PV"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">utils</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="fl">4</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">simule</span> <span class="op">&lt;-</span> <span class="fu">haven</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/haven/man/read_dta.html">read_dta</a></span><span class="op">(</span><span class="st">"data/simule/PASEC2024_6A.dta"</span><span class="op">)</span>   <span class="co"># jeu simulé de l'atelier</span></span>
+<span><span class="va">simule</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html">select</a></span><span class="op">(</span><span class="va">ID_ELEVE</span>, <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/tidyselect/man/starts_with.html">starts_with</a></span><span class="op">(</span><span class="st">"LECT_PV"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">utils</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="fl">4</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 4 × 6</span></span>
 <span><span class="co">#&gt;   ID_ELEVE LECT_PV1 LECT_PV2 LECT_PV3 LECT_PV4 LECT_PV5</span></span>
 <span><span class="co">#&gt;      &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;</span></span>
@@ -502,9 +519,9 @@ B = \frac{1}{M-1}\sum_m (\hat\theta_m - \bar\theta)^2
 <span><span class="va">theta_m</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">vapply</a></span><span class="op">(</span><span class="va">estimations</span>, <span class="va">coef</span>, <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">numeric</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">U_m</span>     <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">vapply</a></span><span class="op">(</span><span class="va">estimations</span>, <span class="va">vcov</span>, <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">numeric</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">theta_m</span></span>
-<span><span class="co">#&gt; [1] 491.5104 491.1785 491.7062 492.4695 492.6511</span></span>
+<span><span class="co">#&gt; [1] 543.3757 544.4447 543.6756 543.5873 543.8195</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="va">U_m</span><span class="op">)</span>                          <span class="co"># erreur-type d'échantillonnage de chaque PV</span></span>
-<span><span class="co">#&gt; [1] 4.362179 4.273134 4.270187 4.212130 4.266739</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; [1] 3.341652 3.328070 3.421426 3.348646 3.349598</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">M</span>     <span class="op">&lt;-</span> <span class="fl">5</span></span>
@@ -514,7 +531,7 @@ B = \frac{1}{M-1}\sum_m (\hat\theta_m - \bar\theta)^2
 <span><span class="va">V</span>     <span class="op">&lt;-</span> <span class="va">U</span> <span class="op">+</span> <span class="op">(</span><span class="fl">1</span> <span class="op">+</span> <span class="fl">1</span> <span class="op">/</span> <span class="va">M</span><span class="op">)</span> <span class="op">*</span> <span class="va">B</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>score_moyen <span class="op">=</span> <span class="va">theta</span>, erreur_type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="va">V</span><span class="op">)</span>, part_mesure <span class="op">=</span> <span class="op">(</span><span class="fl">1</span> <span class="op">+</span> <span class="fl">1</span> <span class="op">/</span> <span class="va">M</span><span class="op">)</span> <span class="op">*</span> <span class="va">B</span> <span class="op">/</span> <span class="va">V</span><span class="op">)</span></span>
 <span><span class="co">#&gt;  score_moyen  erreur_type  part_mesure </span></span>
-<span><span class="co">#&gt; 491.90313878   4.33283907   0.02554236</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; 543.78057268   3.38716106   0.01712244</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>La fonction de l’atelier <code>pasec_rubin()</code> fait ce calcul pour plusieurs estimations à la fois&nbsp;:</p>
 <div class="cell" data-layout-align="center">
@@ -523,7 +540,7 @@ B = \frac{1}{M-1}\sum_m (\hat\theta_m - \bar\theta)^2
 <span><span class="co">#&gt; # A tibble: 1 × 4</span></span>
 <span><span class="co">#&gt;   terme estimation erreur_type part_imputation</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;      &lt;dbl&gt;       &lt;dbl&gt;           &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 LECT        492.        4.33          0.0255</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; 1 LECT        544.        3.39          0.0171</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="avec-mitools" class="level3" data-number="8.2.2"><h3 data-number="8.2.2" class="anchored" data-anchor-id="avec-mitools">
 <span class="header-section-number">8.2.2</span> Avec <code>mitools</code>
@@ -536,14 +553,14 @@ B = \frac{1}{M-1}\sum_m (\hat\theta_m - \bar\theta)^2
 <span>  action  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/substitute.html">quote</a></span><span class="op">(</span><span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/surveysummary.html">svymean</a></span><span class="op">(</span><span class="op">~</span><span class="va">score</span>, design <span class="op">=</span> <span class="va">plan</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  rewrite <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
-<span><span class="fu">mitools</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/mitools/man/MIcombine.html">MIcombine</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span></span>
+<span><span class="fu">mitools</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/mitools/man/MIcombine.html">MIcombine</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span>   <span class="co"># résultat des 5 PV combinées, même si la ligne s'appelle « LECT_PV1 »</span></span>
 <span><span class="co">#&gt; Multiple imputation results:</span></span>
 <span><span class="co">#&gt;       withPV.svyrep.design(mapping = score ~ LECT_PV1 + LECT_PV2 + </span></span>
 <span><span class="co">#&gt;     LECT_PV3 + LECT_PV4 + LECT_PV5, data = plan, action = quote(survey::svymean(~score, </span></span>
 <span><span class="co">#&gt;     design = plan)), rewrite = TRUE)</span></span>
 <span><span class="co">#&gt;       MIcombine.default(res)</span></span>
 <span><span class="co">#&gt;           results       se</span></span>
-<span><span class="co">#&gt; LECT_PV1 491.9031 4.332839</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; LECT_PV1 543.7806 3.387161</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section></section><section id="ce-quil-ne-faut-pas-faire" class="level2" data-number="8.3"><h2 data-number="8.3" class="anchored" data-anchor-id="ce-quil-ne-faut-pas-faire">
 <span class="header-section-number">8.3</span> Ce qu’il ne faut pas faire</h2>
@@ -554,9 +571,9 @@ B = \frac{1}{M-1}\sum_m (\hat\theta_m - \bar\theta)^2
 <span><span class="va">et_pv</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html">sapply</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, \<span class="op">(</span><span class="va">m</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/surveysummary.html">svyvar</a></span><span class="op">(</span><span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/formula.html">as.formula</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="st">"~LECT_PV"</span>, <span class="va">m</span><span class="op">)</span><span class="op">)</span>, <span class="va">plan</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">et_moy</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/surveysummary.html">svyvar</a></span><span class="op">(</span><span class="op">~</span><span class="va">LECT_MOY</span>, <span class="va">plan</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Part des élèves sous le niveau 1 (score &lt; 365,01)</span></span>
-<span><span class="va">sous1_pv</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html">sapply</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, \<span class="op">(</span><span class="va">m</span><span class="op">)</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/surveysummary.html">svymean</a></span><span class="op">(</span><span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/formula.html">as.formula</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="st">"~I(LECT_PV"</span>, <span class="va">m</span>, <span class="st">" &lt; 365.01)"</span><span class="op">)</span><span class="op">)</span>, <span class="va">plan</span><span class="op">)</span><span class="op">)</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">sous1_moy</span> <span class="op">&lt;-</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/surveysummary.html">svymean</a></span><span class="op">(</span><span class="op">~</span><span class="fu"><a href="https://rdrr.io/r/base/AsIs.html">I</a></span><span class="op">(</span><span class="va">LECT_MOY</span> <span class="op">&lt;</span> <span class="fl">365.01</span><span class="op">)</span>, <span class="va">plan</span><span class="op">)</span><span class="op">)</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span></span>
+<span><span class="co"># Part des élèves sous le niveau 1 (score &lt;= 365,01)</span></span>
+<span><span class="va">sous1_pv</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html">sapply</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, \<span class="op">(</span><span class="va">m</span><span class="op">)</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/surveysummary.html">svymean</a></span><span class="op">(</span><span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/formula.html">as.formula</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="st">"~I(LECT_PV"</span>, <span class="va">m</span>, <span class="st">" &lt;= 365.01)"</span><span class="op">)</span><span class="op">)</span>, <span class="va">plan</span><span class="op">)</span><span class="op">)</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">sous1_moy</span> <span class="op">&lt;-</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/surveysummary.html">svymean</a></span><span class="op">(</span><span class="op">~</span><span class="fu"><a href="https://rdrr.io/r/base/AsIs.html">I</a></span><span class="op">(</span><span class="va">LECT_MOY</span> <span class="op">&lt;=</span> <span class="fl">365.01</span><span class="op">)</span>, <span class="va">plan</span><span class="op">)</span><span class="op">)</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span></span>
 <span></span>
 <span><span class="co"># Erreur-type du % au seuil : Rubin, puis PV1 seule</span></span>
 <span><span class="va">se_rubin</span> <span class="op">&lt;-</span> <span class="fu">pasec_seuil</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"LECT"</span><span class="op">)</span><span class="op">$</span><span class="va">erreur_type</span></span>
@@ -571,19 +588,19 @@ B = \frac{1}{M-1}\sum_m (\hat\theta_m - \bar\theta)^2
 <span><span class="co">#&gt; # A tibble: 3 × 4</span></span>
 <span><span class="co">#&gt;   indicateur                correct incorrect methode_incorrecte</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;                       &lt;dbl&gt;     &lt;dbl&gt; &lt;chr&gt;             </span></span>
-<span><span class="co">#&gt; 1 Écart-type des scores       96.3      92.6  moyenne des 5 PV  </span></span>
-<span><span class="co">#&gt; 2 % sous le niveau 1           9.73      9.12 moyenne des 5 PV  </span></span>
-<span><span class="co">#&gt; 3 Erreur-type du % au seuil    2.06      2.00 PV1 seule</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; 1 Écart-type des scores      78.0      75.1   moyenne des 5 PV  </span></span>
+<span><span class="co">#&gt; 2 % sous le niveau 1          0.946     0.740 moyenne des 5 PV  </span></span>
+<span><span class="co">#&gt; 3 Erreur-type du % au seuil   2.08      2.17  PV1 seule</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li>
 <strong>La moyenne des cinq valeurs par élève</strong> resserre la distribution&nbsp;: l’écart-type diminue, et la part des élèves aux extrêmes (sous le niveau 1, au niveau 4) est <strong>sous-estimée</strong>.</li>
 <li>
-<strong>Une seule valeur plausible</strong> donne une estimation sans biais, mais une erreur-type <strong>trop petite</strong>&nbsp;: elle oublie la variance de mesure <span class="math inline">\(B\)</span>.</li>
+<strong>Une seule valeur plausible</strong> donne une estimation sans biais, mais une erreur-type <strong>incomplète</strong>&nbsp;: elle omet la variance de mesure <span class="math inline">\(B\)</span>. Elle est en général, mais pas toujours, trop petite.</li>
 <li>
 <strong>Les erreurs-types «&nbsp;standards&nbsp;» du logiciel</strong>, sans poids répliqués, sont elles aussi trop petites (chapitre 7).</li>
 </ul>
-<p>Dans le jeu simulé, l’erreur de mesure individuelle est assez faible, et les écarts restent modestes. Avec les vraies données, où chaque élève ne passe qu’une partie des items, ils peuvent être nettement plus marqués. Le seul moyen de savoir est de faire le calcul correct.</p>
+<p>Sur ces données, la moyenne des PV par élève fait passer l’écart-type des scores de 78,0 à 75,1 points, et la part des élèves sous le niveau 1 de 0,9&nbsp;% à 0,7&nbsp;%. Avec la seule PV1, l’erreur-type du pourcentage au seuil (2,17 points) n’est pas plus petite ici que celle des règles de Rubin (2,08)&nbsp;: la variance d’échantillonnage varie un peu d’une PV à l’autre, mais une seule PV omet toujours la variance de mesure. L’ampleur de ces écarts varie selon les données et l’indicateur&nbsp;: le seul moyen de la connaître est de faire le calcul correct.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -607,26 +624,24 @@ B = \frac{1}{M-1}\sum_m (\hat\theta_m - \bar\theta)^2
 <span><span class="co">#&gt; # A tibble: 1 × 5</span></span>
 <span><span class="co">#&gt;   terme    estimation erreur_type ic_bas ic_haut</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;         &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Ensemble       492.        4.33   483.    500.</span></span>
-<span><span class="fu">pasec_moyenne</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"MATHS"</span>, par <span class="op">=</span> <span class="st">"PAYS"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 5</span></span>
-<span><span class="co">#&gt;   terme  estimation erreur_type ic_bas ic_haut</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;       &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Pays A       462.        6.05   450.    474.</span></span>
-<span><span class="co">#&gt; 2 Pays B       490.        4.86   481.    500.</span></span>
-<span><span class="co">#&gt; 3 Pays C       429.        5.39   418.    439.</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; 1 Ensemble       544.        3.39   537.    550.</span></span>
+<span><span class="fu">pasec_moyenne</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"MATHS"</span>, par <span class="op">=</span> <span class="st">"rural"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 2 × 5</span></span>
+<span><span class="co">#&gt;   terme estimation erreur_type ic_bas ic_haut</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;      &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 0           558.        7.78   543.    574.</span></span>
+<span><span class="co">#&gt; 2 1           526.        5.70   515.    537.</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="pourcentage-au-seuil-suffisant" class="level3" data-number="8.4.2"><h3 data-number="8.4.2" class="anchored" data-anchor-id="pourcentage-au-seuil-suffisant">
 <span class="header-section-number">8.4.2</span> Pourcentage au seuil «&nbsp;suffisant&nbsp;»</h3>
-<p><code>pasec_design()</code> a créé, pour chaque valeur plausible, une indicatrice <code>LECT_SEUIL1</code> à <code>LECT_SEUIL5</code> qui vaut 1 si le score atteint le seuil (518,37 en lecture, 521,46 en mathématiques). <code>pasec_seuil()</code> estime la proportion, en pourcentage&nbsp;:</p>
+<p><code>pasec_design()</code> a créé, pour chaque valeur plausible, une indicatrice <code>LECT_SEUIL1</code> à <code>LECT_SEUIL5</code> qui vaut 1 si le score dépasse strictement le seuil (518,37 en lecture, 521,46 en mathématiques). <code>pasec_seuil()</code> estime la proportion, en pourcentage&nbsp;:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_seuil</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"LECT"</span>, par <span class="op">=</span> <span class="st">"PAYS"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 5</span></span>
-<span><span class="co">#&gt;   terme  estimation erreur_type ic_bas ic_haut</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;       &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Pays A       39.8        3.45   33.0    46.6</span></span>
-<span><span class="co">#&gt; 2 Pays B       51.2        3.10   45.1    57.3</span></span>
-<span><span class="co">#&gt; 3 Pays C       26.9        2.45   22.1    31.7</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_seuil</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"LECT"</span>, par <span class="op">=</span> <span class="st">"rural"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 2 × 5</span></span>
+<span><span class="co">#&gt;   terme estimation erreur_type ic_bas ic_haut</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;      &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 0           74.9        3.23   68.5    81.2</span></span>
+<span><span class="co">#&gt; 2 1           53.2        3.35   46.6    59.7</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="répartition-par-niveau-de-compétence" class="level3" data-number="8.4.3"><h3 data-number="8.4.3" class="anchored" data-anchor-id="répartition-par-niveau-de-compétence">
 <span class="header-section-number">8.4.3</span> Répartition par niveau de compétence</h3>
@@ -635,41 +650,40 @@ B = \frac{1}{M-1}\sum_m (\hat\theta_m - \bar\theta)^2
 <span><span class="co">#&gt; # A tibble: 4 × 5</span></span>
 <span><span class="co">#&gt;   terme            estimation erreur_type ic_bas ic_haut</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;                 &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Sous le niveau 1      39.4        1.77   36.0    42.9 </span></span>
-<span><span class="co">#&gt; 2 Niveau 1              34.6        1.66   31.3    37.8 </span></span>
-<span><span class="co">#&gt; 3 Niveau 2              20.1        1.35   17.4    22.7 </span></span>
-<span><span class="co">#&gt; 4 Niveau 3               5.92       0.685   4.58    7.27</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; 1 Sous le niveau 1       9.18        1.08   7.06    11.3</span></span>
+<span><span class="co">#&gt; 2 Niveau 1              31.3         1.92  27.5     35.0</span></span>
+<span><span class="co">#&gt; 3 Niveau 2              41.1         1.66  37.9     44.3</span></span>
+<span><span class="co">#&gt; 4 Niveau 3              18.5         1.53  15.5     21.4</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="par-plusieurs-groupes" class="level3" data-number="8.4.4"><h3 data-number="8.4.4" class="anchored" data-anchor-id="par-plusieurs-groupes">
 <span class="header-section-number">8.4.4</span> Par plusieurs groupes</h3>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_seuil</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"LECT"</span>, par <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"PAYS"</span>, <span class="st">"fille"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 6 × 5</span></span>
-<span><span class="co">#&gt;   terme    estimation erreur_type ic_bas ic_haut</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;         &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Pays A.0       37.0        3.65   29.9    44.2</span></span>
-<span><span class="co">#&gt; 2 Pays B.0       47.9        3.43   41.2    54.6</span></span>
-<span><span class="co">#&gt; 3 Pays C.0       24.7        2.89   19.0    30.3</span></span>
-<span><span class="co">#&gt; 4 Pays A.1       42.7        4.45   34.0    51.5</span></span>
-<span><span class="co">#&gt; 5 Pays B.1       54.4        3.78   47.0    61.8</span></span>
-<span><span class="co">#&gt; 6 Pays C.1       29.2        3.09   23.1    35.2</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">plan</span> <span class="op">&lt;-</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/update.html">update</a></span><span class="op">(</span><span class="va">plan</span>, sexe   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">fille</span>, <span class="fl">0</span><span class="op">:</span><span class="fl">1</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Garçon"</span>, <span class="st">"Fille"</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>                            milieu <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">rural</span>, <span class="fl">0</span><span class="op">:</span><span class="fl">1</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Urbain"</span>, <span class="st">"Rural"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu">pasec_seuil</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"LECT"</span>, par <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"milieu"</span>, <span class="st">"sexe"</span><span class="op">)</span><span class="op">)</span>   <span class="co"># lignes « milieu.sexe »</span></span>
+<span><span class="co">#&gt; # A tibble: 4 × 5</span></span>
+<span><span class="co">#&gt;   terme         estimation erreur_type ic_bas ic_haut</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;              &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 Urbain.Garçon       75.7        3.43   69.0    82.4</span></span>
+<span><span class="co">#&gt; 2 Rural.Garçon        51.2        4.55   42.3    60.1</span></span>
+<span><span class="co">#&gt; 3 Urbain.Fille        74.3        3.54   67.3    81.2</span></span>
+<span><span class="co">#&gt; 4 Rural.Fille         54.5        3.28   48.1    60.9</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Pour des libellés lisibles, transformez la variable de groupe en facteur avant de créer le plan, ou avec <code><a href="https://rdrr.io/r/stats/update.html">stats::update()</a></code>.</p>
+<p>Chaque ligne croise les deux groupes, dans l’ordre de <code>par</code>, séparés par un point. Des facteurs aux libellés explicites, créés ici avec <code><a href="https://rdrr.io/r/stats/update.html">stats::update()</a></code> (ou avant de créer le plan), rendent ces lignes lisibles&nbsp;; une variable codée 0/1 donnerait des lignes «&nbsp;0.1&nbsp;», «&nbsp;1.0&nbsp;»…</p>
 </section></section><section id="décomposer-lincertitude" class="level2" data-number="8.5"><h2 data-number="8.5" class="anchored" data-anchor-id="décomposer-lincertitude">
 <span class="header-section-number">8.5</span> Décomposer l’incertitude</h2>
 <p>La colonne <code>part_imputation</code> donne la part de la variance totale due à la mesure. Elle varie selon l’indicateur et le groupe, ne se devine pas, et n’est jamais nulle&nbsp;: c’est pourquoi on la calcule toujours.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">pv_seuil</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">lapply</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, \<span class="op">(</span><span class="va">m</span><span class="op">)</span> <span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/svyby.html">svyby</a></span><span class="op">(</span><span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/formula.html">as.formula</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="st">"~LECT_SEUIL"</span>, <span class="va">m</span><span class="op">)</span><span class="op">)</span>, <span class="op">~</span><span class="va">PAYS</span>, <span class="va">plan</span>, <span class="fu">survey</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/survey/man/surveysummary.html">svymean</a></span><span class="op">)</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">pv_seuil</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">lapply</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, \<span class="op">(</span><span class="va">m</span><span class="op">)</span> <span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/svyby.html">svyby</a></span><span class="op">(</span><span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/formula.html">as.formula</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="st">"~LECT_SEUIL"</span>, <span class="va">m</span><span class="op">)</span><span class="op">)</span>, <span class="op">~</span><span class="va">rural</span>, <span class="va">plan</span>, <span class="fu">survey</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/survey/man/surveysummary.html">svymean</a></span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">est</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">sapply</a></span><span class="op">(</span><span class="va">pv_seuil</span>, <span class="va">coef</span><span class="op">)</span></span>
 <span><span class="va">var</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">sapply</a></span><span class="op">(</span><span class="va">pv_seuil</span>, \<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/diag.html">diag</a></span><span class="op">(</span><span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/vcov.html">vcov</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu">pasec_rubin</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/t.html">t</a></span><span class="op">(</span><span class="va">est</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/t.html">t</a></span><span class="op">(</span><span class="va">var</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/across.html">across</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">estimation</span>, <span class="va">erreur_type</span><span class="op">)</span>, \<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fl">100</span> <span class="op">*</span> <span class="va">x</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 4</span></span>
-<span><span class="co">#&gt;   terme  estimation erreur_type part_imputation</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;       &lt;dbl&gt;       &lt;dbl&gt;           &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Pays A       39.8        3.45          0.0484</span></span>
-<span><span class="co">#&gt; 2 Pays B       51.2        3.10          0.214 </span></span>
-<span><span class="co">#&gt; 3 Pays C       26.9        2.45          0.0280</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; # A tibble: 2 × 4</span></span>
+<span><span class="co">#&gt;   terme estimation erreur_type part_imputation</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;      &lt;dbl&gt;       &lt;dbl&gt;           &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 0           74.9        3.23          0.0481</span></span>
+<span><span class="co">#&gt; 2 1           53.2        3.35          0.0214</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="toute-autre-statistique-pasec_jk2" class="level2" data-number="8.6"><h2 data-number="8.6" class="anchored" data-anchor-id="toute-autre-statistique-pasec_jk2">
 <span class="header-section-number">8.6</span> Toute autre statistique&nbsp;: <code>pasec_jk2()</code>
@@ -680,24 +694,21 @@ B = \frac{1}{M-1}\sum_m (\hat\theta_m - \bar\theta)^2
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">etendue</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">d</span>, <span class="va">w</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">p10</span> <span class="op">&lt;-</span> <span class="fu">pasec_quantile_pondere</span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">score</span>, <span class="va">w</span>, <span class="fl">.10</span><span class="op">)</span></span>
 <span>  <span class="va">p90</span> <span class="op">&lt;-</span> <span class="fu">pasec_quantile_pondere</span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">score</span>, <span class="va">w</span>, <span class="fl">.90</span><span class="op">)</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>p10 <span class="op">=</span> <span class="va">p10</span>, p90 <span class="op">=</span> <span class="va">p90</span>, p90_moins_p10 <span class="op">=</span> <span class="va">p90</span> <span class="op">-</span> <span class="va">p10</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>p10 <span class="op">=</span> <span class="va">p10</span>, p90 <span class="op">=</span> <span class="va">p90</span>, ecart <span class="op">=</span> <span class="va">p90</span> <span class="op">-</span> <span class="va">p10</span><span class="op">)</span>   <span class="co"># ecart : P90 - P10</span></span>
 <span><span class="op">}</span></span>
-<span><span class="fu">pasec_jk2</span><span class="op">(</span><span class="va">base</span>, <span class="va">etendue</span>, pv <span class="op">=</span> <span class="fu">pasec_vars</span><span class="op">(</span><span class="st">"LECT"</span><span class="op">)</span>, par <span class="op">=</span> <span class="st">"PAYS"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 9 × 7</span></span>
-<span><span class="co">#&gt;   terme            estimation erreur_type ic_bas ic_haut var_echantillonnage</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;                 &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;               &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Pays A : p10           372.        9.36   353.    390.                76.9</span></span>
-<span><span class="co">#&gt; 2 Pays A : p90           611.        9.62   593.    630.                82.6</span></span>
-<span><span class="co">#&gt; 3 Pays A : p90_mo…       240.       11.5    217.    262.               113. </span></span>
-<span><span class="co">#&gt; 4 Pays B : p10           405.        7.63   390.    420.                49.6</span></span>
-<span><span class="co">#&gt; 5 Pays B : p90           639.        6.93   626.    653.                37.9</span></span>
-<span><span class="co">#&gt; 6 Pays B : p90_mo…       235.        9.81   215.    254.                73.6</span></span>
-<span><span class="co">#&gt; 7 Pays C : p10           342.       11.0    320.    363.               112. </span></span>
-<span><span class="co">#&gt; 8 Pays C : p90           583.       11.0    561.    604.               104. </span></span>
-<span><span class="co">#&gt; 9 Pays C : p90_mo…       241.       12.5    216.    265.               122. </span></span>
-<span><span class="co">#&gt; # ℹ 1 more variable: var_imputation &lt;dbl&gt;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu">pasec_jk2</span><span class="op">(</span><span class="va">base</span>, <span class="va">etendue</span>, pv <span class="op">=</span> <span class="fu">pasec_vars</span><span class="op">(</span><span class="st">"LECT"</span><span class="op">)</span>, par <span class="op">=</span> <span class="st">"rural"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html">select</a></span><span class="op">(</span><span class="va">terme</span>, <span class="va">estimation</span>, <span class="va">erreur_type</span>, <span class="va">var_echantillonnage</span>, <span class="va">var_imputation</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 6 × 5</span></span>
+<span><span class="co">#&gt;   terme     estimation erreur_type var_echantillonnage var_imputation</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;          &lt;dbl&gt;       &lt;dbl&gt;               &lt;dbl&gt;          &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 0 : p10         471.       10.0                 99.2           1.45</span></span>
+<span><span class="co">#&gt; 2 0 : p90         680.        7.46                49.5           6.15</span></span>
+<span><span class="co">#&gt; 3 0 : ecart       209.       10.9                114.            6.05</span></span>
+<span><span class="co">#&gt; 4 1 : p10         434.        8.14                55.6          10.7 </span></span>
+<span><span class="co">#&gt; 5 1 : p90         605.        8.06                56.9           8.03</span></span>
+<span><span class="co">#&gt; 6 1 : ecart       171.       10.1                 75.6          25.5</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Les colonnes <code>var_echantillonnage</code> et <code>var_imputation</code> séparent les deux sources d’incertitude. L’argument <code>lies</code> apparie une autre variable à chaque valeur plausible (par exemple le quintile socio-économique <em>i</em> avec la PV <em>i</em>, méthode du PASEC&nbsp;: <a href="14-richesse.html" class="quarto-xref"><span>Chapitre 14</span></a>). <code>pasec_dispersion()</code> et <code>pasec_par_quantile_ses()</code> reposent sur <code>pasec_jk2()</code>.</p>
+<p>Les colonnes <code>var_echantillonnage</code> et <code>var_imputation</code> séparent les deux sources d’incertitude. L’argument <code>lies</code> apparie une autre variable à chaque valeur plausible (par exemple le quintile socio-économique <em>i</em> avec la PV <em>i</em>, méthode du PASEC&nbsp;: <a href="14-richesse.html" class="quarto-xref"><span>chapitre 14</span></a>). <code>pasec_dispersion()</code> et <code>pasec_par_quantile_ses()</code> reposent sur <code>pasec_jk2()</code>.</p>
 </section><section id="à-retenir" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="à-retenir">À retenir</h2>
 <ul>
 <li>Cinq valeurs plausibles par domaine&nbsp;; aucune n’est «&nbsp;le&nbsp;» score de l’élève.</li>
@@ -708,10 +719,10 @@ B = \frac{1}{M-1}\sum_m (\hat\theta_m - \bar\theta)^2
 <li>Pour toute autre statistique, <code>pasec_jk2()</code> applique la même méthode (répliques JK2, cinq PV, Rubin).</li>
 </ul></section><section id="exercices" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="exercices">Exercices</h2>
 <div class="exercice">
-<p><strong>Exercice 8.1 (Essentiel).</strong> Estimez le pourcentage d’élèves au seuil en mathématiques par pays. Dans quel pays l’intervalle de confiance est-il le plus large&nbsp;?</p>
+<p><strong>Exercice 8.1 (Essentiel).</strong> Estimez le pourcentage d’élèves au seuil en mathématiques selon le milieu de l’école (variable rural). Dans quel groupe l’intervalle de confiance est-il le plus large&nbsp;?</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -720,18 +731,17 @@ B = \frac{1}{M-1}\sum_m (\hat\theta_m - \bar\theta)^2
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_seuil</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"MATHS"</span>, par <span class="op">=</span> <span class="st">"PAYS"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_seuil</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"MATHS"</span>, par <span class="op">=</span> <span class="st">"rural"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span>largeur_ic <span class="op">=</span> <span class="va">ic_haut</span> <span class="op">-</span> <span class="va">ic_bas</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/arrange.html">arrange</a></span><span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/desc.html">desc</a></span><span class="op">(</span><span class="va">largeur_ic</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 6</span></span>
-<span><span class="co">#&gt;   terme  estimation erreur_type ic_bas ic_haut largeur_ic</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;       &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;      &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Pays B       37.6        2.61   32.5    42.7      10.2 </span></span>
-<span><span class="co">#&gt; 2 Pays A       25.4        2.29   20.9    29.9       8.99</span></span>
-<span><span class="co">#&gt; 3 Pays C       15.9        2.01   12.0    19.8       7.86</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; # A tibble: 2 × 6</span></span>
+<span><span class="co">#&gt;   terme estimation erreur_type ic_bas ic_haut largeur_ic</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;      &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;      &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 0           66.9        3.94   59.2    74.6       15.4</span></span>
+<span><span class="co">#&gt; 2 1           54.0        3.45   47.2    60.7       13.5</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -745,7 +755,7 @@ B = \frac{1}{M-1}\sum_m (\hat\theta_m - \bar\theta)^2
 <span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="fu">mean</span>(th), <span class="fu">sqrt</span>(<span class="fu">mean</span>(u) <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">+</span> <span class="dv">1</span><span class="sc">/</span><span class="dv">5</span>) <span class="sc">*</span> <span class="fu">___</span>(th)))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -754,7 +764,7 @@ B = \frac{1}{M-1}\sum_m (\hat\theta_m - \bar\theta)^2
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">plan_rural</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">plan</span>, <span class="va">rural</span> <span class="op">==</span> <span class="fl">1</span><span class="op">)</span></span>
@@ -763,22 +773,22 @@ B = \frac{1}{M-1}\sum_m (\hat\theta_m - \bar\theta)^2
 <span><span class="va">u</span>   <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">vapply</a></span><span class="op">(</span><span class="va">est</span>, <span class="va">vcov</span>, <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">numeric</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>estimation <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">th</span><span class="op">)</span>, erreur_type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">u</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span><span class="fl">1</span> <span class="op">+</span> <span class="fl">1</span><span class="op">/</span><span class="fl">5</span><span class="op">)</span> <span class="op">*</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/cor.html">var</a></span><span class="op">(</span><span class="va">th</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;  estimation erreur_type </span></span>
-<span><span class="co">#&gt;  452.258315    5.421077</span></span>
+<span><span class="co">#&gt;  526.309531    5.695577</span></span>
 <span><span class="fu">pasec_moyenne</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"MATHS"</span>, par <span class="op">=</span> <span class="st">"rural"</span><span class="op">)</span>      <span class="co"># vérification</span></span>
 <span><span class="co">#&gt; # A tibble: 2 × 5</span></span>
 <span><span class="co">#&gt;   terme estimation erreur_type ic_bas ic_haut</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;      &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 0           476.        6.07   464.    488.</span></span>
-<span><span class="co">#&gt; 2 1           452.        5.42   442.    463.</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; 1 0           558.        7.78   543.    574.</span></span>
+<span><span class="co">#&gt; 2 1           526.        5.70   515.    537.</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
 </div>
 <div class="exercice">
-<p><strong>Exercice 8.3 (Avancé).</strong> Estimez l’écart-type des scores de lecture dans chaque pays, en combinant les cinq valeurs plausibles. Indication&nbsp;: <code><a href="https://rdrr.io/pkg/survey/man/surveysummary.html">survey::svyvar()</a></code> renvoie une variance&nbsp;; transformez-la avec <code><a href="https://rdrr.io/pkg/survey/man/svycontrast.html">survey::svycontrast()</a></code> ou estimez l’écart-type sur chaque PV, puis combinez avec <code>pasec_rubin()</code>.</p>
+<p><strong>Exercice 8.3 (Avancé).</strong> Estimez l’écart-type des scores de lecture des élèves des écoles urbaines et des écoles rurales, en combinant les cinq valeurs plausibles. Indication&nbsp;: <code><a href="https://rdrr.io/pkg/survey/man/surveysummary.html">survey::svyvar()</a></code> renvoie une variance&nbsp;; transformez-la avec <code><a href="https://rdrr.io/pkg/survey/man/svycontrast.html">survey::svycontrast()</a></code> ou estimez l’écart-type sur chaque PV, puis combinez avec <code>pasec_rubin()</code>.</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -787,45 +797,40 @@ B = \frac{1}{M-1}\sum_m (\hat\theta_m - \bar\theta)^2
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">sd_pv</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">lapply</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, \<span class="op">(</span><span class="va">m</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">f</span> <span class="op">&lt;-</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/formula.html">as.formula</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="st">"~LECT_PV"</span>, <span class="va">m</span><span class="op">)</span><span class="op">)</span></span>
-<span>  <span class="va">v</span> <span class="op">&lt;-</span> <span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/svyby.html">svyby</a></span><span class="op">(</span><span class="va">f</span>, <span class="op">~</span><span class="va">PAYS</span>, <span class="va">plan</span>, <span class="fu">survey</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/survey/man/surveysummary.html">svyvar</a></span><span class="op">)</span></span>
-<span>  <span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/svycontrast.html">svycontrast</a></span><span class="op">(</span><span class="va">v</span>, <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/setNames.html">setNames</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/levels.html">levels</a></span><span class="op">(</span><span class="va">base</span><span class="op">$</span><span class="va">PAYS</span><span class="op">)</span>, \<span class="op">(</span><span class="va">p</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/bquote.html">bquote</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="fu">.</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/name.html">as.name</a></span><span class="op">(</span><span class="va">p</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/levels.html">levels</a></span><span class="op">(</span><span class="va">base</span><span class="op">$</span><span class="va">PAYS</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="va">v</span> <span class="op">&lt;-</span> <span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/svyby.html">svyby</a></span><span class="op">(</span><span class="va">f</span>, <span class="op">~</span><span class="va">rural</span>, <span class="va">plan</span>, <span class="fu">survey</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/survey/man/surveysummary.html">svyvar</a></span><span class="op">)</span>    <span class="co"># groupes nommés "0" (urbain) et "1" (rural)</span></span>
+<span>  <span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/svycontrast.html">svycontrast</a></span><span class="op">(</span><span class="va">v</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>urbain <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/substitute.html">quote</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="va">`0`</span><span class="op">)</span><span class="op">)</span>, rural <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/substitute.html">quote</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="va">`1`</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span></span>
 <span><span class="va">est</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">sapply</a></span><span class="op">(</span><span class="va">sd_pv</span>, <span class="va">coef</span><span class="op">)</span></span>
 <span><span class="va">var</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">sapply</a></span><span class="op">(</span><span class="va">sd_pv</span>, \<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/diag.html">diag</a></span><span class="op">(</span><span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/vcov.html">vcov</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu">pasec_rubin</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/t.html">t</a></span><span class="op">(</span><span class="va">est</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/t.html">t</a></span><span class="op">(</span><span class="va">var</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 4</span></span>
+<span><span class="co">#&gt; # A tibble: 2 × 4</span></span>
 <span><span class="co">#&gt;   terme  estimation erreur_type part_imputation</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;       &lt;dbl&gt;       &lt;dbl&gt;           &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Pays A       94.5        3.11          0.0205</span></span>
-<span><span class="co">#&gt; 2 Pays B       92.1        2.05          0.128 </span></span>
-<span><span class="co">#&gt; 3 Pays C       93.0        3.98          0.391</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; 1 urbain       81.1        3.11          0.0619</span></span>
+<span><span class="co">#&gt; 2 rural        68.1        2.57          0.105</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><code><a href="https://rdrr.io/pkg/survey/man/svycontrast.html">survey::svycontrast()</a></code> accepte des expressions non linéaires (méthode delta)&nbsp;: ici, la racine carrée de la variance. L’écart-type mesure la dispersion des acquis dans un pays&nbsp;: à score moyen égal, un pays plus dispersé a plus d’élèves en grande difficulté.</p>
-<p><code>pasec_dispersion()</code> donne le même résultat par une autre voie, celle des macros Stata du PASEC&nbsp;: la statistique est recalculée avec chacune des 100 répliques (variance JK2 = somme des carrés des écarts, facteur 1), sur chaque valeur plausible, puis combinée. Elle donne aussi les percentiles et l’écart P90 − P10, que le rapport PASEC2024 publie pour mesurer la dispersion (graphiques 3.5 et 3.6)&nbsp;:</p>
+<p><code><a href="https://rdrr.io/pkg/survey/man/svycontrast.html">survey::svycontrast()</a></code> accepte des expressions non linéaires (méthode delta)&nbsp;: ici, la racine carrée de la variance. L’écart-type mesure la dispersion des acquis dans un groupe&nbsp;: à score moyen égal, un groupe plus dispersé a plus d’élèves en grande difficulté.</p>
+<p><code>pasec_dispersion()</code> donne un résultat très proche par une autre voie, celle des macros Stata du PASEC&nbsp;: la statistique est recalculée avec chacune des 100 répliques (variance JK2 = somme des carrés des écarts, facteur 1), sur chaque valeur plausible, puis combinée. Elle donne aussi les percentiles et l’écart P90 − P10, que le rapport PASEC2024 publie pour mesurer la dispersion (graphiques 3.5 et 3.6)&nbsp;:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_dispersion</span><span class="op">(</span><span class="va">base</span>, <span class="st">"LECT"</span>, par <span class="op">=</span> <span class="st">"PAYS"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html">grepl</a></span><span class="op">(</span><span class="st">"ecart_type|P10|P90"</span>, <span class="va">terme</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 12 × 7</span></span>
-<span><span class="co">#&gt;    terme           estimation erreur_type ic_bas ic_haut var_echantillonnage</span></span>
-<span><span class="co">#&gt;    &lt;chr&gt;                &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;               &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt;  1 Pays A : ecart…       94.5        3.12   88.4   101.                 9.55</span></span>
-<span><span class="co">#&gt;  2 Pays A : P10         372.         9.36  353.    390.                76.9 </span></span>
-<span><span class="co">#&gt;  3 Pays A : P90         611.         9.62  593.    630.                82.6 </span></span>
-<span><span class="co">#&gt;  4 Pays A : P90 -…      240.        11.5   217.    262.               113.  </span></span>
-<span><span class="co">#&gt;  5 Pays B : ecart…       92.1        2.04   88.1    96.1                3.63</span></span>
-<span><span class="co">#&gt;  6 Pays B : P10         405.         7.63  390.    420.                49.6 </span></span>
-<span><span class="co">#&gt;  7 Pays B : P90         639.         6.93  626.    653.                37.9 </span></span>
-<span><span class="co">#&gt;  8 Pays B : P90 -…      235.         9.81  215.    254.                73.6 </span></span>
-<span><span class="co">#&gt;  9 Pays C : ecart…       93.0        3.98   85.2   101.                 9.68</span></span>
-<span><span class="co">#&gt; 10 Pays C : P10         342.        11.0   320.    363.               112.  </span></span>
-<span><span class="co">#&gt; 11 Pays C : P90         583.        11.0   561.    604.               104.  </span></span>
-<span><span class="co">#&gt; 12 Pays C : P90 -…      241.        12.5   216.    265.               122.  </span></span>
-<span><span class="co">#&gt; # ℹ 1 more variable: var_imputation &lt;dbl&gt;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_dispersion</span><span class="op">(</span><span class="va">base</span>, <span class="st">"LECT"</span>, par <span class="op">=</span> <span class="st">"rural"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html">grepl</a></span><span class="op">(</span><span class="st">"ecart_type|P10|P90"</span>, <span class="va">terme</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html">select</a></span><span class="op">(</span><span class="va">terme</span>, <span class="va">estimation</span>, <span class="va">erreur_type</span>, <span class="va">ic_bas</span>, <span class="va">ic_haut</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 8 × 5</span></span>
+<span><span class="co">#&gt;   terme          estimation erreur_type ic_bas ic_haut</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;               &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 0 : ecart_type       81.1        3.13   75.0    87.3</span></span>
+<span><span class="co">#&gt; 2 0 : P10             471.        10.0   451.    491. </span></span>
+<span><span class="co">#&gt; 3 0 : P90             680.         7.46  665.    694. </span></span>
+<span><span class="co">#&gt; 4 0 : P90 - P10       209.        10.9   187.    230. </span></span>
+<span><span class="co">#&gt; 5 1 : ecart_type       68.1        2.57   63.0    73.1</span></span>
+<span><span class="co">#&gt; 6 1 : P10             434.         8.14  418.    450. </span></span>
+<span><span class="co">#&gt; 7 1 : P90             605.         8.06  589.    620. </span></span>
+<span><span class="co">#&gt; 8 1 : P90 - P10       171.        10.1   151.    190.</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -1251,7 +1256,7 @@ B = \frac{1}{M-1}\sum_m (\hat\theta_m - \bar\theta)^2
 <p><img src="_commun/logo-cres.svg" class="img-fluid" alt="Logo du CRES"><img src="_commun/logo-confemen-pasec.png" class="img-fluid" alt="Logo de la CONFEMEN et du PASEC"><img src="_commun/logo-gates.png" class="img-fluid" alt="Logo de la Fondation Gates"></p>
 </div>
     <div class="nav-footer-right">
-<p>Données simulées&nbsp;: pas de résultats officiels</p>
+<p>Résultats agrégés&nbsp;: PASEC2024, calculs de l’atelier&nbsp;; lignes d’élèves simulées</p>
 </div>
   </div>
 </footer>

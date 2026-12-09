@@ -412,75 +412,136 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   
 
 
-</header><p>Chaque recette répond à une question fréquente dans une note de politique. Le code part du plan de sondage <code>plan</code> construit comme au chapitre 9&nbsp;:</p>
+</header><div class="cell" data-layout-align="center">
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Les résultats de ce chapitre
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Les résultats affichés sont calculés par l’atelier sur les micro-données PASEC2024 (16 pays évalués en fin de primaire). Aucune donnée individuelle n’est publiée&nbsp;: si une sortie montre des lignes d’élèves, elle vient du jeu simulé. Sur le jeu simulé, le même code donne d’autres chiffres&nbsp;; la démarche est la même.</p>
+</div>
+</div>
+</div>
+<p>Chaque recette répond à une question fréquente dans une note de politique. Le code part du plan de sondage <code>plan</code> construit comme au chapitre 9&nbsp;:</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">&lt;-</span> <span class="fu">haven</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/haven/man/read_dta.html">read_dta</a></span><span class="op">(</span><span class="st">"data/simule/PASEC2024_6A.dta"</span><span class="op">)</span>   <span class="co"># ou pasec_lire("eleves")</span></span>
 <span><span class="va">base</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span>PAYS <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">PAYS</span><span class="op">)</span>, sexe <span class="op">=</span> <span class="va">...</span>, milieu <span class="op">=</span> <span class="va">...</span><span class="op">)</span>   <span class="co"># chapitres 5 et 6</span></span>
 <span><span class="va">plan</span> <span class="op">&lt;-</span> <span class="fu">pasec_design</span><span class="op">(</span><span class="va">base</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>Pour que tableaux et graphiques portent le nom de publication des pays («&nbsp;Sénégal&nbsp;» et non «&nbsp;SENEGAL&nbsp;», le libellé du fichier diffusé), on remplace d’abord les libellés de <code>PAYS</code>&nbsp;; les noms du jeu simulé («&nbsp;Pays A&nbsp;») ne changent pas.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">plan</span> <span class="op">&lt;-</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/update.html">update</a></span><span class="op">(</span><span class="va">plan</span>, PAYS <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="fu">pasec_nom_pays</span><span class="op">(</span><span class="va">PAYS</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell" data-layout-align="center">
+<p>Ici, <code>plan</code> réunit les 16 pays de fin de primaire, et non un seul pays comme dans la plupart des chapitres d’analyse. Les recettes R3, R4, R6 et R8 portent donc sur l’ensemble de leurs élèves, chaque pays pesant selon son nombre d’élèves&nbsp;: ce n’est pas une moyenne PASEC, qui est la moyenne simple des pays. Pour un seul pays, partez de <code>subset(plan, PAYS == "Sénégal")</code>.</p>
+</div>
 <p>Toutes les recettes respectent les trois règles&nbsp;: <strong>poids</strong>, <strong>répliques</strong> et <strong>cinq valeurs plausibles</strong>.</p>
 <section id="r1.-quelle-part-des-élèves-atteint-le-seuil-par-pays" class="level2" data-number="E.1"><h2 data-number="E.1" class="anchored" data-anchor-id="r1.-quelle-part-des-élèves-atteint-le-seuil-par-pays">
 <span class="header-section-number">E.1</span> R1. Quelle part des élèves atteint le seuil, par pays&nbsp;?</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_seuil</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"LECT"</span>, par <span class="op">=</span> <span class="st">"PAYS"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 5</span></span>
-<span><span class="co">#&gt;   terme  estimation erreur_type ic_bas ic_haut</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;       &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Pays A       39.8        3.45   33.0    46.6</span></span>
-<span><span class="co">#&gt; 2 Pays B       51.2        3.10   45.1    57.3</span></span>
-<span><span class="co">#&gt; 3 Pays C       26.9        2.45   22.1    31.7</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_seuil</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"LECT"</span>, par <span class="op">=</span> <span class="st">"PAYS"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 16 × 5</span></span>
+<span><span class="co">#&gt;    terme                estimation erreur_type ic_bas ic_haut</span></span>
+<span><span class="co">#&gt;    &lt;chr&gt;                     &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt;  1 Bénin                     47.3        1.77   43.8     50.7</span></span>
+<span><span class="co">#&gt;  2 Burundi                    8.38       1.18    6.06    10.7</span></span>
+<span><span class="co">#&gt;  3 Cameroun                  45.7        2.05   41.7     49.7</span></span>
+<span><span class="co">#&gt;  4 Congo                     43.0        2.04   39.0     47.0</span></span>
+<span><span class="co">#&gt;  5 Côte d'Ivoire             45.8        2.40   41.1     50.5</span></span>
+<span><span class="co">#&gt;  6 Djibouti                  29.1        2.59   24.0     34.2</span></span>
+<span><span class="co">#&gt;  7 Gabon                     84.7        1.18   82.4     87.1</span></span>
+<span><span class="co">#&gt;  8 Guinée                    47.7        3.11   41.6     53.8</span></span>
+<span><span class="co">#&gt;  9 Guinée-Bissau             29.7        2.23   25.4     34.1</span></span>
+<span><span class="co">#&gt; 10 Madagascar                17.1        1.53   14.1     20.1</span></span>
+<span><span class="co">#&gt; 11 Mali                      14.7        1.52   11.7     17.6</span></span>
+<span><span class="co">#&gt; 12 Nigéria                   33.1        2.51   28.1     38.0</span></span>
+<span><span class="co">#&gt; 13 Sao Tomé-et-Principe      57.3        0.752  55.8     58.8</span></span>
+<span><span class="co">#&gt; 14 Sénégal                   62.5        2.08   58.4     66.6</span></span>
+<span><span class="co">#&gt; 15 Tchad                     17.6        1.66   14.3     20.9</span></span>
+<span><span class="co">#&gt; 16 Togo                      31.5        1.41   28.7     34.2</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><em>Phrase type</em>&nbsp;: «&nbsp;X&nbsp;% des élèves de fin de primaire atteignent le seuil de compétence suffisant en lecture (IC à 95&nbsp;%&nbsp;: a–b).&nbsp;»</p>
 </section><section id="r2.-combien-délèves-sont-en-très-grande-difficulté" class="level2" data-number="E.2"><h2 data-number="E.2" class="anchored" data-anchor-id="r2.-combien-délèves-sont-en-très-grande-difficulté">
 <span class="header-section-number">E.2</span> R2. Combien d’élèves sont en très grande difficulté&nbsp;?</h2>
 <p>La part d’élèves <strong>sous le niveau 1</strong> désigne ceux qui ne maîtrisent pas les compétences les plus élémentaires évaluées.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_niveaux</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"LECT"</span>, par <span class="op">=</span> <span class="st">"PAYS"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_niveaux</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"LECT"</span>, par <span class="op">=</span> <span class="st">"PAYS"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html">grepl</a></span><span class="op">(</span><span class="st">"Sous le niveau 1"</span>, <span class="va">terme</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 5</span></span>
-<span><span class="co">#&gt;   terme                   estimation erreur_type ic_bas ic_haut</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;                        &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Pays A:Sous le niveau 1       8.90       1.49    5.98   11.8 </span></span>
-<span><span class="co">#&gt; 2 Pays B:Sous le niveau 1       5.01       0.893   3.26    6.76</span></span>
-<span><span class="co">#&gt; 3 Pays C:Sous le niveau 1      14.9        2.33   10.4    19.5</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; # A tibble: 16 × 5</span></span>
+<span><span class="co">#&gt;    terme                               estimation erreur_type ic_bas ic_haut</span></span>
+<span><span class="co">#&gt;    &lt;chr&gt;                                    &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt;  1 Bénin:Sous le niveau 1                   4.48        0.545  3.41     5.55</span></span>
+<span><span class="co">#&gt;  2 Burundi:Sous le niveau 1                 1.78        0.318  1.16     2.40</span></span>
+<span><span class="co">#&gt;  3 Cameroun:Sous le niveau 1                8.81        0.890  7.06    10.6 </span></span>
+<span><span class="co">#&gt;  4 Congo:Sous le niveau 1                   7.62        1.16   5.34     9.90</span></span>
+<span><span class="co">#&gt;  5 Côte d'Ivoire:Sous le niveau 1           5.82        0.980  3.90     7.74</span></span>
+<span><span class="co">#&gt;  6 Djibouti:Sous le niveau 1                6.70        1.16   4.44     8.97</span></span>
+<span><span class="co">#&gt;  7 Gabon:Sous le niveau 1                   0.625       0.234  0.166    1.08</span></span>
+<span><span class="co">#&gt;  8 Guinée:Sous le niveau 1                  3.00        0.517  1.99     4.01</span></span>
+<span><span class="co">#&gt;  9 Guinée-Bissau:Sous le niveau 1           6.17        1.18   3.85     8.48</span></span>
+<span><span class="co">#&gt; 10 Madagascar:Sous le niveau 1              7.41        0.923  5.60     9.22</span></span>
+<span><span class="co">#&gt; 11 Mali:Sous le niveau 1                   15.4         1.28  12.9     17.9 </span></span>
+<span><span class="co">#&gt; 12 Nigéria:Sous le niveau 1                 9.91        0.889  8.16    11.6 </span></span>
+<span><span class="co">#&gt; 13 Sao Tomé-et-Principe:Sous le nivea…      1.60        0.204  1.20     2.00</span></span>
+<span><span class="co">#&gt; 14 Sénégal:Sous le niveau 1                 0.946       0.294  0.369    1.52</span></span>
+<span><span class="co">#&gt; 15 Tchad:Sous le niveau 1                  17.2         1.25  14.8     19.7 </span></span>
+<span><span class="co">#&gt; 16 Togo:Sous le niveau 1                    9.66        0.949  7.80    11.5</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="r3.-lécart-entre-filles-et-garçons-est-il-significatif" class="level2" data-number="E.3"><h2 data-number="E.3" class="anchored" data-anchor-id="r3.-lécart-entre-filles-et-garçons-est-il-significatif">
 <span class="header-section-number">E.3</span> R3. L’écart entre filles et garçons est-il significatif&nbsp;?</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_comparer</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"LECT"</span>, par <span class="op">=</span> <span class="st">"sexe"</span>, type <span class="op">=</span> <span class="st">"seuil"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_comparer</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"LECT"</span>, par <span class="op">=</span> <span class="st">"sexe"</span>, type <span class="op">=</span> <span class="st">"seuil"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html">select</a></span><span class="op">(</span><span class="va">groupe_1</span>, <span class="va">groupe_2</span>, <span class="va">difference</span>, <span class="va">ic_bas</span>, <span class="va">ic_haut</span>, <span class="va">p_valeur</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 1 × 6</span></span>
-<span><span class="co">#&gt;   groupe_1 groupe_2 difference ic_bas ic_haut p_valeur</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;    &lt;chr&gt;         &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Garçon   Fille         -5.70  -10.1   -1.32   0.0108</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt;   groupe_1 groupe_2 difference ic_bas ic_haut   p_valeur</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;    &lt;chr&gt;         &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;      &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 Garçon   Fille         -3.98  -5.71   -2.24 0.00000711</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><code>difference</code> vaut Garçon − Fille, en points de pourcentage.</p>
 </section><section id="r4.-lindice-de-parité-filles-garçons" class="level2" data-number="E.4"><h2 data-number="E.4" class="anchored" data-anchor-id="r4.-lindice-de-parité-filles-garçons">
 <span class="header-section-number">E.4</span> R4. L’indice de parité filles / garçons</h2>
 <p>L’indice de parité est le rapport entre la part des filles et celle des garçons qui atteignent le seuil. Il vaut 1 en cas d’égalité&nbsp;; on parle souvent de parité entre 0,97 et 1,03.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_parite</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"LECT"</span>, par <span class="op">=</span> <span class="st">"sexe"</span>, num <span class="op">=</span> <span class="st">"Fille"</span>, den <span class="op">=</span> <span class="st">"Garçon"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_parite</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"LECT"</span>, par <span class="op">=</span> <span class="st">"sexe"</span>, num <span class="op">=</span> <span class="st">"Fille"</span>, den <span class="op">=</span> <span class="st">"Garçon"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html">select</a></span><span class="op">(</span><span class="va">terme</span>, <span class="va">estimation</span>, <span class="va">ic_bas</span>, <span class="va">ic_haut</span>, <span class="va">p_valeur</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 1 × 5</span></span>
-<span><span class="co">#&gt;   terme                 estimation ic_bas ic_haut p_valeur</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;                      &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Parité Fille / Garçon       1.16   1.03    1.29   0.0185</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt;   terme                 estimation ic_bas ic_haut  p_valeur</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;                      &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;     &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 Parité Fille / Garçon       1.12   1.06    1.17 0.0000242</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="r5.-où-se-situe-chaque-pays-par-rapport-à-la-moyenne-des-pays" class="level2" data-number="E.5"><h2 data-number="E.5" class="anchored" data-anchor-id="r5.-où-se-situe-chaque-pays-par-rapport-à-la-moyenne-des-pays">
 <span class="header-section-number">E.5</span> R5. Où se situe chaque pays par rapport à la moyenne des pays&nbsp;?</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_ecart_moyenne</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"LECT"</span>, par <span class="op">=</span> <span class="st">"PAYS"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html">select</a></span><span class="op">(</span><span class="va">groupe</span>, <span class="va">ecart</span>, <span class="va">ic_bas</span>, <span class="va">ic_haut</span>, <span class="va">position</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 5</span></span>
-<span><span class="co">#&gt;   groupe   ecart ic_bas ic_haut position                   </span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;    &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt; &lt;chr&gt;                      </span></span>
-<span><span class="co">#&gt; 1 Pays A   0.424  -9.94    10.8 Pas différent de la moyenne</span></span>
-<span><span class="co">#&gt; 2 Pays B  29.3    20.3     38.4 Au-dessus de la moyenne    </span></span>
-<span><span class="co">#&gt; 3 Pays C -29.7   -39.8    -19.7 En dessous de la moyenne</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_ecart_moyenne</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"LECT"</span>, par <span class="op">=</span> <span class="st">"PAYS"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html">select</a></span><span class="op">(</span><span class="va">groupe</span>, <span class="va">ecart</span>, <span class="va">ic_bas</span>, <span class="va">ic_haut</span>, <span class="va">position</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 16 × 5</span></span>
+<span><span class="co">#&gt;    groupe                ecart  ic_bas ic_haut position                   </span></span>
+<span><span class="co">#&gt;    &lt;chr&gt;                 &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt; &lt;chr&gt;                      </span></span>
+<span><span class="co">#&gt;  1 Bénin                 19.1   11.8     26.4  Au-dessus de la moyenne    </span></span>
+<span><span class="co">#&gt;  2 Burundi              -41.0  -45.8    -36.2  En dessous de la moyenne   </span></span>
+<span><span class="co">#&gt;  3 Cameroun               9.22   0.338   18.1  Au-dessus de la moyenne    </span></span>
+<span><span class="co">#&gt;  4 Congo                  5.89  -3.10    14.9  Pas différent de la moyenne</span></span>
+<span><span class="co">#&gt;  5 Côte d'Ivoire         19.5    3.52    35.5  Au-dessus de la moyenne    </span></span>
+<span><span class="co">#&gt;  6 Djibouti             -18.8  -28.2     -9.31 En dessous de la moyenne   </span></span>
+<span><span class="co">#&gt;  7 Gabon                 99.8   94.0    106.   Au-dessus de la moyenne    </span></span>
+<span><span class="co">#&gt;  8 Guinée                20.0    9.24    30.9  Au-dessus de la moyenne    </span></span>
+<span><span class="co">#&gt;  9 Guinée-Bissau        -16.7  -25.5     -7.98 En dessous de la moyenne   </span></span>
+<span><span class="co">#&gt; 10 Madagascar           -37.8  -44.1    -31.4  En dessous de la moyenne   </span></span>
+<span><span class="co">#&gt; 11 Mali                 -56.8  -64.5    -49.2  En dessous de la moyenne   </span></span>
+<span><span class="co">#&gt; 12 Nigéria              -14.1  -24.0     -4.21 En dessous de la moyenne   </span></span>
+<span><span class="co">#&gt; 13 Sao Tomé-et-Principe  37.8   34.8     40.8  Au-dessus de la moyenne    </span></span>
+<span><span class="co">#&gt; 14 Sénégal               47.8   41.2     54.4  Au-dessus de la moyenne    </span></span>
+<span><span class="co">#&gt; 15 Tchad                -57.4  -65.5    -49.3  En dessous de la moyenne   </span></span>
+<span><span class="co">#&gt; 16 Togo                 -16.6  -23.8     -9.43 En dessous de la moyenne</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="r6.-quel-est-lécart-entre-les-plus-favorisés-et-les-plus-défavorisés" class="level2" data-number="E.6"><h2 data-number="E.6" class="anchored" data-anchor-id="r6.-quel-est-lécart-entre-les-plus-favorisés-et-les-plus-défavorisés">
 <span class="header-section-number">E.6</span> R6. Quel est l’écart entre les plus favorisés et les plus défavorisés&nbsp;?</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">base_q</span> <span class="op">&lt;-</span> <span class="va">base</span> <span class="op">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">base_q</span> <span class="op">&lt;-</span> <span class="va">base</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/group_by.html">group_by</a></span><span class="op">(</span><span class="va">PAYS</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span>quintile <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/cut.html">cut</a></span><span class="op">(</span><span class="va">SES</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="op">-</span><span class="cn">Inf</span>, <span class="fu">pasec_quantile_pondere</span><span class="op">(</span><span class="va">SES</span>, <span class="va">rwgt0</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">.2</span>, <span class="fl">.4</span>, <span class="fl">.6</span>, <span class="fl">.8</span><span class="op">)</span><span class="op">)</span>, <span class="cn">Inf</span><span class="op">)</span>,</span>
 <span>                        labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="st">"Q"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -492,57 +553,74 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span><span class="co">#&gt; # A tibble: 1 × 3</span></span>
 <span><span class="co">#&gt;   difference ic_bas ic_haut</span></span>
 <span><span class="co">#&gt;        &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1      -40.7  -46.2   -35.2</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; 1      -31.1  -36.5   -25.7</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><code>difference</code> vaut Q1 − Q5&nbsp;: un écart négatif signifie que les plus défavorisés atteignent moins souvent le seuil.</p>
 </section><section id="r7.-quelle-part-des-élèves-bénéficie-dune-ressource-de-lécole" class="level2" data-number="E.7"><h2 data-number="E.7" class="anchored" data-anchor-id="r7.-quelle-part-des-élèves-bénéficie-dune-ressource-de-lécole">
 <span class="header-section-number">E.7</span> R7. Quelle part des élèves bénéficie d’une ressource de l’école&nbsp;?</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/svyby.html">svyby</a></span><span class="op">(</span><span class="op">~</span><span class="va">cantine</span>, <span class="op">~</span><span class="va">PAYS</span>, <span class="va">plan</span>, <span class="fu">survey</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/survey/man/surveysummary.html">svymean</a></span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="co">#&gt;          PAYS   cantine         se</span></span>
-<span><span class="co">#&gt; Pays A Pays A 0.4710630 0.07724132</span></span>
-<span><span class="co">#&gt; Pays B Pays B 0.5979886 0.08690676</span></span>
-<span><span class="co">#&gt; Pays C Pays C 0.6208585 0.07876935</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">survey</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survey/man/svyby.html">svyby</a></span><span class="op">(</span><span class="op">~</span><span class="va">cantine</span>, <span class="op">~</span><span class="va">PAYS</span>, <span class="va">plan</span>, <span class="fu">survey</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/survey/man/surveysummary.html">svymean</a></span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/tibble/man/as_tibble.html">as_tibble</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/transmute.html">transmute</a></span><span class="op">(</span><span class="va">PAYS</span>, pct_cantine <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fl">100</span> <span class="op">*</span> <span class="va">cantine</span>, <span class="fl">1</span><span class="op">)</span>, erreur_type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fl">100</span> <span class="op">*</span> <span class="va">se</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 16 × 3</span></span>
+<span><span class="co">#&gt;    PAYS                 pct_cantine erreur_type</span></span>
+<span><span class="co">#&gt;    &lt;fct&gt;                      &lt;dbl&gt;       &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt;  1 Bénin                       62           3.1</span></span>
+<span><span class="co">#&gt;  2 Burundi                     29.8         4.4</span></span>
+<span><span class="co">#&gt;  3 Cameroun                    33.7         3.9</span></span>
+<span><span class="co">#&gt;  4 Congo                       49           4  </span></span>
+<span><span class="co">#&gt;  5 Côte d'Ivoire               32.6         4.2</span></span>
+<span><span class="co">#&gt;  6 Djibouti                    27.7         1.8</span></span>
+<span><span class="co">#&gt;  7 Gabon                       27.7         3  </span></span>
+<span><span class="co">#&gt;  8 Guinée                      14.3         3.9</span></span>
+<span><span class="co">#&gt;  9 Guinée-Bissau               62.3         4.3</span></span>
+<span><span class="co">#&gt; 10 Madagascar                  23.6         2.9</span></span>
+<span><span class="co">#&gt; 11 Mali                        13.5         2.3</span></span>
+<span><span class="co">#&gt; 12 Nigéria                     10.7         2.5</span></span>
+<span><span class="co">#&gt; 13 Sao Tomé-et-Principe        95.9         0.1</span></span>
+<span><span class="co">#&gt; 14 Sénégal                     23           3.4</span></span>
+<span><span class="co">#&gt; 15 Tchad                        5.9         1.1</span></span>
+<span><span class="co">#&gt; 16 Togo                        14.4         2.7</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><em>Phrase type</em>&nbsp;: «&nbsp;X&nbsp;% des élèves sont scolarisés dans une école dotée d’une cantine&nbsp;» (et non «&nbsp;X&nbsp;% des écoles&nbsp;»).</p>
 </section><section id="r8.-une-caractéristique-est-elle-associée-aux-acquis-à-profil-social-égal" class="level2" data-number="E.8"><h2 data-number="E.8" class="anchored" data-anchor-id="r8.-une-caractéristique-est-elle-associée-aux-acquis-à-profil-social-égal">
 <span class="header-section-number">E.8</span> R8. Une caractéristique est-elle associée aux acquis, à profil social égal&nbsp;?</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_ecart</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"LECT"</span>, <span class="st">"cantine"</span>, controles <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"nb_biens"</span>, <span class="st">"milieu"</span>, <span class="st">"PAYS"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_ecart</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"LECT"</span>, <span class="st">"cantine"</span>, controles <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"nb_biens"</span>, <span class="st">"milieu"</span>, <span class="st">"PAYS"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="va">terme</span> <span class="op">==</span> <span class="st">"cantine"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 1 × 6</span></span>
 <span><span class="co">#&gt;   terme   estimation erreur_type ic_bas ic_haut p_valeur</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;        &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 cantine      -10.9        6.62  -23.8    2.11    0.101</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; 1 cantine       23.1        9.66   4.14    42.0   0.0169</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><em>Phrase type</em>&nbsp;: «&nbsp;À niveau de vie et milieu comparables, les élèves des écoles dotées d’une cantine obtiennent en moyenne X points de [plus / moins] (erreur-type&nbsp;: Y). Cette association ne permet pas de conclure à un effet de la cantine.&nbsp;»</p>
 </section><section id="r9.-un-tableau-word-prêt-pour-la-note" class="level2" data-number="E.9"><h2 data-number="E.9" class="anchored" data-anchor-id="r9.-un-tableau-word-prêt-pour-la-note">
 <span class="header-section-number">E.9</span> R9. Un tableau Word prêt pour la note</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_theme_tableaux</span><span class="op">(</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_theme_tableaux</span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu">pasec_exporter_word</span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="st">"Tableau 1. Pourcentage d'élèves au seuil, par pays"</span> <span class="op">=</span></span>
 <span>         <span class="fu">pasec_gts_estimations</span><span class="op">(</span><span class="st">"Lecture"</span> <span class="op">=</span> <span class="fu">pasec_seuil</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"LECT"</span>, par <span class="op">=</span> <span class="st">"PAYS"</span><span class="op">)</span>,</span>
 <span>                               <span class="st">"Mathématiques"</span> <span class="op">=</span> <span class="fu">pasec_seuil</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"MATHS"</span>, par <span class="op">=</span> <span class="st">"PAYS"</span><span class="op">)</span>,</span>
 <span>                               titre_ligne <span class="op">=</span> <span class="st">"Pays"</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  fichier <span class="op">=</span> <span class="st">"sorties/tableau1.docx"</span>,</span>
-<span>  source_note <span class="op">=</span> <span class="st">"Source : PASEC2024, calculs des auteurs. Entre parenthèses : erreur-type."</span></span>
+<span>  source_note <span class="op">=</span> <span class="st">"Source : PASEC2024 (CONFEMEN). Calculs de l'auteur. Entre parenthèses : erreur-type."</span></span>
 <span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="r10.-le-graphique-principal-de-la-note" class="level2" data-number="E.10"><h2 data-number="E.10" class="anchored" data-anchor-id="r10.-le-graphique-principal-de-la-note">
 <span class="header-section-number">E.10</span> R10. Le graphique principal de la note</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_seuil</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"LECT"</span>, par <span class="op">=</span> <span class="st">"PAYS"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_seuil</span><span class="op">(</span><span class="va">plan</span>, <span class="st">"LECT"</span>, par <span class="op">=</span> <span class="st">"PAYS"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">estimation</span>, y <span class="op">=</span> <span class="fu">forcats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/forcats/man/fct_reorder.html">fct_reorder</a></span><span class="op">(</span><span class="va">terme</span>, <span class="va">estimation</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/geom_bar.html">geom_col</a></span><span class="op">(</span>fill <span class="op">=</span> <span class="st">"#1F4E79"</span>, width <span class="op">=</span> <span class="fl">0.6</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/geom_linerange.html">geom_errorbar</a></span><span class="op">(</span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/aes.html">aes</a></span><span class="op">(</span>xmin <span class="op">=</span> <span class="va">ic_bas</span>, xmax <span class="op">=</span> <span class="va">ic_haut</span><span class="op">)</span>, width <span class="op">=</span> <span class="fl">0.2</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/scale_continuous.html">scale_x_continuous</a></span><span class="op">(</span>limits <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">100</span><span class="op">)</span>, labels <span class="op">=</span> \<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="va">x</span>, <span class="st">" %"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/labs.html">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Part des élèves au seuil « suffisant » en lecture"</span>,</span>
-<span>       x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="cn">NULL</span>, caption <span class="op">=</span> <span class="st">"Source : données simulées de l'atelier. Traits : IC à 95 %."</span><span class="op">)</span> <span class="op">+</span></span>
+<span>       x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="cn">NULL</span>, caption <span class="op">=</span> <span class="fu">pasec_source_graph</span><span class="op">(</span>simule <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">12</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure"><p><img src="e-recettes_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="672"></p>
+<figure class="figure"><p><img src="e-recettes_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Barres horizontales : part des élèves au-dessus du seuil en lecture dans chaque pays, avec l'intervalle de confiance à 95 %." width="672"></p>
 </figure>
 </div>
 </div>
@@ -969,7 +1047,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><img src="_commun/logo-cres.svg" class="img-fluid" alt="Logo du CRES"><img src="_commun/logo-confemen-pasec.png" class="img-fluid" alt="Logo de la CONFEMEN et du PASEC"><img src="_commun/logo-gates.png" class="img-fluid" alt="Logo de la Fondation Gates"></p>
 </div>
     <div class="nav-footer-right">
-<p>Données simulées&nbsp;: pas de résultats officiels</p>
+<p>Résultats agrégés&nbsp;: PASEC2024, calculs de l’atelier&nbsp;; lignes d’élèves simulées</p>
 </div>
   </div>
 </footer>

@@ -545,7 +545,7 @@ Format : un script commenté en français.</code></pre>
 <tr class="odd">
 <td>Chemin absolu vers le bureau</td>
 <td>Le script ne marche que sur un ordinateur</td>
-<td>Projet et chemin relatif (<a href="01-installer.html" class="quarto-xref"><span>Chapitre 1</span></a>)</td>
+<td>Projet et chemin relatif (<a href="01-installer.html" class="quarto-xref"><span>chapitre 1</span></a>)</td>
 </tr>
 <tr class="even">
 <td>Fonctions sans leur package</td>
@@ -558,24 +558,24 @@ Format : un script commenté en français.</code></pre>
 <td>Écoles comptées par <code>ID_ECOLE</code> seul</td>
 <td>60 écoles au lieu de 180&nbsp;: les numéros se répètent d’un pays à l’autre</td>
 <td>
-<code>dplyr::distinct(eleves, ID_PAYS, ID_ECOLE)</code> (<a href="06-joindre.html" class="quarto-xref"><span>Chapitre 6</span></a>)</td>
+<code>dplyr::distinct(eleves, ID_PAYS, ID_ECOLE)</code> (<a href="06-joindre.html" class="quarto-xref"><span>chapitre 6</span></a>)</td>
 </tr>
 <tr class="even">
 <td>Codes 6 et 9 gardés</td>
 <td>Quatre groupes par pays au lieu de deux</td>
 <td>
-<code>pasec_recoder_manquants()</code> (<a href="05-recoder.html" class="quarto-xref"><span>Chapitre 5</span></a>)</td>
+<code>pasec_recoder_manquants()</code> (<a href="05-recoder.html" class="quarto-xref"><span>chapitre 5</span></a>)</td>
 </tr>
 <tr class="odd">
 <td>Une seule valeur plausible</td>
 <td>Erreur-type sous-estimée</td>
-<td>Les cinq, combinées (<a href="08-valeurs-plausibles.html" class="quarto-xref"><span>Chapitre 8</span></a>)</td>
+<td>Les cinq, combinées (<a href="08-valeurs-plausibles.html" class="quarto-xref"><span>chapitre 8</span></a>)</td>
 </tr>
 <tr class="even">
 <td>Ni poids ni erreur-type</td>
 <td>Décrit l’échantillon&nbsp;; aucune idée de la précision</td>
 <td>
-<code>pasec_design()</code>, <code>pasec_moyenne()</code> (<a href="07-ponderer.html" class="quarto-xref"><span>Chapitre 7</span></a>)</td>
+<code>pasec_design()</code>, <code>pasec_moyenne()</code> (<a href="07-ponderer.html" class="quarto-xref"><span>chapitre 7</span></a>)</td>
 </tr>
 <tr class="odd">
 <td>«&nbsp;augmente le score&nbsp;»</td>
@@ -604,7 +604,7 @@ Format : un script commenté en français.</code></pre>
 <span><span class="co">#&gt; 5 Pays B.Non       517.        6.01   505.    529.</span></span>
 <span><span class="co">#&gt; 6 Pays C.Non       449.        8.54   432.    466.</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Comparez les deux tableaux&nbsp;: le code de l’IA surestime les scores de 11 à 16 points, et il ne dit rien de leur précision. L’écart entre élèves avec et sans manuel se teste ensuite avec <code>pasec_ecart()</code> (<a href="09-comparer-modeliser.html" class="quarto-xref"><span>Chapitre 9</span></a>).</p>
+<p>Comparez les deux tableaux&nbsp;: le code de l’IA surestime les scores de 11 à 16 points, et il ne dit rien de leur précision. L’écart entre élèves avec et sans manuel se teste ensuite avec <code>pasec_ecart()</code> (<a href="09-comparer-modeliser.html" class="quarto-xref"><span>chapitre 9</span></a>).</p>
 </section><section id="les-pièges-propres-aux-données-pasec" class="level2" data-number="15.4"><h2 data-number="15.4" class="anchored" data-anchor-id="les-pièges-propres-aux-données-pasec">
 <span class="header-section-number">15.4</span> Les pièges propres aux données PASEC</h2>
 <table class="caption-top table">
@@ -762,7 +762,7 @@ Format : un script commenté en français.</code></pre>
 <span><span class="co">#&gt; 1 Urbain       31.7        5.55   20.8    42.6</span></span>
 <span><span class="co">#&gt; 2 Rural        21.9        3.88   14.3    29.5</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><code><a href="https://rdrr.io/r/base/subset.html">subset()</a></code> restreint l’estimation sans casser le plan de sondage. Les codes proposés par une IA filtrent souvent les données (<code><a href="https://rdrr.io/pkg/dplyr/man/filter.html">dplyr::filter()</a></code>) avant de créer le plan. Avec les poids de réplication du PASEC, le résultat est le même&nbsp;; avec un plan par linéarisation (strates et grappes), les erreurs-types seraient fausses (<a href="07-ponderer.html" class="quarto-xref"><span>Chapitre 7</span></a>). Gardez une habitude sûre&nbsp;: le plan sur la base complète, puis <code><a href="https://rdrr.io/r/base/subset.html">subset()</a></code>. Vérifiez aussi que le code traite les codes 6 et 9 de <code>qe6a_03</code> et utilise les cinq valeurs plausibles.</p>
+<p><code><a href="https://rdrr.io/r/base/subset.html">subset()</a></code> restreint l’estimation sans casser le plan de sondage. Les codes proposés par une IA filtrent souvent les données (<code><a href="https://rdrr.io/pkg/dplyr/man/filter.html">dplyr::filter()</a></code>) avant de créer le plan. Avec les poids de réplication du PASEC, le résultat est le même&nbsp;; avec un plan par linéarisation (strates et grappes), les erreurs-types seraient fausses (<a href="07-ponderer.html" class="quarto-xref"><span>chapitre 7</span></a>). Gardez une habitude sûre&nbsp;: le plan sur la base complète, puis <code><a href="https://rdrr.io/r/base/subset.html">subset()</a></code>. Vérifiez aussi que le code traite les codes 6 et 9 de <code>qe6a_03</code> et utilise les cinq valeurs plausibles.</p>
 </div>
 </div>
 </div>
@@ -1187,7 +1187,7 @@ Format : un script commenté en français.</code></pre>
 <p><img src="_commun/logo-cres.svg" class="img-fluid" alt="Logo du CRES"><img src="_commun/logo-confemen-pasec.png" class="img-fluid" alt="Logo de la CONFEMEN et du PASEC"><img src="_commun/logo-gates.png" class="img-fluid" alt="Logo de la Fondation Gates"></p>
 </div>
     <div class="nav-footer-right">
-<p>Données simulées&nbsp;: pas de résultats officiels</p>
+<p>Résultats agrégés&nbsp;: PASEC2024, calculs de l’atelier&nbsp;; lignes d’élèves simulées</p>
 </div>
   </div>
 </footer>

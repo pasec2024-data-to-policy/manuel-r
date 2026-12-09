@@ -379,7 +379,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Date de publication</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">24 novembre 2026</p>
+      <p class="date">9 décembre 2026</p>
     </div>
   </div>
   
@@ -462,13 +462,13 @@ ul.task-list li input[type="checkbox"] {
 <ol type="1">
 <li>installer et organiser un projet R reproductible&nbsp;;</li>
 <li>importer un fichier PASEC (format Stata), lire ses étiquettes et ses codes spéciaux&nbsp;;</li>
-<li>préparer une base d’analyse&nbsp;: sélectionner, recoder, joindre les fichiers élèves, enseignants et écoles&nbsp;;</li>
+<li>préparer une base d’analyse&nbsp;: sélectionner, recoder, passer du niveau élève au niveau école (et inversement), joindre une table externe&nbsp;;</li>
 <li>estimer correctement une moyenne, un pourcentage ou un écart, en tenant compte des <strong>poids</strong>, des <strong>poids de réplication</strong> et des <strong>valeurs plausibles</strong>&nbsp;;</li>
 <li>comparer des groupes ou des pays et ajuster un modèle de régression, sans conclure à tort à une causalité&nbsp;;</li>
 <li>produire des graphiques, des tableaux et un rapport Word prêts pour une note de politique.</li>
 </ol>
 <section id="comment-utiliser-ce-manuel" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="comment-utiliser-ce-manuel">Comment utiliser ce manuel</h2>
-<p>Le manuel suit la progression de l’atelier. Les chapitres 1 à 5 accompagnent le cours préparatoire 3 de l’E-Campus (initiation à R, J5 à J9, aussi appelé «&nbsp;module 2&nbsp;»)&nbsp;; les chapitres 4 à 11 préparent les travaux pratiques de Dakar&nbsp;; le chapitre 13 rassemble tout dans une mini-note complète&nbsp;; le chapitre 14 exploite les sous-scores, les indices officiels et le questionnaire parents&nbsp;; le chapitre 15 montre comment utiliser l’intelligence artificielle pour coder, sans se tromper ni exposer les données&nbsp;; les chapitres 16 et 17 produisent, sur un jeu simulé couvrant les 16 pays de PASEC2024, des tableaux et des graphiques du niveau d’un rapport international (TP 9). Le chapitre 18 étend les analyses à la 2e année et à la fin de collège (TP 10). En annexe&nbsp;: dix <strong>recettes</strong> pour les questions de politique les plus fréquentes, la <strong>référence</strong> des fonctions de l’atelier et une <strong>auto-évaluation</strong> par partie.</p>
+<p>Le manuel suit la progression de l’atelier. Les chapitres 1 à 5 accompagnent le cours préparatoire 3 de l’E-Campus (initiation à R, J5 à J9, aussi appelé «&nbsp;module 2&nbsp;»)&nbsp;; les chapitres 4 à 11 préparent les travaux pratiques de Dakar&nbsp;; le chapitre 13 rassemble tout dans une mini-note complète&nbsp;; le chapitre 14 exploite les sous-scores, les indices officiels et le questionnaire parents&nbsp;; le chapitre 15 montre comment utiliser l’intelligence artificielle pour coder, sans se tromper ni exposer les données&nbsp;; les chapitres 16 et 17 produisent, sur les 16 pays de PASEC2024, des tableaux et des graphiques du niveau d’un rapport international (TP 9). Le chapitre 18 étend les analyses à la 2e année et à la fin de collège (TP 10). En annexe&nbsp;: dix <strong>recettes</strong> pour les questions de politique les plus fréquentes, la <strong>référence</strong> des fonctions de l’atelier et une <strong>auto-évaluation</strong> par partie.</p>
 <p>Le code de chaque chapitre est aussi disponible en script R dans le dossier <code>scripts/</code> du projet&nbsp;: ouvrez-le dans RStudio et exécutez-le ligne par ligne.</p>
 <table class="caption-top table">
 <colgroup>
@@ -552,17 +552,19 @@ ul.task-list li input[type="checkbox"] {
 <strong>À retenir</strong>&nbsp;: l’essentiel en quelques lignes&nbsp;;</li>
 <li>des <strong>exercices</strong> de deux niveaux, <em>Essentiel</em> et <em>Avancé</em>, avec leur corrigé à déplier.</li>
 </ul>
+<div class="cell" data-layout-align="center">
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>Les données de ce manuel sont simulées
+<span class="screen-reader-only">Important</span>D’où viennent les résultats de ce manuel
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Les chapitres 1 à 15 utilisent un jeu <strong>simulé</strong> qui reproduit la structure des fichiers PASEC2024&nbsp;: trois pays fictifs, 180 écoles, 3&nbsp;600 élèves de fin de primaire, 5 valeurs plausibles par domaine, 100 poids de réplication JK2, et les codes des questionnaires (qe6a_, qep_, qde_, qp). Les chapitres 16 et 17 utilisent un second jeu simulé, qui porte sur les 16 pays&nbsp;: seuls ses scores moyens nationaux sont calés sur le rapport PASEC2024. Les relations entre variables sont <strong>inventées</strong>&nbsp;: ne citez aucun chiffre de ce manuel comme un résultat PASEC. Les résultats officiels se trouvent dans les rapports internationaux PASEC2024 (PASEC, 2026).</p>
+<p>Les résultats agrégés des chapitres d’analyse (7 à 11, 13, 14, 16 à 18 et annexe E) sont calculés par l’atelier sur les <strong>micro-données PASEC2024</strong>&nbsp;: le Sénégal et la Côte d’Ivoire au chapitre 7&nbsp;; le Sénégal aux chapitres 8, 10, 11, 13 et 14&nbsp;; au chapitre 9, le Sénégal, et les 16 pays pour les comparaisons entre pays&nbsp;; les 16 pays aux chapitres 16 et 17 et à l’annexe E&nbsp;; tous les pays évalués à chaque niveau au chapitre 18. L’encadré en tête de chacun de ces chapitres en précise le périmètre. Les sorties qui montrent des lignes d’élèves ou d’écoles, ainsi que les chapitres 1 à 6, 12 et 15, utilisent le <strong>jeu simulé</strong> de l’atelier, de même structure&nbsp;: trois pays fictifs, 180 écoles, 3&nbsp;600 élèves de fin de primaire, 5 valeurs plausibles par domaine, 100 poids de réplication JK2, et les codes des questionnaires (qe6a_, qep_, qde_, qp). Les micro-données ne sont pas diffusées avec le manuel (licence PASEC)&nbsp;: en exécutant le code sur le jeu simulé, vous obtiendrez d’autres chiffres, par la même démarche. Les résultats affichés sont des <strong>calculs de l’atelier</strong>, faits pour la formation&nbsp;: les chiffres officiels sont ceux des rapports internationaux PASEC2024 (PASEC, 2026).</p>
+</div>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -575,7 +577,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Le jeu simulé reproduit le fichier de fin de primaire décrit par le <strong>dictionnaire officiel des variables PASEC2024</strong>&nbsp;: un fichier unique (élève <code>qe6a_</code>, parents <code>qp</code>, enseignant <code>qep_</code>, directeur <code>qde_</code>), les mêmes identifiants (<code>PAYS</code>, <code>ID_PAYS</code>, <code>ID_ECOLE</code>, <code>ID_TOT</code>), les mêmes scores (<code>LECT_PV1</code> à <code>LECT_PV5</code>, <code>MATHS_PV1</code> à <code>MATHS_PV5</code>), les mêmes indices (<code>SES</code>, <code>ind_*</code>), les mêmes poids (<code>rwgt0</code>, <code>rwgt1</code> à <code>rwgt100</code>) et les mêmes codes (6 = réponse invalide, 9 = non-réponse). Tout ce que vous écrivez sur le jeu simulé fonctionnera sur les vraies données, en changeant seulement le chemin du fichier (chapitre 12).</p>
+<p>Le jeu simulé reproduit le fichier de fin de primaire décrit par le <strong>dictionnaire officiel des variables PASEC2024</strong>&nbsp;: un fichier unique (élève <code>qe6a_</code>, parents <code>qp</code>, enseignant <code>qep_</code>, directeur <code>qde_</code>), les mêmes identifiants (<code>PAYS</code>, <code>ID_PAYS</code>, <code>ID_ECOLE</code>, <code>ID_TOT</code>), les mêmes scores (<code>LECT_PV1</code> à <code>LECT_PV5</code>, <code>MATHS_PV1</code> à <code>MATHS_PV5</code>), les mêmes indices (<code>SES</code>, <code>ind_*</code>), les mêmes poids (<code>rwgt0</code>, <code>rwgt1</code> à <code>rwgt100</code>) et les mêmes codes (6 = réponse invalide, 9 = non-réponse). Le code écrit sur le jeu simulé s’applique donc aux vraies données, avec quelques adaptations (chapitre 12)&nbsp;: le chemin du fichier&nbsp;; les libellés et codes des pays (<code>PAYS</code> vaut «&nbsp;SENEGAL&nbsp;» et non «&nbsp;Pays A&nbsp;», <code>ID_PAYS</code> est un code numérique)&nbsp;; et, si l’on travaille sur un seul pays, les contrôles et comparaisons par pays, qui n’ont plus d’objet.</p>
 </div>
 </div>
 </section><section id="conventions" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="conventions">Conventions</h2>
@@ -586,7 +588,7 @@ ul.task-list li input[type="checkbox"] {
 <code>___</code> dans un exercice signale un trou à compléter.</li>
 <li>Les encadrés <strong>Attention</strong> signalent les erreurs qui faussent un résultat sans message d’erreur&nbsp;: ce sont les plus dangereuses.</li>
 </ul></section><section id="reproduire-ce-manuel" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="reproduire-ce-manuel">Reproduire ce manuel</h2>
-<p>Le manuel est écrit en Quarto. Ouvrez le projet <code>formation-r.Rproj</code> dans RStudio, puis cliquez sur <strong>Render</strong> ou tapez <code>quarto render</code> dans le terminal. Au premier rendu, le jeu simulé est créé dans <code>data/simule/</code>.</p>
+<p>Le manuel est écrit en Quarto. Ouvrez le projet <code>formation-r.Rproj</code> dans RStudio, puis cliquez sur <strong>Render</strong> ou tapez <code>quarto render</code> dans le terminal. Au premier rendu, le jeu simulé est créé dans <code>data/simule/</code>. Ce rendu par défaut produit la version du manuel sur le jeu simulé&nbsp;: les chapitres d’analyse y affichent d’autres chiffres que la présente version, calculée sur les micro-données PASEC2024, qui ne sont pas diffusées.</p>
 <div class="cell" data-layout-align="center">
 <p>Version de R utilisée pour ce rendu&nbsp;: R version 4.5.2 (2025-10-31 ucrt)</p>
 </div>
@@ -1008,7 +1010,7 @@ ul.task-list li input[type="checkbox"] {
 <p><img src="_commun/logo-cres.svg" class="img-fluid" alt="Logo du CRES"><img src="_commun/logo-confemen-pasec.png" class="img-fluid" alt="Logo de la CONFEMEN et du PASEC"><img src="_commun/logo-gates.png" class="img-fluid" alt="Logo de la Fondation Gates"></p>
 </div>
     <div class="nav-footer-right">
-<p>Données simulées&nbsp;: pas de résultats officiels</p>
+<p>Résultats agrégés&nbsp;: PASEC2024, calculs de l’atelier&nbsp;; lignes d’élèves simulées</p>
 </div>
   </div>
 </footer>
