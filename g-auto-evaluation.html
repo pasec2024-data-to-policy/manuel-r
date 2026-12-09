@@ -370,6 +370,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#partie-2-préparer-les-données-chapitres-4-à-6" id="toc-partie-2-préparer-les-données-chapitres-4-à-6" class="nav-link" data-scroll-target="#partie-2-préparer-les-données-chapitres-4-à-6"><span class="header-section-number">G.2</span> Partie 2 · Préparer les données (chapitres 4 à 6)</a></li>
   <li><a href="#partie-3-analyser-chapitres-7-à-9" id="toc-partie-3-analyser-chapitres-7-à-9" class="nav-link" data-scroll-target="#partie-3-analyser-chapitres-7-à-9"><span class="header-section-number">G.3</span> Partie 3 · Analyser (chapitres 7 à 9)</a></li>
   <li><a href="#partie-4-communiquer-et-aller-plus-loin-chapitres-10-à-15" id="toc-partie-4-communiquer-et-aller-plus-loin-chapitres-10-à-15" class="nav-link" data-scroll-target="#partie-4-communiquer-et-aller-plus-loin-chapitres-10-à-15"><span class="header-section-number">G.4</span> Partie 4 · Communiquer et aller plus loin (chapitres 10 à 15)</a></li>
+  <li><a href="#partie-5-publier-et-changer-de-niveau-chapitres-16-à-18" id="toc-partie-5-publier-et-changer-de-niveau-chapitres-16-à-18" class="nav-link" data-scroll-target="#partie-5-publier-et-changer-de-niveau-chapitres-16-à-18"><span class="header-section-number">G.5</span> Partie 5 · Publier et changer de niveau (chapitres 16 à 18)</a></li>
   </ul>
 </nav>
     </div>
@@ -503,6 +504,7 @@ ul.task-list li input[type="checkbox"] {
 <li>Pourquoi privilégier l’indice <code>SES</code> du fichier plutôt qu’un indice construit vous-même&nbsp;?</li>
 <li>Le questionnaire parents manque pour 12&nbsp;% des élèves. Que vérifier avant d’utiliser <code>qp09</code>&nbsp;?</li>
 <li>Que pouvez-vous transmettre à un assistant d’IA pour corriger un script, et que ne devez-vous jamais lui transmettre&nbsp;?</li>
+<li>Une note écrit&nbsp;: «&nbsp;Le pré-primaire augmente le score de 25 points&nbsp;; le pays doit le généraliser.&nbsp;» Quels sont les deux problèmes&nbsp;?</li>
 </ol>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
@@ -522,7 +524,45 @@ ul.task-list li input[type="checkbox"] {
 <li>Retrouver les chiffres nationaux du rapport PASEC2024 (défi de réplication) (chapitre 12).</li>
 <li>Il est comparable entre pays et cohérent avec le rapport (chapitre 14).</li>
 <li>Si les élèves sans questionnaire ont un niveau différent&nbsp;: sinon, l’analyse porte sur une population particulière (chapitre 14).</li>
-<li>Les noms des variables, le code, le message d’erreur et la structure du jeu simulé&nbsp;; jamais de lignes du fichier, d’extraits ni d’items (chapitre 15).</li>
+<li>Les noms des variables, le code, le message d’erreur et la structure du jeu simulé&nbsp;; jamais de lignes du fichier, d’extraits ni d’items (chapitre 15).7. «&nbsp;Augmente&nbsp;» affirme un effet causal que des données d’observation ne permettent pas&nbsp;: on écrit «&nbsp;ont en moyenne 25 points de plus&nbsp;». «&nbsp;Doit généraliser&nbsp;» est une recommandation qui ne repose que sur ce résultat&nbsp;: il faut aussi les coûts, l’offre et les évaluations d’impact, et on formule une option à examiner (chapitre 13).</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="partie-5-publier-et-changer-de-niveau-chapitres-16-à-18" class="level2" data-number="G.5">
+<h2 data-number="G.5" class="anchored" data-anchor-id="partie-5-publier-et-changer-de-niveau-chapitres-16-à-18"><span class="header-section-number">G.5</span> Partie 5 · Publier et changer de niveau (chapitres 16 à 18)</h2>
+<ol type="1">
+<li>Pourquoi ne pas estimer les scores moyens avec <code>gtsummary::tbl_svysummary()</code>&nbsp;?</li>
+<li>Dans le jeu simulé à 16 pays, quels chiffres sont proches du rapport PASEC2024, et lesquels sont inventés&nbsp;?</li>
+<li>Quel titre préférer pour un graphique&nbsp;: «&nbsp;% au seuil selon le milieu&nbsp;» ou «&nbsp;Les élèves ruraux sont moins nombreux à atteindre le seuil&nbsp;»&nbsp;? À quelle condition&nbsp;?</li>
+<li>Pourquoi ne pas représenter des scores par des barres dont l’axe commence à 400&nbsp;?</li>
+<li>Une analyse de 2e année oublie <code>cfg = cfg2</code> dans <code>pasec_ecart()</code>. Qu’est-ce qui risque d’être faux&nbsp;?</li>
+<li>Un pays a un score moyen de 520 en 2e année et de 480 en fin de collège. Peut-on parler d’une baisse au fil de la scolarité&nbsp;?</li>
+<li>En 2e année, comment étudier le niveau de vie du ménage, et que faut-il dire dans la note&nbsp;?</li>
+<li>Au collège, quel enseignant relier aux scores de mathématiques&nbsp;? Sur combien d’unités repose le résultat&nbsp;?</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Réponses
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Il traite une seule variable à la fois&nbsp;: il ne combine pas les cinq valeurs plausibles et calcule les erreurs-types par linéarisation, et non par réplication. On estime avec <code>pasec_*()</code>, puis on met en forme avec <code>gtsummary::as_gtsummary()</code> (chapitre 16).</li>
+<li>Les scores moyens nationaux sont calés sur le rapport et les pourcentages au seuil en sont proches&nbsp;; les écarts entre groupes, le niveau socio-économique et les effectifs sont inventés. D’où la mention «&nbsp;données simulées&nbsp;» sur chaque tableau (chapitre 16).</li>
+<li>Le second, qui énonce le message, à condition de l’avoir vérifié sur les chiffres (intervalles de confiance compris) et de le vérifier à nouveau sur les vraies données. Le sous-titre dit ce qui est mesuré (chapitre 17).</li>
+<li>Une barre dont l’axe ne part pas de zéro grossit les écarts. Pour des scores, on utilise des points avec leurs intervalles&nbsp;; les barres sont réservées aux pourcentages partant de 0 (chapitre 17).</li>
+<li>La fonction applique alors la configuration de la fin de primaire&nbsp;: fichier, préfixes de questions, seuils et nombre de répliques ne sont plus ceux de la 2e année. Il faut passer <code>cfg =</code> à <strong>toutes</strong> les fonctions (chapitre 18).</li>
+<li>Non. Les tests, les échelles et les populations diffèrent d’un niveau à l’autre, et ce ne sont pas les mêmes élèves. On compare des pays ou des groupes à un même niveau, ou des indicateurs relatifs calculés sur chaque échelle (chapitre 18).</li>
+<li>Il n’y a pas d’indice <code>SES</code>&nbsp;: on peut compter les biens déclarés par les parents (<code>qp28_1</code> à <code>qp28_8</code>). La note nomme cet indice, donne la part des élèves dont les parents ont répondu, compare les scores des répondants et des non-répondants, et ne compare pas son gradient à celui du <code>SES</code> des autres niveaux (chapitre 18).</li>
+<li>L’enseignant de mathématiques (variables <code>_math</code>). La variable ne varie qu’entre écoles&nbsp;: le résultat repose sur le nombre d’écoles, pas d’élèves, et décrit une association (chapitre 18).</li>
 </ol>
 </div>
 </div>

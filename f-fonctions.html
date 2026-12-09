@@ -409,6 +409,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#contrôler-la-qualité" id="toc-contrôler-la-qualité" class="nav-link" data-scroll-target="#contrôler-la-qualité"><span class="header-section-number">F.5</span> Contrôler la qualité</a></li>
   <li><a href="#mettre-en-forme" id="toc-mettre-en-forme" class="nav-link" data-scroll-target="#mettre-en-forme"><span class="header-section-number">F.6</span> Mettre en forme</a></li>
   <li><a href="#publier-sur-les-16-pays" id="toc-publier-sur-les-16-pays" class="nav-link" data-scroll-target="#publier-sur-les-16-pays"><span class="header-section-number">F.7</span> Publier sur les 16 pays</a></li>
+  <li><a href="#chiffres-publiés-et-défi-de-réplication-rreferences_pasec2024.r" id="toc-chiffres-publiés-et-défi-de-réplication-rreferences_pasec2024.r" class="nav-link" data-scroll-target="#chiffres-publiés-et-défi-de-réplication-rreferences_pasec2024.r"><span class="header-section-number">F.8</span> Chiffres publiés et défi de réplication (<code>R/references_pasec2024.R</code>)</a></li>
+  <li><a href="#fonctions-des-tp-10-et-11-projet-des-tp-seulement" id="toc-fonctions-des-tp-10-et-11-projet-des-tp-seulement" class="nav-link" data-scroll-target="#fonctions-des-tp-10-et-11-projet-des-tp-seulement"><span class="header-section-number">F.9</span> Fonctions des TP 10 et 11 (projet des TP seulement)</a></li>
   </ul>
 </nav>
     </div>
@@ -440,7 +442,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/pasec_comparaisons.R"</span>, <span class="at">encoding =</span> <span class="st">"UTF-8"</span>)   <span class="co"># comparaisons, rangs, parité</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/pasec_qualite.R"</span>, <span class="at">encoding =</span> <span class="st">"UTF-8"</span>)        <span class="co"># contrôles de qualité</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/pasec_tableaux.R"</span>, <span class="at">encoding =</span> <span class="st">"UTF-8"</span>)       <span class="co"># tableaux et export Word</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/pasec_publication.R"</span>, <span class="at">encoding =</span> <span class="st">"UTF-8"</span>)    <span class="co"># tableaux et graphiques de publication (16 pays)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/pasec_publication.R"</span>, <span class="at">encoding =</span> <span class="st">"UTF-8"</span>)    <span class="co"># tableaux et graphiques de publication (16 pays)</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/references_pasec2024.R"</span>, <span class="at">encoding =</span> <span class="st">"UTF-8"</span>) <span class="co"># chiffres publiés, défi de réplication</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Tous les noms de variables (poids, répliques, valeurs plausibles, identifiants) sont lus dans <code>R/config.R</code>&nbsp;; l’argument <code>cfg</code> permet de passer une configuration modifiée (sous-scores, autre niveau).</p>
 <section id="lire-et-préparer" class="level2" data-number="F.1">
 <h2 data-number="F.1" class="anchored" data-anchor-id="lire-et-préparer"><span class="header-section-number">F.1</span> Lire et préparer</h2>
@@ -464,26 +467,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td><code>cfg2 &lt;- pasec_config("2A")</code></td>
 </tr>
 <tr class="even">
+<td><code>pasec_base_analytique(chemin)</code></td>
+<td>Relit la base analytique du TP 1 (<code>data/base_analytique.rds</code>)&nbsp;; si elle manque, exécute d’abord le corrigé du TP 1 (projet des TP)</td>
+<td><code>base &lt;- pasec_base_analytique()</code></td>
+</tr>
+<tr class="odd">
 <td><code>pasec_lire(quoi)</code></td>
 <td>Lit le fichier&nbsp;: <code>"eleves"</code> (une ligne par élève), <code>"ecoles"</code> ou <code>"enseignants"</code> (une ligne par école)</td>
 <td><code>pasec_lire("eleves")</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>pasec_codes_reserves(x)</code></td>
 <td>Codes réservés d’une variable (6/9, 96/99…), lus dans ses étiquettes</td>
 <td><code>pasec_codes_reserves(eleves$qe6a_02)</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>pasec_recoder_manquants(x, codes, si_vide, filtre)</code></td>
 <td>Codes réservés → <code>NA</code>&nbsp;; déduit la réponse d’une question filtrée</td>
 <td><code>pasec_recoder_manquants(qe6a_34, si_vide = 2, filtre = qe6a_33 == 2)</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>pasec_poids_niveaux(data)</code></td>
 <td>Poids d’école et poids conditionnel de l’élève (modèles multiniveaux), déduits de <code>rwgt0</code> et de l’effectif inscrit</td>
 <td><code>pasec_poids_niveaux(base)</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>pasec_quantile_pondere(x, w, probs)</code></td>
 <td>Quantiles pondérés (voir aussi <code>pasec_quantiles_ses()</code>, méthode PASEC)</td>
 <td><code>pasec_quantile_pondere(SES, rwgt0, c(.2, .4, .6, .8))</code></td>
@@ -519,7 +527,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td><code>pasec_seuil(plan, domaine, par)</code></td>
-<td>% d’élèves au seuil «&nbsp;suffisant&nbsp;»</td>
+<td>% d’élèves au-dessus du seuil «&nbsp;suffisant&nbsp;» (seuil strict&nbsp;: score &gt; seuil)</td>
 <td><code>pasec_seuil(plan, "MATHS", par = "sexe")</code></td>
 </tr>
 <tr class="even">
@@ -582,36 +590,41 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td><code>pasec_dispersion(base, "LECT", par = "PAYS")</code></td>
 </tr>
 <tr class="odd">
-<td><code>pasec_quantiles_ses(data, var, n)</code></td>
+<td><code>pasec_quantiles_ses(data, var, n, par, graine)</code></td>
 <td>Quintiles nationaux de l’indice, méthode PASEC (5 versions bruitées)</td>
 <td><code>pasec_quantiles_ses(base, "SES", n = 5)</code></td>
 </tr>
 <tr class="even">
-<td><code>pasec_par_quantile_ses(data, domaine, var, n, type)</code></td>
+<td><code>pasec_par_quantile_ses(data, domaine, var, n, type, par)</code></td>
 <td>Score ou&nbsp;% au seuil par quintile, et écart Q5 − Q1 (PV <em>i</em> × quintile <em>i</em>)</td>
 <td><code>pasec_par_quantile_ses(base, "LECT")</code></td>
 </tr>
 <tr class="odd">
+<td><code>pasec_quartiles_ses(data, var, n = 4, ...)</code></td>
+<td>Raccourci de <code>pasec_quantiles_ses()</code> pour les quartiles</td>
+<td><code>pasec_quartiles_ses(base)</code></td>
+</tr>
+<tr class="even">
 <td><code>pasec_decomposition_variance(data, domaine, par, controles)</code></td>
 <td>Part de la variance entre écoles, brute ou après contrôles</td>
 <td><code>pasec_decomposition_variance(base, "LECT", controles = "SES")</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>pasec_ecart_brut_controle(plan, domaine, groupe, controles)</code></td>
 <td>Écart brut, écart sous contrôle et part absorbée, sur les mêmes élèves (colonne <code>n_eleves</code>)</td>
 <td><code>pasec_ecart_brut_controle(plan, "LECT", "milieu", "SES")</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>pasec_cas_complets(plan, variables)</code></td>
 <td>Garde les élèves renseignés sur toutes les variables&nbsp;: modèles emboîtés comparés sur les mêmes élèves</td>
 <td><code>pasec_cas_complets(plan, c("fille", "SES_std", "milieu"))</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>pasec_moyenne_ecole(data, var)</code></td>
 <td>Moyenne pondérée d’une variable dans l’école (composition)</td>
 <td><code>pasec_moyenne_ecole(base, "SES")</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>pasec_tendance(recent, et_recent, ancien, et_ancien, erreur_liaison)</code></td>
 <td>Évolution entre deux cycles, avec l’erreur de liaison</td>
 <td><code>pasec_tendance(500, 4, 490, 5, erreur_liaison = 2)</code></td>
@@ -686,8 +699,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>Vraie réponse d’un élève non concerné, ou case vide d’un élève concerné</td>
 </tr>
 <tr class="odd">
-<td><code>pasec_controle_plage(df, var, min, max)</code></td>
-<td>Valeurs hors d’une plage plausible</td>
+<td><code>pasec_controle_plage(df, var, min, max, codes)</code></td>
+<td>Valeurs hors d’une plage plausible&nbsp;; <code>codes</code>&nbsp;: codes réservés à ne pas signaler</td>
 </tr>
 <tr class="even">
 <td><code>pasec_controle_coherence_ecole(df, vars)</code></td>
@@ -768,52 +781,161 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>Jeu simulé à 16 pays (vrai fichier s’il est présent dans <code>PASEC_DATA_DIR</code>)</td>
 </tr>
 <tr class="even">
+<td><code>pasec_ordre_fr(x)</code></td>
+<td>Ordre alphabétique français (accents ignorés&nbsp;: «&nbsp;Bénin&nbsp;» avant «&nbsp;Burundi&nbsp;»)</td>
+</tr>
+<tr class="odd">
 <td><code>pasec_nom_pays(code)</code></td>
 <td>Nom de publication d’un pays&nbsp;: <code>"CIV"</code> → «&nbsp;Côte d’Ivoire&nbsp;»</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>pasec_indicateurs_pays(plan)</code></td>
 <td>Scores et&nbsp;% au seuil par pays, moyenne PASEC, position (▲ ▼) de chaque pays</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>pasec_indicateurs_groupes(plan, domaine, groupe, type)</code></td>
 <td>Deux groupes par pays, leur écart, son intervalle et sa p-valeur</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>pasec_indicateurs_niveaux(plan, domaine)</code></td>
 <td>Répartition par niveau de compétence, par pays</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>pasec_gts_pays(ind, ordre)</code></td>
 <td>Tableau des pays au format d’un rapport international</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>pasec_gts_groupes(ind, titre_scores)</code></td>
 <td>Tableau «&nbsp;deux groupes et leur écart&nbsp;», écarts significatifs en gras</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>pasec_flextable(tab)</code></td>
 <td>Tableau gtsummary au style du CRES (Times New Roman, en-têtes F2F2F2)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>pasec_theme_graph()</code></td>
 <td>Thème ggplot2 des graphiques de l’atelier</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>PASEC_COULEURS</code>, <code>pasec_couleurs_niveaux(domaine)</code></td>
 <td>Palette sobre&nbsp;; couleurs des niveaux de part et d’autre du seuil</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>pasec_format_fr(decimales, suffixe)</code></td>
 <td>Nombres «&nbsp;à la française&nbsp;» pour les axes et les étiquettes</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>pasec_source_graph(simule, ic)</code></td>
 <td>Mention de source et de méthode sous un graphique</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>pasec_sauver_graph(g, fichier, largeur, hauteur, svg)</code></td>
 <td>Export PNG 300 ppp (et SVG) en centimètres</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="chiffres-publiés-et-défi-de-réplication-rreferences_pasec2024.r" class="level2" data-number="F.8">
+<h2 data-number="F.8" class="anchored" data-anchor-id="chiffres-publiés-et-défi-de-réplication-rreferences_pasec2024.r"><span class="header-section-number">F.8</span> Chiffres publiés et défi de réplication (<code>R/references_pasec2024.R</code>)</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Objet</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>PASEC2024_REFERENCES</code></td>
+<td>Scores moyens, erreurs-types et&nbsp;% au-dessus du seuil publiés par le rapport international PASEC2024 (fin de primaire), par pays</td>
+</tr>
+<tr class="even">
+<td><code>PASEC2024_REFERENCES_EQUITE</code></td>
+<td>Indicateurs de dispersion et d’équité publiés (étendue P90 − P10, écarts entre groupes) pour quelques pays, avec la page source&nbsp;: ordres de grandeur à retrouver</td>
+</tr>
+<tr class="odd">
+<td><code>PASEC_SIMULE_REFERENCES</code></td>
+<td>Mêmes indicateurs pour les pays fictifs du jeu simulé («&nbsp;Pays A&nbsp;», «&nbsp;Pays B&nbsp;», «&nbsp;Pays C&nbsp;»)&nbsp;: chiffres d’entraînement, non publiés</td>
+</tr>
+<tr class="even">
+<td><code>pasec_verifier_defi(plan, pays)</code></td>
+<td>Compare les estimations d’un pays aux chiffres de référence&nbsp;: tolérance de 0,1 point pour les valeurs des tableaux et du texte, de 1 point pour les valeurs lues sur un graphique. Choisit la table selon le nom du pays</td>
+</tr>
+<tr class="odd">
+<td><code>PASEC_TENDANCES</code></td>
+<td>Projet des TP seulement&nbsp;: scores publiés 2014, 2019 et 2025 des 8 pays des trois cycles, pour <code>pasec_tendance()</code> (TP 11)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="fonctions-des-tp-10-et-11-projet-des-tp-seulement" class="level2" data-number="F.9">
+<h2 data-number="F.9" class="anchored" data-anchor-id="fonctions-des-tp-10-et-11-projet-des-tp-seulement"><span class="header-section-number">F.9</span> Fonctions des TP 10 et 11 (projet des TP seulement)</h2>
+<p>Ces fonctions sont dans le dossier <code>R/</code> du <strong>projet des TP</strong>, et non dans celui du manuel. Elles reprennent les fonctions ci-dessus pour les analyses des TP 10 (autres niveaux) et 11 (variables de contexte).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/pasec_niveaux.R"</span>, <span class="at">encoding =</span> <span class="st">"UTF-8"</span>)    <span class="co"># TP 10 : 2e année, 6e année, fin de collège</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/pasec_contexte.R"</span>, <span class="at">encoding =</span> <span class="st">"UTF-8"</span>)   <span class="co"># TP 11 : questionnaires, indices, unités de compte</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Fonction</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>pasec_lire_niveau(cfg, pays)</code></td>
+<td>Lit le fichier d’un niveau et crée les variables communes aux trois niveaux (<code>niveau</code>, <code>fille</code>…)</td>
+</tr>
+<tr class="even">
+<td><code>pasec_structure_niveau(base, cfg)</code></td>
+<td>Fiche d’identité d’un fichier&nbsp;: pays, écoles, élèves, répliques présentes et actives</td>
+</tr>
+<tr class="odd">
+<td><code>pasec_indicateurs_niveau(data, par, cfg)</code></td>
+<td>Score moyen,&nbsp;% au-dessus du seuil et répartition par niveau de compétence, pays par pays</td>
+</tr>
+<tr class="even">
+<td><code>pasec_ecart_trois_formes(data, domaine, groupe, par, cfg)</code></td>
+<td>Écart entre deux groupes en points de l’échelle du niveau, en points de pourcentage au seuil et en écarts-types</td>
+</tr>
+<tr class="odd">
+<td><code>pasec_part_manquante(data, vars, par, cfg)</code></td>
+<td>Part pondérée d’élèves sans réponse valide (case vide, code 6 ou 9), avec erreur-type</td>
+</tr>
+<tr class="even">
+<td><code>pasec_questionnaire_absent(data, prefixe, cfg)</code></td>
+<td>1 si aucune question du questionnaire (<code>"qp"</code>, <code>"qe6a"</code>…) n’a de réponse valide</td>
+</tr>
+<tr class="odd">
+<td><code>pasec_modalites_rares(data, var, min_ecoles, min_eleves, par, cfg)</code></td>
+<td>Effectifs de chaque modalité, et modalités trop rares pour être publiées (moins de 5 écoles ou de 30 élèves)</td>
+</tr>
+<tr class="even">
+<td><code>pasec_ecarter_rares(data, var, min_ecoles, min_eleves, cfg)</code></td>
+<td>Met à <code>NA</code> les modalités trop rares&nbsp;; le message est à reprendre en note de tableau</td>
+</tr>
+<tr class="odd">
+<td><code>pasec_part_unites(data, vars, par, cfg)</code></td>
+<td>Part d’une caractéristique selon l’unité de compte&nbsp;:&nbsp;% d’élèves,&nbsp;% de classes</td>
+</tr>
+<tr class="even">
+<td><code>pasec_standardiser(x, w, groupe)</code></td>
+<td>Standardisation pondérée (moyenne 0, écart-type 1) dans chaque pays</td>
+</tr>
+<tr class="odd">
+<td><code>pasec_decrire_indices(data, indices, cfg)</code></td>
+<td>Niveau où varie chaque indice (élève ou école), moyenne, écart-type et part manquante</td>
+</tr>
+<tr class="even">
+<td><code>pasec_ecarts_famille(plan, domaine, groupes, controles, cfg)</code></td>
+<td>Écarts bruts et contrôlés de plusieurs variables, avec le nombre d’écoles de l’échantillon commun</td>
 </tr>
 </tbody>
 </table>
