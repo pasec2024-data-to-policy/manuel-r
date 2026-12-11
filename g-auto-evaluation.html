@@ -436,7 +436,7 @@ ul.task-list li input[type="checkbox"] {
 <li>Pourquoi faut-il garder les colonnes <code>rwgt0</code>, <code>rwgt1</code>, <code>rwgt2</code>… quand on sélectionne des variables&nbsp;?</li>
 <li>La question qe6a_34 porte le code 9 pour un élève qui a répondu «&nbsp;Non&nbsp;» à qe6a_33. Que faire&nbsp;?</li>
 <li>Pourquoi <code>as.numeric(x %in% 1:2)</code> est-il dangereux quand <code>x</code> contient des <code>NA</code>&nbsp;?</li>
-<li>Après une jointure, la base compte 10&nbsp;800 lignes au lieu de 3&nbsp;600. Quelle est la cause probable&nbsp;?</li>
+<li>Après une jointure, la base compte plusieurs fois plus de lignes qu’avant. Quelle est la cause probable&nbsp;?</li>
 </ol>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
@@ -455,7 +455,7 @@ ul.task-list li input[type="checkbox"] {
 <li><code>rwgt0</code> est le poids final et les autres colonnes sont les poids répliqués&nbsp;: sans eux, ni estimation pondérée ni erreur-type JK2. Avec ces poids, filtrer la base avant de créer le plan ou utiliser <code>subset(plan, ...)</code> donne le même résultat (chapitres 4 et 7).</li>
 <li>Ce n’est pas une non-réponse&nbsp;: l’élève n’était pas concerné. On laisse manquant, ou l’on déduit «&nbsp;Non&nbsp;» et on l’écrit dans l’annexe technique (chapitre 5).</li>
 <li><code>NA %in% 1:2</code> vaut <code>FALSE</code>&nbsp;: les non-réponses deviennent des 0 (chapitre 5).</li>
-<li>Une jointure par <code>ID_ECOLE</code> seul&nbsp;: chaque élève est relié aux écoles portant le même numéro dans les trois pays (chapitre 6).</li>
+<li>Une jointure par <code>ID_ECOLE</code> seul&nbsp;: chaque élève est relié à toutes les écoles qui portent le même numéro, une par pays (chapitre 6).</li>
 </ol>
 </div>
 </div>
@@ -535,7 +535,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 data-number="G.5" class="anchored" data-anchor-id="partie-5-publier-et-changer-de-niveau-chapitres-16-à-18"><span class="header-section-number">G.5</span> Partie 5 · Publier et changer de niveau (chapitres 16 à 18)</h2>
 <ol type="1">
 <li>Pourquoi ne pas estimer les scores moyens avec <code>gtsummary::tbl_svysummary()</code>&nbsp;?</li>
-<li>Dans le jeu simulé à 16 pays, quels chiffres sont proches du rapport PASEC2024, et lesquels sont inventés&nbsp;?</li>
+<li>Le jeu simulé à 16 pays permet d’exécuter le code des chapitres 16 et 17 avant de recevoir les micro-données. Peut-on citer ses chiffres&nbsp;? Lesquels sont proches du rapport PASEC2024, et lesquels sont inventés&nbsp;?</li>
 <li>Quel titre préférer pour un graphique&nbsp;: «&nbsp;% au seuil selon le milieu&nbsp;» ou «&nbsp;Les élèves ruraux sont moins nombreux à atteindre le seuil&nbsp;»&nbsp;? À quelle condition&nbsp;?</li>
 <li>Pourquoi ne pas représenter des scores par des barres dont l’axe commence à 400&nbsp;?</li>
 <li>Une analyse de 2e année oublie <code>cfg = cfg2</code> dans <code>pasec_ecart()</code>. Qu’est-ce qui risque d’être faux&nbsp;?</li>
@@ -557,7 +557,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="callout-body-container callout-body">
 <ol type="1">
 <li>Il traite une seule variable à la fois&nbsp;: il ne combine pas les cinq valeurs plausibles et calcule les erreurs-types par linéarisation, et non par réplication. On estime avec <code>pasec_*()</code>, puis on met en forme avec <code>gtsummary::as_gtsummary()</code> (chapitre 16).</li>
-<li>Les scores moyens nationaux sont calés sur le rapport et les pourcentages au seuil en sont proches&nbsp;; les écarts entre groupes, le niveau socio-économique et les effectifs sont inventés. D’où la mention «&nbsp;données simulées&nbsp;» sur tout tableau produit à partir de ce jeu (chapitre 16).</li>
+<li>Non. Seuls les scores moyens nationaux sont calés sur le rapport, et les pourcentages au seuil en sont proches&nbsp;; les écarts entre groupes, le niveau socio-économique et les effectifs sont inventés. Sur les micro-données PASEC2024, le même code donne d’autres chiffres, les seuls qu’une note peut citer. D’où la mention «&nbsp;données simulées&nbsp;» sur tout tableau produit à partir du jeu simulé (chapitre 16).</li>
 <li>Le second, qui énonce le message, à condition de l’avoir vérifié sur les chiffres (intervalles de confiance compris) et de le vérifier à nouveau sur les vraies données. Le sous-titre dit ce qui est mesuré (chapitre 17).</li>
 <li>Une barre dont l’axe ne part pas de zéro grossit les écarts. Pour des scores, on utilise des points avec leurs intervalles&nbsp;; les barres sont réservées aux pourcentages partant de 0 (chapitre 17).</li>
 <li>La fonction applique alors la configuration de la fin de primaire&nbsp;: fichier, préfixes de questions, seuils et nombre de répliques ne sont plus ceux de la 2e année. Il faut passer <code>cfg =</code> à <strong>toutes</strong> les fonctions (chapitre 18).</li>
@@ -992,7 +992,7 @@ ul.task-list li input[type="checkbox"] {
 <p><img src="_commun/logo-cres.svg" class="img-fluid" alt="Logo du CRES"> <img src="_commun/logo-gates.png" class="img-fluid" alt="Logo de la Fondation Gates"> <img src="_commun/logo-confemen-pasec.png" class="img-fluid" alt="Logo de la CONFEMEN et du PASEC"></p>
 </div>
     <div class="nav-footer-right">
-<p>Résultats agrégés&nbsp;: PASEC2024, calculs de l’atelier&nbsp;; lignes d’élèves simulées</p>
+<p>Résultats agrégés&nbsp;: PASEC2024, calculs de l’atelier&nbsp;; aucune donnée individuelle publiée</p>
 </div>
   </div>
 </footer>

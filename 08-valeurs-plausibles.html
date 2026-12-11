@@ -100,7 +100,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-submit-button-title": "Envoyer",
     "search-label": "Recherche"
   }
-}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script><script type="text/javascript">
+}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script src="_commun/mathjax/tex-svg-full.js" type="text/javascript"></script><script type="text/javascript">
 const typesetMath = (el) => {
   if (window.MathJax) {
     // MathJax Typeset
@@ -460,7 +460,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Les résultats affichés sont calculés par l’atelier sur les micro-données PASEC2024 (Sénégal, fin du primaire). Aucune donnée individuelle n’est publiée&nbsp;: si une sortie montre des lignes d’élèves, elle vient du jeu simulé. Sur le jeu simulé, le même code donne d’autres chiffres&nbsp;; la démarche est la même.</p>
+<p>Les résultats affichés sont calculés par l’atelier sur les micro-données PASEC2024 (Sénégal, fin du primaire). Aucune donnée individuelle n’est publiée&nbsp;: les sorties montrent la structure du fichier, des effectifs et des résultats agrégés, jamais une ligne d’élève. Sur le jeu simulé de l’atelier, le même code donne d’autres chiffres&nbsp;; la démarche est la même.</p>
 </div>
 </div>
 <p>Les analyses de ce chapitre portent sur le Sénégal seul. Là où le jeu simulé compare des pays (argument <code>par = "PAYS"</code>), elles comparent ici les élèves des écoles urbaines et rurales (variable <code>rural</code>, qui vaut 1 pour une école rurale).</p>
@@ -486,30 +486,26 @@ window.Quarto = {
 <section id="pourquoi-pas-un-score-unique-par-élève" class="level2" data-number="8.1"><h2 data-number="8.1" class="anchored" data-anchor-id="pourquoi-pas-un-score-unique-par-élève">
 <span class="header-section-number">8.1</span> Pourquoi pas un score unique par élève&nbsp;?</h2>
 <p>Chaque élève ne passe qu’<strong>un des cahiers tournants</strong> du test, soit une partie des items. Son score est donc mesuré avec une erreur importante. Si l’on donnait à chaque élève son «&nbsp;meilleur score estimé&nbsp;», la distribution des scores serait <strong>trop resserrée</strong>&nbsp;: on sous-estimerait la part des élèves en grande difficulté et celle des très bons élèves, et donc la part au seuil.</p>
-<p>La solution adoptée par le PASEC, comme par PISA, TIMSS et PIRLS&nbsp;: tirer pour chaque élève <strong>plusieurs scores possibles</strong> dans la distribution de son score probable, compte tenu de ses réponses et de ses caractéristiques. Ce sont les <strong>valeurs plausibles</strong> (<em>plausible values</em>, PV). Le PASEC en fournit <strong>cinq</strong> par domaine. Pour ne publier aucune donnée individuelle, les lignes ci-dessous viennent du jeu simulé de l’atelier&nbsp;:</p>
+<p>La solution adoptée par le PASEC, comme par PISA, TIMSS et PIRLS&nbsp;: tirer pour chaque élève <strong>plusieurs scores possibles</strong> dans la distribution de son score probable, compte tenu de ses réponses et de ses caractéristiques. Ce sont les <strong>valeurs plausibles</strong> (<em>plausible values</em>, PV). Le PASEC en fournit <strong>cinq</strong> par domaine. Pour chaque élève, mesurons l’écart entre la plus grande et la plus petite de ses cinq valeurs plausibles en lecture, puis résumons ces écarts par trois quantiles&nbsp;:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">simule</span> <span class="op">&lt;-</span> <span class="fu">haven</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/haven/man/read_dta.html">read_dta</a></span><span class="op">(</span><span class="st">"data/simule/PASEC2024_6A.dta"</span><span class="op">)</span>   <span class="co"># jeu simulé de l'atelier</span></span>
-<span><span class="va">simule</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html">select</a></span><span class="op">(</span><span class="va">ID_ELEVE</span>, <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/tidyselect/man/starts_with.html">starts_with</a></span><span class="op">(</span><span class="st">"LECT_PV"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">utils</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="fl">4</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 4 × 6</span></span>
-<span><span class="co">#&gt;   ID_ELEVE LECT_PV1 LECT_PV2 LECT_PV3 LECT_PV4 LECT_PV5</span></span>
-<span><span class="co">#&gt;      &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1      101     391.     424.     409.     399.     381.</span></span>
-<span><span class="co">#&gt; 2      102     411.     434.     472.     470.     463.</span></span>
-<span><span class="co">#&gt; 3      103     382.     348.     393.     334.     319.</span></span>
-<span><span class="co">#&gt; 4      104     423.     439.     391.     471.     475.</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ecart_pv</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/with.html">with</a></span><span class="op">(</span><span class="va">base</span>, <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">pmax</a></span><span class="op">(</span><span class="va">LECT_PV1</span>, <span class="va">LECT_PV2</span>, <span class="va">LECT_PV3</span>, <span class="va">LECT_PV4</span>, <span class="va">LECT_PV5</span><span class="op">)</span> <span class="op">-</span></span>
+<span>                       <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">pmin</a></span><span class="op">(</span><span class="va">LECT_PV1</span>, <span class="va">LECT_PV2</span>, <span class="va">LECT_PV3</span>, <span class="va">LECT_PV4</span>, <span class="va">LECT_PV5</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/quantile.html">quantile</a></span><span class="op">(</span><span class="va">ecart_pv</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.1</span>, <span class="fl">0.5</span>, <span class="fl">0.9</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; 10% 50% 90% </span></span>
+<span><span class="co">#&gt;  30  53  84</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Les cinq valeurs d’un élève diffèrent parfois de plusieurs dizaines de points&nbsp;: c’est l’incertitude de la mesure individuelle. <strong>Une valeur plausible n’est pas le score de l’élève</strong>&nbsp;: on ne l’utilise jamais pour classer ou évaluer un élève, une école ou un enseignant. Prises ensemble, en revanche, elles donnent des estimations sans biais <strong>pour des populations</strong>.</p>
+<p>Au Sénégal, l’écart entre la plus grande et la plus petite des cinq valeurs plausibles d’un élève est de 53 points en médiane&nbsp;; pour un élève sur dix, il atteint 84 points ou davantage&nbsp;: c’est l’incertitude de la mesure individuelle. <strong>Une valeur plausible n’est pas le score de l’élève</strong>&nbsp;: on ne l’utilise jamais pour classer ou évaluer un élève, une école ou un enseignant. Prises ensemble, en revanche, elles donnent des estimations sans biais <strong>pour des populations</strong>.</p>
 </section><section id="la-règle-analyser-cinq-fois-puis-combiner" class="level2" data-number="8.2"><h2 data-number="8.2" class="anchored" data-anchor-id="la-règle-analyser-cinq-fois-puis-combiner">
 <span class="header-section-number">8.2</span> La règle&nbsp;: analyser cinq fois, puis combiner</h2>
 <ol type="1">
-<li>Faire l’analyse <strong>avec chaque valeur plausible</strong> (avec le plan de sondage complet)&nbsp;: on obtient cinq estimations <span class="math inline">\(\hat\theta_1, \dots, \hat\theta_5\)</span> et leurs variances d’échantillonnage <span class="math inline">\(U_1, \dots, U_5\)</span>.</li>
-<li>L’<strong>estimation finale</strong> est la moyenne des cinq&nbsp;: <span class="math inline">\(\bar\theta = \frac{1}{5} \sum_m \hat\theta_m\)</span>.</li>
+<li>Faire l’analyse <strong>avec chaque valeur plausible</strong> (avec le plan de sondage complet)&nbsp;: on obtient <span class="math inline">\(M = 5\)</span> estimations <span class="math inline">\(\hat\theta_1, \dots, \hat\theta_5\)</span> et leurs variances d’échantillonnage <span class="math inline">\(U_1, \dots, U_5\)</span>.</li>
+<li>L’<strong>estimation finale</strong> est la moyenne des cinq&nbsp;: <span class="math inline">\(\bar\theta = \frac{1}{M}\sum_{m=1}^{M}\hat\theta_m\)</span>.</li>
 <li>La <strong>variance totale</strong> additionne deux sources d’incertitude (règles de Rubin)&nbsp;:</li>
 </ol>
 <p><span class="math display">\[
 V = \underbrace{\bar U}_{\text{échantillonnage}} + \underbrace{\left(1 + \tfrac{1}{M}\right) B}_{\text{mesure}}, \quad
-\bar U = \frac{1}{M}\sum_m U_m, \quad
-B = \frac{1}{M-1}\sum_m (\hat\theta_m - \bar\theta)^2
+\bar U = \frac{1}{M}\sum_{m=1}^{M} U_m, \quad
+B = \frac{1}{M-1}\sum_{m=1}^{M} \left(\hat\theta_m - \bar\theta\right)^2
 \]</span></p>
 <p>avec <span class="math inline">\(M = 5\)</span>. L’erreur-type est <span class="math inline">\(\sqrt{V}\)</span>.</p>
 <section id="le-calcul-pas-à-pas" class="level3" data-number="8.2.1"><h3 data-number="8.2.1" class="anchored" data-anchor-id="le-calcul-pas-à-pas">
@@ -712,7 +708,7 @@ B = \frac{1}{M-1}\sum_m (\hat\theta_m - \bar\theta)^2
 </section><section id="à-retenir" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="à-retenir">À retenir</h2>
 <ul>
 <li>Cinq valeurs plausibles par domaine&nbsp;; aucune n’est «&nbsp;le&nbsp;» score de l’élève.</li>
-<li>Analyser cinq fois avec le plan de sondage, puis combiner&nbsp;: moyenne des estimations, variance <span class="math inline">\(\bar U + (1 + 1/M) B\)</span>.</li>
+<li>Analyser cinq fois avec le plan de sondage, puis combiner&nbsp;: moyenne des estimations, variance <span class="math inline">\(\bar U + \left(1 + \tfrac{1}{M}\right) B\)</span>.</li>
 <li>Jamais une seule PV, jamais la moyenne des PV par élève.</li>
 <li>
 <code>pasec_moyenne()</code>, <code>pasec_seuil()</code>, <code>pasec_niveaux()</code> font tout le calcul.</li>
@@ -1256,7 +1252,7 @@ B = \frac{1}{M-1}\sum_m (\hat\theta_m - \bar\theta)^2
 <p><img src="_commun/logo-cres.svg" class="img-fluid" alt="Logo du CRES"><img src="_commun/logo-gates.png" class="img-fluid" alt="Logo de la Fondation Gates"><img src="_commun/logo-confemen-pasec.png" class="img-fluid" alt="Logo de la CONFEMEN et du PASEC"></p>
 </div>
     <div class="nav-footer-right">
-<p>Résultats agrégés&nbsp;: PASEC2024, calculs de l’atelier&nbsp;; lignes d’élèves simulées</p>
+<p>Résultats agrégés&nbsp;: PASEC2024, calculs de l’atelier&nbsp;; aucune donnée individuelle publiée</p>
 </div>
   </div>
 </footer>

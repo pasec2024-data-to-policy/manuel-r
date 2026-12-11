@@ -427,7 +427,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Les résultats affichés sont calculés par l’atelier sur les micro-données PASEC2024 (Sénégal, fin du primaire). Aucune donnée individuelle n’est publiée&nbsp;: si une sortie montre des lignes d’élèves, elle vient du jeu simulé. Sur le jeu simulé, le même code donne d’autres chiffres&nbsp;; la démarche est la même.</p>
+<p>Les résultats affichés sont calculés par l’atelier sur les micro-données PASEC2024 (Sénégal, fin du primaire). Aucune donnée individuelle n’est publiée&nbsp;: les sorties montrent la structure du fichier, des effectifs et des résultats agrégés, jamais une ligne d’élève. Sur le jeu simulé de l’atelier, le même code donne d’autres chiffres&nbsp;; la démarche est la même.</p>
 </div>
 </div>
 </div>
@@ -706,7 +706,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section><section id="à-retenir" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="à-retenir">À retenir</h2>
 <ul>
 <li>
-<code>ggplot(données, aes()) + geom_*() + labs() + theme()</code>.</li>
+<code>ggplot2::ggplot(données, ggplot2::aes()) + ggplot2::geom_*() + ggplot2::labs() + ggplot2::theme()</code>.</li>
 <li>On dessine des <strong>estimations</strong> (<code>pasec_*()</code>), avec leurs intervalles de confiance.</li>
 <li>Un titre qui énonce le message&nbsp;; une source et une définition sous le graphique.</li>
 <li>Barres pour comparer, points avec intervalle pour un écart, barres empilées pour des niveaux.</li>
@@ -1215,7 +1215,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><img src="_commun/logo-cres.svg" class="img-fluid" alt="Logo du CRES"><img src="_commun/logo-gates.png" class="img-fluid" alt="Logo de la Fondation Gates"><img src="_commun/logo-confemen-pasec.png" class="img-fluid" alt="Logo de la CONFEMEN et du PASEC"></p>
 </div>
     <div class="nav-footer-right">
-<p>Résultats agrégés&nbsp;: PASEC2024, calculs de l’atelier&nbsp;; lignes d’élèves simulées</p>
+<p>Résultats agrégés&nbsp;: PASEC2024, calculs de l’atelier&nbsp;; aucune donnée individuelle publiée</p>
 </div>
   </div>
 </footer>

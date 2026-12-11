@@ -468,30 +468,45 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td><code>pasec_base_analytique(chemin)</code></td>
-<td>Relit la base analytique du TP 1 (<code>data/base_analytique.rds</code>)&nbsp;; si elle manque, exécute d’abord le corrigé du TP 1 (projet des TP)</td>
+<td>Relit la base analytique du TP 1 (<code>data/base_analytique.rds</code>)&nbsp;; si elle manque ou vient d’un autre jeu de données, exécute d’abord le corrigé du TP 1 (projet des TP), et s’arrête avec un message si le corrigé est absent</td>
 <td><code>base &lt;- pasec_base_analytique()</code></td>
 </tr>
 <tr class="odd">
+<td><code>pasec_base_ses(chemin, variables)</code></td>
+<td>Même principe pour la base du TP 3, avec l’indice socio-économique (<code>data/base_analytique_ses.rds</code>)</td>
+<td><code>base &lt;- pasec_base_ses()</code></td>
+</tr>
+<tr class="even">
+<td><code>pasec_donnees_reelles()</code></td>
+<td><code>TRUE</code> si <code>PASEC_DATA_DIR</code> désigne le dossier des micro-données PASEC2024, <code>FALSE</code> si le code tourne sur le jeu simulé</td>
+<td><code>if (pasec_donnees_reelles()) ...</code></td>
+</tr>
+<tr class="odd">
+<td><code>pasec_source_txt(simule, reel)</code></td>
+<td>Mention de source d’un tableau, selon les données utilisées</td>
+<td><code>pasec_source_txt()</code></td>
+</tr>
+<tr class="even">
 <td><code>pasec_lire(quoi)</code></td>
 <td>Lit le fichier&nbsp;: <code>"eleves"</code> (une ligne par élève), <code>"ecoles"</code> ou <code>"enseignants"</code> (une ligne par école)</td>
 <td><code>pasec_lire("eleves")</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>pasec_codes_reserves(x)</code></td>
 <td>Codes réservés d’une variable (6/9, 96/99…), lus dans ses étiquettes</td>
 <td><code>pasec_codes_reserves(eleves$qe6a_02)</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>pasec_recoder_manquants(x, codes, si_vide, filtre)</code></td>
 <td>Codes réservés → <code>NA</code>&nbsp;; déduit la réponse d’une question filtrée</td>
 <td><code>pasec_recoder_manquants(qe6a_34, si_vide = 2, filtre = qe6a_33 == 2)</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>pasec_poids_niveaux(data)</code></td>
 <td>Poids d’école et poids conditionnel de l’élève (modèles multiniveaux), déduits de <code>rwgt0</code> et de l’effectif inscrit</td>
 <td><code>pasec_poids_niveaux(base)</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>pasec_quantile_pondere(x, w, probs)</code></td>
 <td>Quantiles pondérés (voir aussi <code>pasec_quantiles_ses()</code>, méthode PASEC)</td>
 <td><code>pasec_quantile_pondere(SES, rwgt0, c(.2, .4, .6, .8))</code></td>
@@ -582,7 +597,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="odd">
 <td><code>pasec_jk2(data, stat, pv, lies, par)</code></td>
 <td>N’importe quelle statistique pondérée, avec variance JK2 (facteur 1) et règles de Rubin&nbsp;: l’équivalent des macros Stata du PASEC</td>
-<td><code>pasec_jk2(base, \(d, w) c(moyenne = weighted.mean(d$score, w)), pv = PASEC$pv$LECT)</code></td>
+<td><code>pasec_jk2(base, \(d, w) c(moyenne = stats::weighted.mean(d$score, w)), pv = PASEC$pv$LECT)</code></td>
 </tr>
 <tr class="even">
 <td><code>pasec_dispersion(data, domaine, par, probs)</code></td>
@@ -859,7 +874,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td><code>PASEC_SIMULE_REFERENCES</code></td>
-<td>Mêmes indicateurs pour les pays fictifs du jeu simulé («&nbsp;Pays A&nbsp;», «&nbsp;Pays B&nbsp;», «&nbsp;Pays C&nbsp;»)&nbsp;: chiffres d’entraînement, non publiés</td>
+<td>Mêmes indicateurs pour les pays fictifs du jeu simulé («&nbsp;Pays A&nbsp;», «&nbsp;Pays B&nbsp;», «&nbsp;Pays C&nbsp;»)&nbsp;: ils permettent de s’exercer au défi de réplication avant de recevoir les micro-données. Ce ne sont pas des résultats PASEC2024&nbsp;: sur les micro-données, le même code donne d’autres chiffres</td>
 </tr>
 <tr class="even">
 <td><code>pasec_verifier_defi(plan, pays)</code></td>
@@ -1366,7 +1381,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><img src="_commun/logo-cres.svg" class="img-fluid" alt="Logo du CRES"> <img src="_commun/logo-gates.png" class="img-fluid" alt="Logo de la Fondation Gates"> <img src="_commun/logo-confemen-pasec.png" class="img-fluid" alt="Logo de la CONFEMEN et du PASEC"></p>
 </div>
     <div class="nav-footer-right">
-<p>Résultats agrégés&nbsp;: PASEC2024, calculs de l’atelier&nbsp;; lignes d’élèves simulées</p>
+<p>Résultats agrégés&nbsp;: PASEC2024, calculs de l’atelier&nbsp;; aucune donnée individuelle publiée</p>
 </div>
   </div>
 </footer>

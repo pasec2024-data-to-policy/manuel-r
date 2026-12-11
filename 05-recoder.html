@@ -412,7 +412,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   
 
 
-</header><div class="callout callout-style-default callout-tip callout-titled">
+</header><div class="cell" data-layout-align="center">
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Les résultats de ce chapitre
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Les résultats affichés sont calculés par l’atelier sur les micro-données PASEC2024 (16 pays, fin du primaire). Aucune donnée individuelle n’est publiée&nbsp;: les sorties montrent la structure du fichier, des effectifs et des résultats agrégés, jamais une ligne d’élève. Sur le jeu simulé de l’atelier, le même code donne d’autres chiffres&nbsp;; la démarche est la même.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -435,32 +450,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="header-section-number">5.1</span> Pourquoi recoder avant tout calcul&nbsp;?</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">eleves</span><span class="op">$</span><span class="va">qe6a_16</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>               <span class="co"># faux : les 6 et les 9 comptent comme des valeurs</span></span>
-<span><span class="co">#&gt; [1] 3.140556</span></span>
+<span><span class="co">#&gt; [1] 2.947633</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/replace.html">replace</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="va">eleves</span><span class="op">$</span><span class="va">qe6a_16</span><span class="op">)</span>, <span class="va">eleves</span><span class="op">$</span><span class="va">qe6a_16</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">6</span>, <span class="fl">9</span><span class="op">)</span>, <span class="cn">NA</span><span class="op">)</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 2.952244</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; [1] 2.593508</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>L’écart est faible ici parce que la non-réponse est rare, mais avec un code 99 sur l’âge, l’erreur devient énorme. <strong>Recodez d’abord, calculez ensuite.</strong></p>
+<p>Les codes 6 et 9 concernent ici 6,8&nbsp;% des élèves&nbsp;: l’écart n’est pas négligeable, mais avec un code 99 sur l’âge, l’erreur devient énorme. <strong>Recodez d’abord, calculez ensuite.</strong></p>
 </section><section id="codes-réservés-6-et-9" class="level2" data-number="5.2"><h2 data-number="5.2" class="anchored" data-anchor-id="codes-réservés-6-et-9">
 <span class="header-section-number">5.2</span> Codes réservés&nbsp;: 6 et 9</h2>
 <p>La fonction de l’atelier <code>pasec_recoder_manquants()</code> remplace les codes réservés par <code>NA</code>. Elle les lit dans les <strong>étiquettes</strong> de chaque variable&nbsp;: 6 et 9 pour une question à une modalité d’un chiffre, 96 et 99 pour l’âge ou le statut de l’enseignant.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_codes_reserves</span><span class="op">(</span><span class="va">eleves</span><span class="op">$</span><span class="va">qe6a_03</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 6 9</span></span>
+<span><span class="co">#&gt; [1] 9</span></span>
 <span><span class="fu">pasec_codes_reserves</span><span class="op">(</span><span class="va">eleves</span><span class="op">$</span><span class="va">qe6a_02</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 96 99</span></span>
-<span><span class="fu">pasec_codes_reserves</span><span class="op">(</span><span class="va">eleves</span><span class="op">$</span><span class="va">qep_11</span><span class="op">)</span>        <span class="co"># variable numérique : aucun code</span></span>
-<span><span class="co">#&gt; numeric(0)</span></span>
 <span><span class="va">eleves</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span>faim <span class="op">=</span> <span class="fu">pasec_recoder_manquants</span><span class="op">(</span><span class="va">qe6a_16</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/count.html">count</a></span><span class="op">(</span><span class="va">eleves</span>, <span class="va">qe6a_16</span>, <span class="va">faim</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 6 × 3</span></span>
 <span><span class="co">#&gt;   qe6a_16                                faim     n</span></span>
 <span><span class="co">#&gt;   &lt;dbl+lbl&gt;                             &lt;dbl&gt; &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1 1 [Toujours]                              1   262</span></span>
-<span><span class="co">#&gt; 2 2 [Souvent (3 ou 4 fois par semaine)]     2   785</span></span>
-<span><span class="co">#&gt; 3 3 [Parfois (1 à 2 fois par semaine)]      3  1286</span></span>
-<span><span class="co">#&gt; 4 4 [Jamais]                                4  1143</span></span>
-<span><span class="co">#&gt; 5 6 [Réponse invalide]                     NA    24</span></span>
-<span><span class="co">#&gt; 6 9 [Non réponse]                          NA   100</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; 1 1 [Toujours]                              1 21372</span></span>
+<span><span class="co">#&gt; 2 2 [Souvent (3 ou 4 fois par semaine)]     2 12672</span></span>
+<span><span class="co">#&gt; 3 3 [Parfois (1 à 2 fois par semaine)]      3 23719</span></span>
+<span><span class="co">#&gt; 4 4 [Jamais]                                4 22706</span></span>
+<span><span class="co">#&gt; 5 6 [Réponse invalide]                     NA  2370</span></span>
+<span><span class="co">#&gt; 6 9 [Non réponse]                          NA  3513</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -472,7 +485,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Un enseignant peut avoir 6 ou 9 ans d’ancienneté (<code>qep_11</code>), une classe 99 élèves inscrits. La fonction ne touche pas aux variables sans étiquettes. Si le dictionnaire indique un code réservé pour une variable numérique, passez-le explicitement&nbsp;: <code>pasec_recoder_manquants(x, codes = c(96, 99))</code>.</p>
+<p>Un enseignant peut avoir 6 ou 9 ans d’ancienneté dans l’école (<code>qep_11</code>, de 0 à 49 ans d’après le dictionnaire). Seuls 96 et 99 y sont des codes réservés&nbsp;: on les remplace par <code>NA</code>, et l’on garde 6 et 9. La fonction ne lit les codes que dans les étiquettes&nbsp;: pour une variable numérique, passez-les explicitement, ce qui fonctionne que la variable soit étiquetée ou non.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_codes_reserves</span><span class="op">(</span><span class="va">eleves</span><span class="op">$</span><span class="va">qep_11</span><span class="op">)</span>          <span class="co"># codes lus dans les étiquettes</span></span>
+<span><span class="co">#&gt; [1] 96 99</span></span>
+<span><span class="va">eleves</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span>anciennete <span class="op">=</span> <span class="fu">pasec_recoder_manquants</span><span class="op">(</span><span class="va">qep_11</span>, codes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">96</span>, <span class="fl">99</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="va">qep_11</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">6</span>, <span class="fl">9</span>, <span class="fl">96</span>, <span class="fl">99</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/count.html">count</a></span><span class="op">(</span><span class="va">qep_11</span>, <span class="va">anciennete</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 4 × 3</span></span>
+<span><span class="co">#&gt;   qep_11                anciennete     n</span></span>
+<span><span class="co">#&gt;   &lt;dbl+lbl&gt;                  &lt;dbl&gt; &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1  6                             6  4450</span></span>
+<span><span class="co">#&gt; 2  9                             9  2999</span></span>
+<span><span class="co">#&gt; 3 96 [Réponse invalide]         NA    66</span></span>
+<span><span class="co">#&gt; 4 99 [Non réponse]              NA  2977</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Ici, qep_11 porte les étiquettes 96 et 99&nbsp;: la fonction les trouverait seule. Le tableau compte les élèves (chaque enseignant y figure avec tous ses élèves)&nbsp;: 6 et 9 restent des années d’ancienneté, 96 et 99 deviennent manquants.</p>
+<p>Certaines variables numériques sans étiquettes contiennent pourtant 99 ou 999, alors que le dictionnaire ne leur déclare aucun code manquant&nbsp;: par exemple <code>qde_18</code>, nombre d’enseignants de l’école, dont la valeur maximale est 999 dans le fichier PASEC2024. Avant de recoder une variable numérique, regardez toujours sa distribution (<code><a href="https://rdrr.io/r/base/summary.html">summary()</a></code>, <code><a href="https://rdrr.io/pkg/dplyr/man/count.html">dplyr::count()</a></code>) et confrontez les valeurs extrêmes au dictionnaire.</p>
 </div>
 </div>
 </section><section id="questions-filtrées-les-élèves-non-concernés" class="level2" data-number="5.3"><h2 data-number="5.3" class="anchored" data-anchor-id="questions-filtrées-les-élèves-non-concernés">
@@ -486,21 +514,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ol>
 <p>Pour les élèves désignés par <code>filtre</code>, <code>si_vide</code> remplace le code 9 comme la case vide&nbsp;; ailleurs, le 9 reste une non-réponse et devient <code>NA</code>. Même logique pour le contrôle de qualité&nbsp;: sans le filtre, les non-concernés gonfleraient le taux de non-réponse de qe6a_34. <code>pasec_taux_nr(eleves, "qe6a_34", filtres = c(qe6a_34 = "qe6a_33"))</code> les compte à part.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span></span>
 <span>    <span class="co"># qe6a_34 : « Si oui, peux-tu le ramener le soir à la maison ? » (posée si qe6a_33 = 1).</span></span>
 <span>    <span class="co"># Élève sans manuel (qe6a_33 = 2) : on déduit « Non » (2).</span></span>
 <span>    manuel_maison <span class="op">=</span> <span class="fu">pasec_recoder_manquants</span><span class="op">(</span><span class="va">qe6a_34</span>, si_vide <span class="op">=</span> <span class="fl">2</span>, filtre <span class="op">=</span> <span class="va">qe6a_33</span> <span class="op">==</span> <span class="fl">2</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/count.html">count</a></span><span class="op">(</span><span class="va">eleves</span>, <span class="va">qe6a_33</span>, <span class="va">manuel_maison</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 5 × 3</span></span>
+<span><span class="co">#&gt; # A tibble: 6 × 3</span></span>
 <span><span class="co">#&gt;   qe6a_33              manuel_maison     n</span></span>
 <span><span class="co">#&gt;   &lt;dbl+lbl&gt;                    &lt;dbl&gt; &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1 1 [Oui]                          1   887</span></span>
-<span><span class="co">#&gt; 2 1 [Oui]                          2  1138</span></span>
-<span><span class="co">#&gt; 3 2 [Non]                          2  1476</span></span>
-<span><span class="co">#&gt; 4 6 [Réponse invalide]            NA    18</span></span>
-<span><span class="co">#&gt; 5 9 [Non réponse]                 NA    81</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; 1 1 [Oui]                          1 42259</span></span>
+<span><span class="co">#&gt; 2 1 [Oui]                          2 19060</span></span>
+<span><span class="co">#&gt; 3 1 [Oui]                         NA  1325</span></span>
+<span><span class="co">#&gt; 4 2 [Non]                          2 20786</span></span>
+<span><span class="co">#&gt; 5 6 [Réponse invalide]            NA   963</span></span>
+<span><span class="co">#&gt; 6 9 [Non réponse]                 NA  1959</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -518,38 +547,39 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>Pour les variables numériques, vérifiez toujours les valeurs extrêmes&nbsp;:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span>effectif <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="va">qep_23a</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="va">qep_23b</span><span class="op">)</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span>effectif <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="va">qep_23a</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="va">qep_23b</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">eleves</span><span class="op">$</span><span class="va">effectif</span><span class="op">)</span>         <span class="co"># élèves inscrits dans la classe, déclarés par l'enseignant</span></span>
-<span><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. </span></span>
-<span><span class="co">#&gt;   27.00   33.00   37.50   41.63   51.25   66.00</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's </span></span>
+<span><span class="co">#&gt;    0.00   30.00   44.00   65.23   64.00  999.00   10957</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>Ici, 1 801 élèves ont un enseignant qui déclare 99 ou 999 filles ou garçons inscrits&nbsp;: des valeurs à vérifier dans le dictionnaire (code de non-réponse non déclaré, erreur de saisie) avant tout calcul.</p>
 </section><section id="des-étiquettes-aux-facteurs" class="level2" data-number="5.4"><h2 data-number="5.4" class="anchored" data-anchor-id="des-étiquettes-aux-facteurs">
 <span class="header-section-number">5.4</span> Des étiquettes aux facteurs</h2>
 <p>Pour les tableaux et graphiques, on convertit les variables étiquetées en <strong>facteurs</strong>&nbsp;: R affichera les libellés dans l’ordre des codes.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span>sexe <span class="op">=</span> <span class="fu">haven</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/forcats/man/as_factor.html">as_factor</a></span><span class="op">(</span><span class="va">qe6a_03</span>, levels <span class="op">=</span> <span class="st">"labels"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/levels.html">levels</a></span><span class="op">(</span><span class="va">eleves</span><span class="op">$</span><span class="va">sexe</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "Garçon"           "Fille"            "Réponse invalide"</span></span>
-<span><span class="co">#&gt; [4] "Non réponse"</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; [1] "Garçon"      "Fille"       "Non réponse"</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Les modalités «&nbsp;Réponse invalide&nbsp;» et «&nbsp;Non réponse&nbsp;» sont devenues des niveaux du facteur&nbsp;: c’est trompeur. On la retire <strong>avant</strong> la conversion, en passant par <code>pasec_recoder_manquants()</code>&nbsp;:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span></span>
 <span>    sexe <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="fu">pasec_recoder_manquants</span><span class="op">(</span><span class="va">qe6a_03</span><span class="op">)</span>, levels <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">2</span>,</span>
 <span>                  labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Garçon"</span>, <span class="st">"Fille"</span><span class="op">)</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/count.html">count</a></span><span class="op">(</span><span class="va">eleves</span>, <span class="va">sexe</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 2 × 2</span></span>
+<span><span class="co">#&gt; # A tibble: 3 × 2</span></span>
 <span><span class="co">#&gt;   sexe       n</span></span>
 <span><span class="co">#&gt;   &lt;fct&gt;  &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1 Garçon  1796</span></span>
-<span><span class="co">#&gt; 2 Fille   1804</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; 1 Garçon 42484</span></span>
+<span><span class="co">#&gt; 2 Fille  43862</span></span>
+<span><span class="co">#&gt; 3 &lt;NA&gt;       6</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Le package <code>forcats</code> (dans le tidyverse) manipule les facteurs&nbsp;:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span></span>
 <span>    faim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="fu">pasec_recoder_manquants</span><span class="op">(</span><span class="va">qe6a_16</span><span class="op">)</span>, levels <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">4</span>,</span>
 <span>                  labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Toujours"</span>, <span class="st">"Souvent"</span>, <span class="st">"Parfois"</span>, <span class="st">"Jamais"</span><span class="op">)</span><span class="op">)</span>,</span>
@@ -562,18 +592,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span><span class="co">#&gt; # A tibble: 5 × 3</span></span>
 <span><span class="co">#&gt;   faim     faim2                   n</span></span>
 <span><span class="co">#&gt;   &lt;fct&gt;    &lt;fct&gt;               &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1 Toujours Souvent ou toujours   262</span></span>
-<span><span class="co">#&gt; 2 Souvent  Souvent ou toujours   785</span></span>
-<span><span class="co">#&gt; 3 Parfois  Parfois ou jamais    1286</span></span>
-<span><span class="co">#&gt; 4 Jamais   Parfois ou jamais    1143</span></span>
-<span><span class="co">#&gt; 5 &lt;NA&gt;     &lt;NA&gt;                  124</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; 1 Toujours Souvent ou toujours 21372</span></span>
+<span><span class="co">#&gt; 2 Souvent  Souvent ou toujours 12672</span></span>
+<span><span class="co">#&gt; 3 Parfois  Parfois ou jamais   23719</span></span>
+<span><span class="co">#&gt; 4 Jamais   Parfois ou jamais   22706</span></span>
+<span><span class="co">#&gt; 5 &lt;NA&gt;     &lt;NA&gt;                 5883</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>La <strong>modalité de référence</strong> (le premier niveau) compte pour les régressions&nbsp;: les coefficients s’interprètent par rapport à elle (chapitre 9).</p>
 </section><section id="variables-binaires" class="level2" data-number="5.5"><h2 data-number="5.5" class="anchored" data-anchor-id="variables-binaires">
 <span class="header-section-number">5.5</span> Variables binaires</h2>
 <p>Pour estimer une proportion, une variable <strong>0/1</strong> est la plus pratique&nbsp;: sa moyenne pondérée est la proportion.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span></span>
 <span>    fille     <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="va">sexe</span> <span class="op">==</span> <span class="st">"Fille"</span><span class="op">)</span>,</span>
 <span>    preprim   <span class="op">=</span> <span class="fl">2</span> <span class="op">-</span> <span class="fu">pasec_recoder_manquants</span><span class="op">(</span><span class="va">qe6a_06</span><span class="op">)</span>,      <span class="co"># 1 = oui, 2 = non  -&gt;  1 / 0</span></span>
@@ -581,12 +611,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>  <span class="op">)</span></span>
 <span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/count.html">count</a></span><span class="op">(</span><span class="va">eleves</span>, <span class="va">qe6a_06</span>, <span class="va">preprim</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 4 × 3</span></span>
-<span><span class="co">#&gt;   qe6a_06              preprim     n</span></span>
-<span><span class="co">#&gt;   &lt;dbl+lbl&gt;              &lt;dbl&gt; &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1 1 [Oui]                    1  1178</span></span>
-<span><span class="co">#&gt; 2 2 [Non]                    0  2284</span></span>
-<span><span class="co">#&gt; 3 6 [Réponse invalide]      NA    29</span></span>
-<span><span class="co">#&gt; 4 9 [Non réponse]           NA   109</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt;   qe6a_06                 preprim     n</span></span>
+<span><span class="co">#&gt;   &lt;dbl+lbl&gt;                 &lt;dbl&gt; &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1 1 [1. Oui]                    1 40557</span></span>
+<span><span class="co">#&gt; 2 2 [2. Non]                    0 39380</span></span>
+<span><span class="co">#&gt; 3 6 [6. Réponse invalide]      NA   822</span></span>
+<span><span class="co">#&gt; 4 9 [9. Non réponse]           NA  5593</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -600,21 +630,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="callout-body-container callout-body">
 <p>Dans <code>langue_maison</code>, un élève dont la réponse manque (<code>NA</code>) obtient 0, comme s’il ne parlait jamais français. Corrigez avec <code>dplyr::if_else(is.na(x), NA, ...)</code>&nbsp;:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span></span>
 <span>    langue <span class="op">=</span> <span class="fu">pasec_recoder_manquants</span><span class="op">(</span><span class="va">qe6a_20</span><span class="op">)</span>,</span>
 <span>    langue_maison <span class="op">=</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/if_else.html">if_else</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">langue</span><span class="op">)</span>, <span class="cn">NA</span>, <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="va">langue</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/count.html">count</a></span><span class="op">(</span><span class="va">eleves</span>, <span class="va">qe6a_20</span>, <span class="va">langue_maison</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 6 × 3</span></span>
-<span><span class="co">#&gt;   qe6a_20              langue_maison     n</span></span>
-<span><span class="co">#&gt;   &lt;dbl+lbl&gt;                    &lt;dbl&gt; &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1 1 [Toujours]                     1   370</span></span>
-<span><span class="co">#&gt; 2 2 [Souvent]                      1   900</span></span>
-<span><span class="co">#&gt; 3 3 [Parfois]                      0  1213</span></span>
-<span><span class="co">#&gt; 4 4 [Jamais]                       0  1008</span></span>
-<span><span class="co">#&gt; 5 6 [Réponse invalide]            NA    23</span></span>
-<span><span class="co">#&gt; 6 9 [Non réponse]                 NA    86</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; # A tibble: 7 × 3</span></span>
+<span><span class="co">#&gt;   qe6a_20               langue_maison     n</span></span>
+<span><span class="co">#&gt;   &lt;dbl+lbl&gt;                     &lt;dbl&gt; &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1  1 [Toujours]                     1 21517</span></span>
+<span><span class="co">#&gt; 2  2 [Souvent]                      1 20352</span></span>
+<span><span class="co">#&gt; 3  3 [Parfois]                      0 16858</span></span>
+<span><span class="co">#&gt; 4  4 [Jamais]                       0 22967</span></span>
+<span><span class="co">#&gt; 5  6 [Réponse invalide]            NA  1799</span></span>
+<span><span class="co">#&gt; 6  9 [Non réponse]                 NA  2445</span></span>
+<span><span class="co">#&gt; 7 NA                               NA   414</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -622,7 +653,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="header-section-number">5.6</span> Variables en classes</h2>
 <p><code><a href="https://rdrr.io/r/base/cut.html">cut()</a></code> découpe une variable continue en classes. Les niveaux de compétence PASEC en sont un exemple&nbsp;: la fonction <code>pasec_design()</code> les construit pour chaque valeur plausible à partir des bornes de <code>R/config.R</code>.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">PASEC</span><span class="op">$</span><span class="va">niveaux</span><span class="op">$</span><span class="va">LECT</span><span class="op">$</span><span class="va">bornes</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">PASEC</span><span class="op">$</span><span class="va">niveaux</span><span class="op">$</span><span class="va">LECT</span><span class="op">$</span><span class="va">bornes</span></span>
 <span><span class="co">#&gt; [1]   -Inf 365.01 441.69 518.37 595.05    Inf</span></span>
 <span><span class="va">eleves</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span>niveau_pv1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/cut.html">cut</a></span><span class="op">(</span><span class="va">LECT_PV1</span>, <span class="va">PASEC</span><span class="op">$</span><span class="va">niveaux</span><span class="op">$</span><span class="va">LECT</span><span class="op">$</span><span class="va">bornes</span>,</span>
@@ -631,18 +662,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span><span class="co">#&gt; # A tibble: 5 × 2</span></span>
 <span><span class="co">#&gt;   niveau_pv1           n</span></span>
 <span><span class="co">#&gt;   &lt;fct&gt;            &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1 Sous le niveau 1   302</span></span>
-<span><span class="co">#&gt; 2 Niveau 1           636</span></span>
-<span><span class="co">#&gt; 3 Niveau 2          1049</span></span>
-<span><span class="co">#&gt; 4 Niveau 3           921</span></span>
-<span><span class="co">#&gt; 5 Niveau 4           692</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; 1 Sous le niveau 1  6253</span></span>
+<span><span class="co">#&gt; 2 Niveau 1         21193</span></span>
+<span><span class="co">#&gt; 3 Niveau 2         27123</span></span>
+<span><span class="co">#&gt; 4 Niveau 3         19063</span></span>
+<span><span class="co">#&gt; 5 Niveau 4         12720</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><code>right = TRUE</code> suit la convention du manuel d’exploitation PASEC (p.&nbsp;49-50)&nbsp;: la borne inférieure d’un niveau est <strong>exclue</strong>, la borne supérieure <strong>incluse</strong>. Un élève à 518,37 exactement reste au niveau 2&nbsp;; il faut <strong>dépasser</strong> 518,37 pour atteindre le niveau 3 (et le seuil). Avec des valeurs plausibles continues, le cas est rare, mais une convention écrite évite les écarts d’un dixième avec les chiffres officiels.</p>
 </section><section id="un-score-à-partir-de-plusieurs-questions" class="level2" data-number="5.7"><h2 data-number="5.7" class="anchored" data-anchor-id="un-score-à-partir-de-plusieurs-questions">
 <span class="header-section-number">5.7</span> Un score à partir de plusieurs questions</h2>
 <p>Un indice de possessions simple compte les biens déclarés par l’élève. On recode chaque question en 0/1, puis on additionne avec <code><a href="https://rdrr.io/r/base/colSums.html">rowSums()</a></code>.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">biens</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sprintf.html">sprintf</a></span><span class="op">(</span><span class="st">"qe6a_41_%02d"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html">sprintf</a></span><span class="op">(</span><span class="st">"qe6a_42_%02d"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">12</span><span class="op">)</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">biens</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sprintf.html">sprintf</a></span><span class="op">(</span><span class="st">"qe6a_41_%02d"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html">sprintf</a></span><span class="op">(</span><span class="st">"qe6a_42_%02d"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">12</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">eleves</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span></span>
 <span>    <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/across.html">across</a></span><span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/tidyselect/man/all_of.html">all_of</a></span><span class="op">(</span><span class="va">biens</span><span class="op">)</span>, \<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fl">2</span> <span class="op">-</span> <span class="fu">pasec_recoder_manquants</span><span class="op">(</span><span class="va">x</span><span class="op">)</span>, .names <span class="op">=</span> <span class="st">"b_{.col}"</span><span class="op">)</span>,</span>
@@ -651,24 +682,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>  <span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">eleves</span><span class="op">$</span><span class="va">nb_biens</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. </span></span>
-<span><span class="co">#&gt;    0.00    3.00    5.00    5.64    8.00   16.00</span></span>
+<span><span class="co">#&gt;   0.000   2.000   5.000   5.033   7.000  16.000</span></span>
 <span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/count.html">count</a></span><span class="op">(</span><span class="va">eleves</span>, <span class="va">nb_biens_nr</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 6 × 2</span></span>
-<span><span class="co">#&gt;   nb_biens_nr     n</span></span>
-<span><span class="co">#&gt;         &lt;dbl&gt; &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1           0  2203</span></span>
-<span><span class="co">#&gt; 2           1  1086</span></span>
-<span><span class="co">#&gt; 3           2   261</span></span>
-<span><span class="co">#&gt; 4           3    43</span></span>
-<span><span class="co">#&gt; 5           4     6</span></span>
-<span><span class="co">#&gt; 6           5     1</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; # A tibble: 17 × 2</span></span>
+<span><span class="co">#&gt;    nb_biens_nr     n</span></span>
+<span><span class="co">#&gt;          &lt;dbl&gt; &lt;int&gt;</span></span>
+<span><span class="co">#&gt;  1           0 48023</span></span>
+<span><span class="co">#&gt;  2           1  5768</span></span>
+<span><span class="co">#&gt;  3           2 20081</span></span>
+<span><span class="co">#&gt;  4           3  3532</span></span>
+<span><span class="co">#&gt;  5           4  1569</span></span>
+<span><span class="co">#&gt;  6           5  1049</span></span>
+<span><span class="co">#&gt;  7           6   718</span></span>
+<span><span class="co">#&gt;  8           7   530</span></span>
+<span><span class="co">#&gt;  9           8   445</span></span>
+<span><span class="co">#&gt; 10           9   462</span></span>
+<span><span class="co">#&gt; 11          10   448</span></span>
+<span><span class="co">#&gt; 12          11   549</span></span>
+<span><span class="co">#&gt; 13          12   613</span></span>
+<span><span class="co">#&gt; 14          13   390</span></span>
+<span><span class="co">#&gt; 15          14   711</span></span>
+<span><span class="co">#&gt; 16          15   224</span></span>
+<span><span class="co">#&gt; 17          16  1240</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Avec <code>na.rm = TRUE</code>, un élève qui n’a pas répondu à plusieurs questions obtient un score artificiellement bas. Une règle courante&nbsp;: calculer l’indice seulement si au moins 80&nbsp;% des questions ont une réponse. Le TP 3 construit un indice plus robuste, par analyse en composantes principales, et le compare à l’indice socio-économique <strong>officiel</strong> du fichier, <code>SES</code>&nbsp;: dans une note, c’est l’indice officiel qu’il faut privilégier, pour la comparabilité avec le rapport PASEC2024.</p>
 </section><section id="garder-la-trace-des-recodages" class="level2" data-number="5.8"><h2 data-number="5.8" class="anchored" data-anchor-id="garder-la-trace-des-recodages">
 <span class="header-section-number">5.8</span> Garder la trace des recodages</h2>
 <p>Chaque recodage est une décision. Ajoutez des étiquettes à vos nouvelles variables et tenez un tableau des recodages pour l’annexe technique&nbsp;:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">labelled</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/labelled/man/var_label.html">var_label</a></span><span class="op">(</span><span class="va">eleves</span><span class="op">$</span><span class="va">fille</span><span class="op">)</span>    <span class="op">&lt;-</span> <span class="st">"Élève fille (1) ou garçon (0), d'après qe6a_03"</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">labelled</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/labelled/man/var_label.html">var_label</a></span><span class="op">(</span><span class="va">eleves</span><span class="op">$</span><span class="va">fille</span><span class="op">)</span>    <span class="op">&lt;-</span> <span class="st">"Élève fille (1) ou garçon (0), d'après qe6a_03"</span></span>
 <span><span class="fu">labelled</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/labelled/man/var_label.html">var_label</a></span><span class="op">(</span><span class="va">eleves</span><span class="op">$</span><span class="va">nb_biens</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="st">"Nombre de biens possédés (0 à 16), d'après qe6a_41 et qe6a_42"</span></span>
 <span><span class="fu">labelled</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/labelled/man/var_label.html">var_label</a></span><span class="op">(</span><span class="va">eleves</span><span class="op">$</span><span class="va">fille</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "Élève fille (1) ou garçon (0), d'après qe6a_03"</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
@@ -718,7 +760,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Exercice 5.1 (Essentiel).</strong> Recodez qe6a_14 («&nbsp;Manges-tu à la maison avant d’aller à l’école&nbsp;?&nbsp;», de 1 = Toujours à 4 = Jamais) en une variable <code>petit_dej</code> qui vaut 1 si l’élève mange toujours ou souvent, 0 sinon, <code>NA</code> en cas de réponse invalide ou de non-réponse. Vérifiez par un tri croisé avec la variable d’origine.</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -727,22 +769,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span>m <span class="op">=</span> <span class="fu">pasec_recoder_manquants</span><span class="op">(</span><span class="va">qe6a_14</span><span class="op">)</span>,</span>
 <span>         petit_dej <span class="op">=</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/if_else.html">if_else</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">m</span><span class="op">)</span>, <span class="cn">NA</span>, <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="va">m</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/count.html">count</a></span><span class="op">(</span><span class="va">eleves</span>, <span class="va">qe6a_14</span>, <span class="va">petit_dej</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 6 × 3</span></span>
 <span><span class="co">#&gt;   qe6a_14                               petit_dej     n</span></span>
 <span><span class="co">#&gt;   &lt;dbl+lbl&gt;                                 &lt;dbl&gt; &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1 1 [Toujours]                                  1  1398</span></span>
-<span><span class="co">#&gt; 2 2 [Souvent (3 ou 4 fois par semaine)]         1   956</span></span>
-<span><span class="co">#&gt; 3 3 [Parfois (1 à 2 fois par semaine)]          0   792</span></span>
-<span><span class="co">#&gt; 4 4 [Jamais]                                    0   345</span></span>
-<span><span class="co">#&gt; 5 6 [Réponse invalide]                         NA    20</span></span>
-<span><span class="co">#&gt; 6 9 [Non réponse]                              NA    89</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; 1 1 [Toujours]                                  1 43218</span></span>
+<span><span class="co">#&gt; 2 2 [Souvent (3 ou 4 fois par semaine)]         1 10764</span></span>
+<span><span class="co">#&gt; 3 3 [Parfois (1 à 2 fois par semaine)]          0 10901</span></span>
+<span><span class="co">#&gt; 4 4 [Jamais]                                    0 13634</span></span>
+<span><span class="co">#&gt; 5 6 [Réponse invalide]                         NA  4641</span></span>
+<span><span class="co">#&gt; 6 9 [Non réponse]                              NA  3194</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Le tri croisé est le contrôle indispensable de tout recodage&nbsp;: chaque code d’origine doit donner la valeur attendue.</p>
 </div>
@@ -752,7 +794,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Exercice 5.2 (Essentiel).</strong> Créez un facteur <code>statut_ecole</code> à partir de qde_10 (statut de l’école, déclaré par le directeur), avec les modalités «&nbsp;Publique&nbsp;», «&nbsp;Privée&nbsp;», «&nbsp;Communautaire&nbsp;», et «&nbsp;Publique&nbsp;» en référence. Comptez les <strong>écoles</strong> (et non les élèves) par statut.</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -761,19 +803,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span>statut_ecole <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="fu">pasec_recoder_manquants</span><span class="op">(</span><span class="va">qde_10</span><span class="op">)</span>, levels <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span>,</span>
 <span>                               labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Publique"</span>, <span class="st">"Privée"</span>, <span class="st">"Communautaire"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/distinct.html">distinct</a></span><span class="op">(</span><span class="va">ID_PAYS</span>, <span class="va">ID_ECOLE</span>, .keep_all <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/count.html">count</a></span><span class="op">(</span><span class="va">qde_10</span>, <span class="va">statut_ecole</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 3 × 3</span></span>
 <span><span class="co">#&gt;   qde_10                                    statut_ecole      n</span></span>
 <span><span class="co">#&gt;   &lt;dbl+lbl&gt;                                 &lt;fct&gt;         &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1 1 [Publique]                              Publique        135</span></span>
-<span><span class="co">#&gt; 2 2 [Privée (partenariat public-privé/ONG)] Privée           34</span></span>
-<span><span class="co">#&gt; 3 3 [Communautaire]                         Communautaire    11</span></span>
+<span><span class="co">#&gt; 1 1 [Publique]                              Publique       2592</span></span>
+<span><span class="co">#&gt; 2 2 [Privée (partenariat public-privé/ONG)] Privée          895</span></span>
+<span><span class="co">#&gt; 3 3 [Communautaire]                         Communautaire   125</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/levels.html">levels</a></span><span class="op">(</span><span class="va">eleves</span><span class="op">$</span><span class="va">statut_ecole</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span></span>
 <span><span class="co">#&gt; [1] "Publique"</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -784,7 +826,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Exercice 5.3 (Avancé).</strong> Recalculez <code>nb_biens</code> en le laissant manquant pour les élèves qui ont répondu à moins de 80&nbsp;% des 16 questions. Combien d’élèves sont concernés&nbsp;?</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -793,13 +835,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span>nb_biens_80 <span class="op">=</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/if_else.html">if_else</a></span><span class="op">(</span><span class="va">nb_biens_nr</span> <span class="op">/</span> <span class="fl">16</span> <span class="op">&gt;</span> <span class="fl">0.2</span>, <span class="cn">NA</span>, <span class="va">nb_biens</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">eleves</span><span class="op">$</span><span class="va">nb_biens_80</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 7</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; [1] 8948</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Plus de 20&nbsp;% de non-réponses correspond à au moins 4 questions manquantes sur 16.</p>
 </div>
@@ -1226,7 +1268,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><img src="_commun/logo-cres.svg" class="img-fluid" alt="Logo du CRES"><img src="_commun/logo-gates.png" class="img-fluid" alt="Logo de la Fondation Gates"><img src="_commun/logo-confemen-pasec.png" class="img-fluid" alt="Logo de la CONFEMEN et du PASEC"></p>
 </div>
     <div class="nav-footer-right">
-<p>Résultats agrégés&nbsp;: PASEC2024, calculs de l’atelier&nbsp;; lignes d’élèves simulées</p>
+<p>Résultats agrégés&nbsp;: PASEC2024, calculs de l’atelier&nbsp;; aucune donnée individuelle publiée</p>
 </div>
   </div>
 </footer>

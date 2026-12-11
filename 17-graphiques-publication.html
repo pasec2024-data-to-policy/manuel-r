@@ -425,7 +425,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Les résultats affichés sont calculés par l’atelier sur les micro-données PASEC2024 (16 pays, fin du primaire). Aucune donnée individuelle n’est publiée&nbsp;: si une sortie montre des lignes d’élèves, elle vient du jeu simulé. Sur le jeu simulé, le même code donne d’autres chiffres&nbsp;; la démarche est la même.</p>
+<p>Les résultats affichés sont calculés par l’atelier sur les micro-données PASEC2024 (16 pays, fin du primaire). Aucune donnée individuelle n’est publiée&nbsp;: les sorties montrent la structure du fichier, des effectifs et des résultats agrégés, jamais une ligne d’élève. Sur le jeu simulé de l’atelier, le même code donne d’autres chiffres&nbsp;; la démarche est la même.</p>
 </div>
 </div>
 </div>
@@ -508,7 +508,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span><span class="co">#&gt; Source : PASEC2024 (CONFEMEN), fin de primaire. Calculs de l'auteur.</span></span>
 <span><span class="co">#&gt; Traits : intervalles de confiance à 95 % (5 valeurs plausibles, poids de réplication).</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><code>pasec_source_graph()</code> donne la mention du jeu simulé, <code>pasec_source_graph(simule = FALSE)</code> celle des vraies données. Dans ce manuel, <code>REEL</code> vaut <code>TRUE</code> quand les résultats sont calculés sur les vraies données&nbsp;: <code>simule = !REEL</code> choisit la bonne mention. Dans vos scripts sur les vraies données, écrivez simplement <code>simule = FALSE</code>.</p>
+<p>Par défaut, <code>pasec_source_graph()</code> donne la mention des données utilisées&nbsp;: celle des micro-données PASEC2024 si <code>PASEC_DATA_DIR</code> désigne leur dossier, sinon celle du jeu simulé. L’argument <code>simule</code> force l’une ou l’autre&nbsp;: dans ce manuel, <code>REEL</code> vaut <code>TRUE</code> quand les résultats sont calculés sur les vraies données, et <code>simule = !REEL</code> choisit la bonne mention.</p>
 <p><code>pasec_theme_graph()</code> est un thème <code>ggplot2</code>&nbsp;:</p>
 <ul>
 <li>titre en gras, aligné à gauche sur toute la largeur&nbsp;;</li>
@@ -587,7 +587,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>
 <code><a href="https://rdrr.io/pkg/ggplot2/man/annotate.html">ggplot2::annotate()</a></code> vient <strong>après</strong> <code><a href="https://rdrr.io/pkg/ggplot2/man/geom_point.html">ggplot2::geom_point()</a></code>. Placée avant, sa position verticale numérique entre en conflit avec l’axe des pays, qui est discret.</li>
 <li>
-<code>scale_y_discrete(expand = …)</code> laisse de la place en haut pour l’étiquette de la moyenne.</li>
+<code>ggplot2::scale_y_discrete(expand = …)</code> laisse de la place en haut pour l’étiquette de la moyenne.</li>
 <li>
 <code>ggplot2::coord_cartesian(clip = "off")</code> laisse déborder les étiquettes du cadre au lieu de les couper.</li>
 <li>
@@ -1393,7 +1393,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><img src="_commun/logo-cres.svg" class="img-fluid" alt="Logo du CRES"><img src="_commun/logo-gates.png" class="img-fluid" alt="Logo de la Fondation Gates"><img src="_commun/logo-confemen-pasec.png" class="img-fluid" alt="Logo de la CONFEMEN et du PASEC"></p>
 </div>
     <div class="nav-footer-right">
-<p>Résultats agrégés&nbsp;: PASEC2024, calculs de l’atelier&nbsp;; lignes d’élèves simulées</p>
+<p>Résultats agrégés&nbsp;: PASEC2024, calculs de l’atelier&nbsp;; aucune donnée individuelle publiée</p>
 </div>
   </div>
 </footer>

@@ -410,7 +410,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   
 
 
-</header><div class="callout callout-style-default callout-tip callout-titled">
+</header><div class="cell" data-layout-align="center">
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Les résultats de ce chapitre
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Les résultats affichés sont calculés par l’atelier sur les micro-données PASEC2024 (16 pays, fin du primaire). Aucune donnée individuelle n’est publiée&nbsp;: les sorties montrent la structure du fichier, des effectifs et des résultats agrégés, jamais une ligne d’élève. Sur le jeu simulé de l’atelier, le même code donne d’autres chiffres&nbsp;; la démarche est la même.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -480,41 +495,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="dplyrselect-choisir-des-colonnes" class="level2" data-number="4.1"><h2 data-number="4.1" class="anchored" data-anchor-id="dplyrselect-choisir-des-colonnes">
 <span class="header-section-number">4.1</span> <code>dplyr::select()</code>&nbsp;: choisir des colonnes</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html">select</a></span><span class="op">(</span><span class="va">PAYS</span>, <span class="va">ID_ELEVE</span>, <span class="va">qe6a_03</span>, <span class="va">LECT_PV1</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">utils</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="fl">3</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 4</span></span>
-<span><span class="co">#&gt;   PAYS   ID_ELEVE qe6a_03    LECT_PV1</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;     &lt;dbl&gt; &lt;dbl+lbl&gt;     &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Pays A      101 1 [Garçon]     391.</span></span>
-<span><span class="co">#&gt; 2 Pays A      102 2 [Fille]      411.</span></span>
-<span><span class="co">#&gt; 3 Pays A      103 1 [Garçon]     382.</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html">select</a></span><span class="op">(</span><span class="va">PAYS</span>, <span class="va">ID_ELEVE</span>, <span class="va">qe6a_03</span>, <span class="va">LECT_PV1</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/dim.html">dim</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 86352     4</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>La table garde tous les élèves, avec quatre colonnes. Pour ne publier aucune donnée individuelle, ce manuel affiche les dimensions ou les noms des colonnes retenues&nbsp;; sur votre ordinateur, <code><a href="https://rdrr.io/r/utils/View.html">View()</a></code> montre le résultat lui-même.</p>
 <p>Des <strong>sélecteurs</strong> évitent de taper chaque nom&nbsp;:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html">select</a></span><span class="op">(</span><span class="va">ID_ELEVE</span>, <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/tidyselect/man/starts_with.html">starts_with</a></span><span class="op">(</span><span class="st">"LECT_PV"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">utils</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="fl">3</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 6</span></span>
-<span><span class="co">#&gt;   ID_ELEVE LECT_PV1 LECT_PV2 LECT_PV3 LECT_PV4 LECT_PV5</span></span>
-<span><span class="co">#&gt;      &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1      101     391.     424.     409.     399.     381.</span></span>
-<span><span class="co">#&gt; 2      102     411.     434.     472.     470.     463.</span></span>
-<span><span class="co">#&gt; 3      103     382.     348.     393.     334.     319.</span></span>
-<span><span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html">select</a></span><span class="op">(</span><span class="va">ID_ELEVE</span>, <span class="va">qe6a_41_01</span><span class="op">:</span><span class="va">qe6a_41_04</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">utils</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="fl">3</span><span class="op">)</span>   <span class="co"># une plage de colonnes</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 5</span></span>
-<span><span class="co">#&gt;   ID_ELEVE qe6a_41_01 qe6a_41_02 qe6a_41_03 qe6a_41_04</span></span>
-<span><span class="co">#&gt;      &lt;dbl&gt; &lt;dbl+lbl&gt;  &lt;dbl+lbl&gt;  &lt;dbl+lbl&gt;  &lt;dbl+lbl&gt; </span></span>
-<span><span class="co">#&gt; 1      101 2 [Non]    2 [Non]    2 [Non]    2 [Non]   </span></span>
-<span><span class="co">#&gt; 2      102 1 [Oui]    2 [Non]    2 [Non]    1 [Oui]   </span></span>
-<span><span class="co">#&gt; 3      103 2 [Non]    2 [Non]    2 [Non]    2 [Non]</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html">select</a></span><span class="op">(</span><span class="va">ID_ELEVE</span>, <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/tidyselect/man/starts_with.html">starts_with</a></span><span class="op">(</span><span class="st">"LECT_PV"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "ID_ELEVE" "LECT_PV1" "LECT_PV2" "LECT_PV3" "LECT_PV4" "LECT_PV5"</span></span>
+<span><span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html">select</a></span><span class="op">(</span><span class="va">ID_ELEVE</span>, <span class="va">qe6a_41_01</span><span class="op">:</span><span class="va">qe6a_41_04</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="op">)</span>   <span class="co"># une plage de colonnes</span></span>
+<span><span class="co">#&gt; [1] "ID_ELEVE"   "qe6a_41_01" "qe6a_41_02" "qe6a_41_03" "qe6a_41_04"</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><code>dplyr::select(-rwgt1)</code> retire une colonne&nbsp;; <code>dplyr::select(-dplyr::starts_with("rwgt"))</code> retire les 100 poids de réplication pour alléger l’affichage. Mais <strong>ne supprimez jamais les poids de la base d’analyse</strong>&nbsp;: ils sont indispensables aux erreurs-types.</p>
 </section><section id="dplyrfilter-choisir-des-lignes" class="level2" data-number="4.2"><h2 data-number="4.2" class="anchored" data-anchor-id="dplyrfilter-choisir-des-lignes">
 <span class="header-section-number">4.2</span> <code>dplyr::filter()</code>&nbsp;: choisir des lignes</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="va">PAYS</span> <span class="op">==</span> <span class="st">"Pays A"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 1200</span></span>
-<span><span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="va">PAYS</span> <span class="op">==</span> <span class="st">"Pays A"</span>, <span class="va">qe6a_03</span> <span class="op">==</span> <span class="fl">2</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="op">)</span>           <span class="co"># ET : virgule</span></span>
-<span><span class="co">#&gt; [1] 600</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="va">PAYS</span> <span class="op">==</span> <span class="st">"SENEGAL"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 4805</span></span>
+<span><span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="va">PAYS</span> <span class="op">==</span> <span class="st">"SENEGAL"</span>, <span class="va">qe6a_03</span> <span class="op">==</span> <span class="fl">2</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="op">)</span>          <span class="co"># ET : virgule</span></span>
+<span><span class="co">#&gt; [1] 2716</span></span>
 <span><span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="va">qe6a_16</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="op">)</span>              <span class="co"># Toujours ou Souvent faim</span></span>
-<span><span class="co">#&gt; [1] 1047</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; [1] 34044</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <table class="caption-top table">
 <thead><tr class="header">
@@ -582,19 +583,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves2</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span></span>
 <span>    fille       <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="va">qe6a_03</span> <span class="op">==</span> <span class="fl">2</span><span class="op">)</span>,         <span class="co"># 1 si fille, 0 sinon</span></span>
-<span>    age_num     <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="fu">haven</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/haven/man/zap_labels.html">zap_labels</a></span><span class="op">(</span><span class="va">qe6a_02</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>    age_num     <span class="op">=</span> <span class="fu">pasec_recoder_manquants</span><span class="op">(</span><span class="va">qe6a_02</span>, codes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">96</span>, <span class="fl">99</span><span class="op">)</span><span class="op">)</span>,  <span class="co"># âge ; 96, 99 -&gt; NA (chapitre 5)</span></span>
 <span>    surage      <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="va">age_num</span> <span class="op">&gt;=</span> <span class="fl">13</span><span class="op">)</span>,        <span class="co"># 13 ans ou plus (seuil illustratif, à adapter à l'âge officiel du pays)</span></span>
 <span>    lect_moy_pv <span class="op">=</span> <span class="op">(</span><span class="va">LECT_PV1</span> <span class="op">+</span> <span class="va">LECT_PV2</span> <span class="op">+</span> <span class="va">LECT_PV3</span> <span class="op">+</span> <span class="va">LECT_PV4</span> <span class="op">+</span> <span class="va">LECT_PV5</span><span class="op">)</span> <span class="op">/</span> <span class="fl">5</span></span>
 <span>  <span class="op">)</span></span>
-<span><span class="va">eleves2</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html">select</a></span><span class="op">(</span><span class="va">ID_ELEVE</span>, <span class="va">qe6a_03</span>, <span class="va">fille</span>, <span class="va">age_num</span>, <span class="va">surage</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">utils</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="fl">4</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 4 × 5</span></span>
-<span><span class="co">#&gt;   ID_ELEVE qe6a_03    fille age_num surage</span></span>
-<span><span class="co">#&gt;      &lt;dbl&gt; &lt;dbl+lbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1      101 1 [Garçon]     0      12      0</span></span>
-<span><span class="co">#&gt; 2      102 2 [Fille]      1      13      1</span></span>
-<span><span class="co">#&gt; 3      103 1 [Garçon]     0      13      1</span></span>
-<span><span class="co">#&gt; 4      104 2 [Fille]      1      11      0</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="va">eleves2</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/count.html">count</a></span><span class="op">(</span><span class="va">qe6a_03</span>, <span class="va">fille</span><span class="op">)</span>          <span class="co"># chaque code donne-t-il la valeur attendue ?</span></span>
+<span><span class="co">#&gt; # A tibble: 3 × 3</span></span>
+<span><span class="co">#&gt;   qe6a_03         fille     n</span></span>
+<span><span class="co">#&gt;   &lt;dbl+lbl&gt;       &lt;dbl&gt; &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1 1 [Garçon]          0 42484</span></span>
+<span><span class="co">#&gt; 2 2 [Fille]           1 43862</span></span>
+<span><span class="co">#&gt; 3 9 [Non réponse]     0     6</span></span>
+<span><span class="va">eleves2</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/group_by.html">group_by</a></span><span class="op">(</span><span class="va">surage</span><span class="op">)</span> <span class="op">|&gt;</span>                       <span class="co"># dplyr::summarise() : voir plus bas</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/summarise.html">summarise</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/context.html">n</a></span><span class="op">(</span><span class="op">)</span>, age_min <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">min</a></span><span class="op">(</span><span class="va">age_num</span><span class="op">)</span>, age_max <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">age_num</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 3 × 4</span></span>
+<span><span class="co">#&gt;   surage     n age_min age_max</span></span>
+<span><span class="co">#&gt;    &lt;dbl&gt; &lt;int&gt;   &lt;dbl&gt;   &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1      0 42440       8      12</span></span>
+<span><span class="co">#&gt; 2      1 42150      13      29</span></span>
+<span><span class="co">#&gt; 3     NA  1762      NA      NA</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>Pour <strong>vérifier</strong> une variable créée, on la croise avec la variable d’origine&nbsp;: chaque code doit donner la valeur attendue. Ici, les codes 6 et 9 de qe6a_03 (réponse invalide, non-réponse) donnent fille = 0, comme les garçons&nbsp;: le chapitre 5 les rend manquants. Les élèves sans âge valide (code 96 ou 99) ont <code>surage</code> manquant.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -623,22 +633,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span><span class="co">#&gt; # A tibble: 3 × 2</span></span>
 <span><span class="co">#&gt;   faim                    n</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;               &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1 Parfois ou jamais    2429</span></span>
-<span><span class="co">#&gt; 2 Souvent ou toujours  1047</span></span>
-<span><span class="co">#&gt; 3 &lt;NA&gt;                  124</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; 1 Parfois ou jamais   46425</span></span>
+<span><span class="co">#&gt; 2 Souvent ou toujours 34044</span></span>
+<span><span class="co">#&gt; 3 &lt;NA&gt;                 5883</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><code><a href="https://rdrr.io/pkg/dplyr/man/case-and-replace-when.html">dplyr::case_when()</a></code> teste les conditions <strong>dans l’ordre</strong> et s’arrête à la première vraie. <code>.default</code> donne la valeur des autres cas.</p>
 </section><section id="dplyrarrange-trier" class="level2" data-number="4.4"><h2 data-number="4.4" class="anchored" data-anchor-id="dplyrarrange-trier">
 <span class="header-section-number">4.4</span> <code>dplyr::arrange()</code>&nbsp;: trier</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html">select</a></span><span class="op">(</span><span class="va">ID_ELEVE</span>, <span class="va">LECT_PV1</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/arrange.html">arrange</a></span><span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/desc.html">desc</a></span><span class="op">(</span><span class="va">LECT_PV1</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">utils</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="fl">3</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 2</span></span>
-<span><span class="co">#&gt;   ID_ELEVE LECT_PV1</span></span>
-<span><span class="co">#&gt;      &lt;dbl&gt;    &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1     1818     849.</span></span>
-<span><span class="co">#&gt; 2      320     835.</span></span>
-<span><span class="co">#&gt; 3     1518     830.</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/count.html">count</a></span><span class="op">(</span>faim <span class="op">=</span> <span class="fu">haven</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/forcats/man/as_factor.html">as_factor</a></span><span class="op">(</span><span class="va">qe6a_16</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/arrange.html">arrange</a></span><span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/desc.html">desc</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span><span class="op">)</span>   <span class="co"># de la réponse la plus fréquente à la plus rare</span></span>
+<span><span class="co">#&gt; # A tibble: 6 × 2</span></span>
+<span><span class="co">#&gt;   faim                                  n</span></span>
+<span><span class="co">#&gt;   &lt;fct&gt;                             &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1 Parfois (1 à 2 fois par semaine)  23719</span></span>
+<span><span class="co">#&gt; 2 Jamais                            22706</span></span>
+<span><span class="co">#&gt; 3 Toujours                          21372</span></span>
+<span><span class="co">#&gt; 4 Souvent (3 ou 4 fois par semaine) 12672</span></span>
+<span><span class="co">#&gt; 5 Non réponse                        3513</span></span>
+<span><span class="co">#&gt; 6 Réponse invalide                   2370</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>Sans <code><a href="https://rdrr.io/pkg/dplyr/man/desc.html">dplyr::desc()</a></code>, le tri est croissant&nbsp;; sur une table par pays, <code>dplyr::arrange(PAYS)</code> trie par ordre alphabétique. On trie des tables agrégées (pays, groupes, écoles), jamais des élèves selon une valeur plausible&nbsp;: une valeur plausible n’est pas le score d’un élève (chapitre 8).</p>
 </section><section id="dplyrsummarise-et-dplyrgroup_by-résumer-par-groupe" class="level2" data-number="4.5"><h2 data-number="4.5" class="anchored" data-anchor-id="dplyrsummarise-et-dplyrgroup_by-résumer-par-groupe">
 <span class="header-section-number">4.5</span> <code>dplyr::summarise()</code> et <code>dplyr::group_by()</code>&nbsp;: résumer par groupe</h2>
 <div class="cell" data-layout-align="center">
@@ -649,12 +663,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>    age_moyen  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">age_num</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
 <span>    part_filles <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">fille</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 4</span></span>
-<span><span class="co">#&gt;   PAYS       n age_moyen part_filles</span></span>
-<span><span class="co">#&gt;   &lt;fct&gt;  &lt;int&gt;     &lt;dbl&gt;       &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Pays A  1200      12.1       0.5  </span></span>
-<span><span class="co">#&gt; 2 Pays B  1200      12.1       0.513</span></span>
-<span><span class="co">#&gt; 3 Pays C  1200      12.0       0.49</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; # A tibble: 16 × 4</span></span>
+<span><span class="co">#&gt;    PAYS              n age_moyen part_filles</span></span>
+<span><span class="co">#&gt;    &lt;fct&gt;         &lt;int&gt;     &lt;dbl&gt;       &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt;  1 BURUNDI        5798      14.1       0.585</span></span>
+<span><span class="co">#&gt;  2 BENIN          5301      12.3       0.487</span></span>
+<span><span class="co">#&gt;  3 CÔTE D'IVOIRE  4607      12.3       0.507</span></span>
+<span><span class="co">#&gt;  4 CAMEROUN       6807      12.0       0.504</span></span>
+<span><span class="co">#&gt;  5 CONGO          4494      12.3       0.524</span></span>
+<span><span class="co">#&gt;  6 DJIBOUTI       2756      11.3       0.450</span></span>
+<span><span class="co">#&gt;  7 GABON          4501      11.9       0.514</span></span>
+<span><span class="co">#&gt;  8 GUINÉE BISSAU  4469      15.4       0.479</span></span>
+<span><span class="co">#&gt;  9 GUINEE         5673      13.8       0.480</span></span>
+<span><span class="co">#&gt; 10 MADAGASCAR     5902      12.4       0.535</span></span>
+<span><span class="co">#&gt; 11 MALI           5614      13.0       0.505</span></span>
+<span><span class="co">#&gt; 12 NIGÉRIA        7941      12.1       0.533</span></span>
+<span><span class="co">#&gt; 13 SENEGAL        4805      12.6       0.565</span></span>
+<span><span class="co">#&gt; 14 SAO TOME       4265      12.4       0.510</span></span>
+<span><span class="co">#&gt; 15 TCHAD          8623      13.6       0.451</span></span>
+<span><span class="co">#&gt; 16 TOGO           4796      11.9       0.489</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><code><a href="https://rdrr.io/pkg/dplyr/man/group_by.html">dplyr::group_by()</a></code> ne change pas la table en apparence&nbsp;: il indique que les opérations suivantes se font groupe par groupe. Après <code><a href="https://rdrr.io/pkg/dplyr/man/summarise.html">dplyr::summarise()</a></code>, le dernier niveau de groupement est retiré&nbsp;; pensez à <code><a href="https://rdrr.io/pkg/dplyr/man/group_by.html">dplyr::ungroup()</a></code> si vous continuez à travailler sur la table.</p>
 <p><code><a href="https://rdrr.io/pkg/dplyr/man/count.html">dplyr::count()</a></code> est un raccourci de <code><a href="https://rdrr.io/pkg/dplyr/man/group_by.html">dplyr::group_by()</a></code> + <code>dplyr::summarise(n = dplyr::n())</code>.</p>
@@ -681,12 +708,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/summarise.html">summarise</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/context.html">n</a></span><span class="op">(</span><span class="op">)</span>, n_faim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">faim</span> <span class="op">==</span> <span class="st">"Souvent ou toujours"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span>part_faim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fl">100</span> <span class="op">*</span> <span class="va">n_faim</span> <span class="op">/</span> <span class="va">n</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/arrange.html">arrange</a></span><span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/desc.html">desc</a></span><span class="op">(</span><span class="va">part_faim</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 4</span></span>
-<span><span class="co">#&gt;   PAYS       n n_faim part_faim</span></span>
-<span><span class="co">#&gt;   &lt;fct&gt;  &lt;int&gt;  &lt;int&gt;     &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Pays C  1158    352      30.4</span></span>
-<span><span class="co">#&gt; 2 Pays B  1160    349      30.1</span></span>
-<span><span class="co">#&gt; 3 Pays A  1158    346      29.9</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; # A tibble: 16 × 4</span></span>
+<span><span class="co">#&gt;    PAYS              n n_faim part_faim</span></span>
+<span><span class="co">#&gt;    &lt;fct&gt;         &lt;int&gt;  &lt;int&gt;     &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt;  1 BURUNDI        5692   3150      55.3</span></span>
+<span><span class="co">#&gt;  2 TCHAD          7593   4047      53.3</span></span>
+<span><span class="co">#&gt;  3 GABON          4400   2314      52.6</span></span>
+<span><span class="co">#&gt;  4 CÔTE D'IVOIRE  4397   2249      51.1</span></span>
+<span><span class="co">#&gt;  5 GUINÉE BISSAU  3914   1968      50.3</span></span>
+<span><span class="co">#&gt;  6 CONGO          3948   1810      45.8</span></span>
+<span><span class="co">#&gt;  7 SAO TOME       3997   1812      45.3</span></span>
+<span><span class="co">#&gt;  8 CAMEROUN       6338   2781      43.9</span></span>
+<span><span class="co">#&gt;  9 MALI           4936   2072      42  </span></span>
+<span><span class="co">#&gt; 10 NIGÉRIA        7116   2925      41.1</span></span>
+<span><span class="co">#&gt; 11 GUINEE         5505   2107      38.3</span></span>
+<span><span class="co">#&gt; 12 BENIN          5122   1754      34.2</span></span>
+<span><span class="co">#&gt; 13 MADAGASCAR     5793   1900      32.8</span></span>
+<span><span class="co">#&gt; 14 SENEGAL        4674   1475      31.6</span></span>
+<span><span class="co">#&gt; 15 TOGO           4497   1211      26.9</span></span>
+<span><span class="co">#&gt; 16 DJIBOUTI       2547    469      18.4</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Lisez le code à voix haute&nbsp;: «&nbsp;je prends les élèves, <em>puis</em> je garde ceux dont la réponse est connue, <em>puis</em> je groupe par pays, <em>puis</em> je résume, <em>puis</em> je calcule la part, <em>puis</em> je trie&nbsp;».</p>
 </section><section id="à-retenir" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="à-retenir">À retenir</h2>
@@ -701,13 +741,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="exercice">
 <p><strong>Exercice 4.1 (Essentiel).</strong> Complétez le code pour obtenir, par pays, le nombre d’élèves et l’âge moyen (non pondéré) des <strong>filles</strong>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>eleves <span class="sc">|&gt;</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">age =</span> <span class="fu">as.numeric</span>(haven<span class="sc">::</span><span class="fu">zap_labels</span>(qe6a_02))) <span class="sc">|&gt;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">age =</span> <span class="fu">pasec_recoder_manquants</span>(qe6a_02, <span class="at">codes =</span> <span class="fu">c</span>(<span class="dv">96</span>, <span class="dv">99</span>))) <span class="sc">|&gt;</span>   <span class="co"># 96, 99 -&gt; NA</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(___ <span class="sc">==</span> <span class="dv">2</span>) <span class="sc">|&gt;</span></span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">group_by</span>(___) <span class="sc">|&gt;</span></span>
 <span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">summarise</span>(<span class="at">n =</span> ___, <span class="at">age_moyen =</span> <span class="fu">mean</span>(___, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -716,20 +756,33 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span>age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="fu">haven</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/haven/man/zap_labels.html">zap_labels</a></span><span class="op">(</span><span class="va">qe6a_02</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span>age <span class="op">=</span> <span class="fu">pasec_recoder_manquants</span><span class="op">(</span><span class="va">qe6a_02</span>, codes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">96</span>, <span class="fl">99</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span>   <span class="co"># 96, 99 -&gt; NA</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="va">qe6a_03</span> <span class="op">==</span> <span class="fl">2</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/group_by.html">group_by</a></span><span class="op">(</span><span class="va">PAYS</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/summarise.html">summarise</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/context.html">n</a></span><span class="op">(</span><span class="op">)</span>, age_moyen <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">age</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 3</span></span>
-<span><span class="co">#&gt;   PAYS       n age_moyen</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;  &lt;int&gt;     &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Pays A   600      12.1</span></span>
-<span><span class="co">#&gt; 2 Pays B   616      12.1</span></span>
-<span><span class="co">#&gt; 3 Pays C   588      12.0</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; # A tibble: 16 × 3</span></span>
+<span><span class="co">#&gt;    PAYS              n age_moyen</span></span>
+<span><span class="co">#&gt;    &lt;chr&gt;         &lt;int&gt;     &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt;  1 BENIN          2579      12.2</span></span>
+<span><span class="co">#&gt;  2 BURUNDI        3392      14.0</span></span>
+<span><span class="co">#&gt;  3 CAMEROUN       3428      11.8</span></span>
+<span><span class="co">#&gt;  4 CONGO          2357      12.1</span></span>
+<span><span class="co">#&gt;  5 CÔTE D'IVOIRE  2335      12.2</span></span>
+<span><span class="co">#&gt;  6 DJIBOUTI       1240      11.2</span></span>
+<span><span class="co">#&gt;  7 GABON          2313      11.8</span></span>
+<span><span class="co">#&gt;  8 GUINEE         2725      13.6</span></span>
+<span><span class="co">#&gt;  9 GUINÉE BISSAU  2140      15.3</span></span>
+<span><span class="co">#&gt; 10 MADAGASCAR     3155      12.2</span></span>
+<span><span class="co">#&gt; 11 MALI           2834      12.9</span></span>
+<span><span class="co">#&gt; 12 NIGÉRIA        4234      12.0</span></span>
+<span><span class="co">#&gt; 13 SAO TOME       2177      12.3</span></span>
+<span><span class="co">#&gt; 14 SENEGAL        2716      12.5</span></span>
+<span><span class="co">#&gt; 15 TCHAD          3891      13.5</span></span>
+<span><span class="co">#&gt; 16 TOGO           2346      11.9</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Ici, <code><a href="https://rdrr.io/pkg/dplyr/man/filter.html">dplyr::filter()</a></code> est acceptable, car on <strong>décrit l’échantillon</strong>. Pour une estimation de population, on utiliserait le plan de sondage avec <code>by = ~PAYS</code>.</p>
 </div>
@@ -739,7 +792,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Exercice 4.2 (Essentiel).</strong> Créez une variable <code>manuel_maison</code> qui vaut «&nbsp;Manuel à la maison&nbsp;» si qe6a_34 = 1, «&nbsp;Manuel en classe seulement&nbsp;» si qe6a_34 = 2, «&nbsp;Pas de manuel&nbsp;» si qe6a_33 = 2, et <code>NA</code> sinon. Comptez ses modalités.</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -748,7 +801,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">|&gt;</span></span>
@@ -762,10 +815,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span><span class="co">#&gt; # A tibble: 4 × 2</span></span>
 <span><span class="co">#&gt;   manuel_maison                  n</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;                      &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1 Manuel en classe seulement  1138</span></span>
-<span><span class="co">#&gt; 2 Manuel à la maison           887</span></span>
-<span><span class="co">#&gt; 3 Pas de manuel               1476</span></span>
-<span><span class="co">#&gt; 4 &lt;NA&gt;                          99</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; 1 Manuel en classe seulement 19060</span></span>
+<span><span class="co">#&gt; 2 Manuel à la maison         42259</span></span>
+<span><span class="co">#&gt; 3 Pas de manuel              20786</span></span>
+<span><span class="co">#&gt; 4 &lt;NA&gt;                        4247</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>On a exploité le filtre&nbsp;: un élève sans manuel (qe6a_33 = 2) a le code 9 à qe6a_34 (non concerné), et on lui attribue une modalité à part entière au lieu de le perdre.</p>
 </div>
@@ -775,7 +828,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Exercice 4.3 (Avancé).</strong> Avec <code><a href="https://rdrr.io/pkg/dplyr/man/across.html">dplyr::across()</a></code>, comptez pour chaque pays le nombre de réponses invalides ou manquantes (codes 6 et 9) dans les quatre variables qe6a_41_01 à qe6a_41_04.</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -784,18 +837,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/group_by.html">group_by</a></span><span class="op">(</span><span class="va">PAYS</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/summarise.html">summarise</a></span><span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/across.html">across</a></span><span class="op">(</span><span class="va">qe6a_41_01</span><span class="op">:</span><span class="va">qe6a_41_04</span>, \<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">x</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">6</span>, <span class="fl">9</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 5</span></span>
-<span><span class="co">#&gt;   PAYS   qe6a_41_01 qe6a_41_02 qe6a_41_03 qe6a_41_04</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;       &lt;int&gt;      &lt;int&gt;      &lt;int&gt;      &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1 Pays A         41         32         40         37</span></span>
-<span><span class="co">#&gt; 2 Pays B         39         35         36         41</span></span>
-<span><span class="co">#&gt; 3 Pays C         42         45         41         41</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; # A tibble: 16 × 5</span></span>
+<span><span class="co">#&gt;    PAYS          qe6a_41_01 qe6a_41_02 qe6a_41_03 qe6a_41_04</span></span>
+<span><span class="co">#&gt;    &lt;chr&gt;              &lt;int&gt;      &lt;int&gt;      &lt;int&gt;      &lt;int&gt;</span></span>
+<span><span class="co">#&gt;  1 BENIN                131        244        234        257</span></span>
+<span><span class="co">#&gt;  2 BURUNDI               56         49         45         49</span></span>
+<span><span class="co">#&gt;  3 CAMEROUN             320        645        532        560</span></span>
+<span><span class="co">#&gt;  4 CONGO                369        759        786        670</span></span>
+<span><span class="co">#&gt;  5 CÔTE D'IVOIRE        134        186        202        186</span></span>
+<span><span class="co">#&gt;  6 DJIBOUTI             203        222        241        224</span></span>
+<span><span class="co">#&gt;  7 GABON                167        378        517        422</span></span>
+<span><span class="co">#&gt;  8 GUINEE                84        134        112        109</span></span>
+<span><span class="co">#&gt;  9 GUINÉE BISSAU        414        787        724        693</span></span>
+<span><span class="co">#&gt; 10 MADAGASCAR            57         88         69         82</span></span>
+<span><span class="co">#&gt; 11 MALI                 512        905        875        872</span></span>
+<span><span class="co">#&gt; 12 NIGÉRIA             1081       1627       1625       1656</span></span>
+<span><span class="co">#&gt; 13 SAO TOME             189        515        593        454</span></span>
+<span><span class="co">#&gt; 14 SENEGAL               57        150        141        116</span></span>
+<span><span class="co">#&gt; 15 TCHAD                521        662        621        642</span></span>
+<span><span class="co">#&gt; 16 TOGO                 191        246        218        243</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><code><a href="https://rdrr.io/pkg/dplyr/man/across.html">dplyr::across()</a></code> applique la même fonction à plusieurs colonnes. <code>\(x) sum(x %in% c(6, 9))</code> est une fonction anonyme (on peut aussi écrire <code>function(x) sum(x %in% c(6, 9))</code>).</p>
 </div>
@@ -1222,7 +1288,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><img src="_commun/logo-cres.svg" class="img-fluid" alt="Logo du CRES"><img src="_commun/logo-gates.png" class="img-fluid" alt="Logo de la Fondation Gates"><img src="_commun/logo-confemen-pasec.png" class="img-fluid" alt="Logo de la CONFEMEN et du PASEC"></p>
 </div>
     <div class="nav-footer-right">
-<p>Résultats agrégés&nbsp;: PASEC2024, calculs de l’atelier&nbsp;; lignes d’élèves simulées</p>
+<p>Résultats agrégés&nbsp;: PASEC2024, calculs de l’atelier&nbsp;; aucune donnée individuelle publiée</p>
 </div>
   </div>
 </footer>

@@ -100,7 +100,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-submit-button-title": "Envoyer",
     "search-label": "Recherche"
   }
-}</script>
+}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script src="_commun/mathjax/tex-svg-full.js" type="text/javascript"></script><script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 </head>
 <body class="nav-sidebar floating quarto-light">
 
@@ -436,7 +461,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Les résultats affichés sont calculés par l’atelier sur les micro-données PASEC2024 (Sénégal et Côte d’Ivoire, fin du primaire). Aucune donnée individuelle n’est publiée&nbsp;: si une sortie montre des lignes d’élèves, elle vient du jeu simulé. Sur le jeu simulé, le même code donne d’autres chiffres&nbsp;; la démarche est la même.</p>
+<p>Les résultats affichés sont calculés par l’atelier sur les micro-données PASEC2024 (Sénégal et Côte d’Ivoire, fin du primaire). Aucune donnée individuelle n’est publiée&nbsp;: les sorties montrent la structure du fichier, des effectifs et des résultats agrégés, jamais une ligne d’élève. Sur le jeu simulé de l’atelier, le même code donne d’autres chiffres&nbsp;; la démarche est la même.</p>
 </div>
 </div>
 </div>
@@ -543,19 +568,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>on recalcule l’estimation avec chaque jeu de poids répliqués&nbsp;;</li>
 <li>la dispersion des estimations répliquées autour de l’estimation complète mesure l’erreur d’échantillonnage.</li>
 </ol>
-<p>Le PASEC fournit directement les <strong>100 poids répliqués</strong> en fin de primaire (90 en fin de collège, 50 en 2e année)&nbsp;: vous n’avez pas à les construire. Ce sont les variables <code>rwgt1</code> à <code>rwgt100</code>&nbsp;; <code>rwgt0</code> est le poids final. Le fichier n’indique pas les paires d’écoles, mais on les retrouve en comparant une réplique au poids final. Pour ne publier aucun identifiant d’école réel, l’exemple suivant utilise le jeu simulé de l’atelier, dont les poids répliqués sont construits selon la même méthode&nbsp;:</p>
+<p>Le PASEC fournit directement les <strong>100 poids répliqués</strong> en fin de primaire (90 en fin de collège, 50 en 2e année)&nbsp;: vous n’avez pas à les construire. Ce sont les variables <code>rwgt1</code> à <code>rwgt100</code>&nbsp;; <code>rwgt0</code> est le poids final. Le fichier n’indique pas les paires d’écoles, mais on les retrouve en comparant une réplique au poids final. Pour chaque école du Sénégal, calculons le rapport entre le poids répliqué et le poids final, pour les deux premières répliques, et comptons les écoles&nbsp;: le rapport vaut 1 si la réplique ne change pas le poids, 2 si elle le double, 0 si elle l’annule.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">simule</span> <span class="op">&lt;-</span> <span class="fu">haven</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/haven/man/read_dta.html">read_dta</a></span><span class="op">(</span><span class="st">"data/simule/PASEC2024_6A.dta"</span><span class="op">)</span>   <span class="co"># jeu simulé de l'atelier</span></span>
-<span><span class="va">simule</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="va">PAYS</span> <span class="op">==</span> <span class="st">"Pays A"</span>, <span class="va">rwgt1</span> <span class="op">!=</span> <span class="va">rwgt0</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/distinct.html">distinct</a></span><span class="op">(</span><span class="va">ID_ECOLE</span>, <span class="va">rwgt0</span>, <span class="va">rwgt1</span>, <span class="va">rwgt2</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 2 × 4</span></span>
-<span><span class="co">#&gt;   ID_ECOLE rwgt0 rwgt1 rwgt2</span></span>
-<span><span class="co">#&gt;      &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1       13  14.5   0    14.5</span></span>
-<span><span class="co">#&gt; 2       17  19.3  38.6  19.3</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">paires</span> <span class="op">&lt;-</span> <span class="va">base</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="va">PAYS</span> <span class="op">==</span> <span class="va">pays_1</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/across.html">across</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">rwgt1</span>, <span class="va">rwgt2</span><span class="op">)</span>, \<span class="op">(</span><span class="va">w</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">w</span> <span class="op">/</span> <span class="va">rwgt0</span>, <span class="fl">2</span><span class="op">)</span>, .names <span class="op">=</span> <span class="st">"rapport_{.col}"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/distinct.html">distinct</a></span><span class="op">(</span><span class="va">ID_ECOLE</span>, <span class="va">rapport_rwgt1</span>, <span class="va">rapport_rwgt2</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/count.html">count</a></span><span class="op">(</span><span class="va">rapport_rwgt1</span>, <span class="va">rapport_rwgt2</span>, name <span class="op">=</span> <span class="st">"ecoles"</span><span class="op">)</span></span>
+<span><span class="va">paires</span></span>
+<span><span class="co">#&gt; # A tibble: 5 × 3</span></span>
+<span><span class="co">#&gt;   rapport_rwgt1 rapport_rwgt2 ecoles</span></span>
+<span><span class="co">#&gt;           &lt;dbl&gt;         &lt;dbl&gt;  &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1             0             1      1</span></span>
+<span><span class="co">#&gt; 2             1             0      1</span></span>
+<span><span class="co">#&gt; 3             1             1    190</span></span>
+<span><span class="co">#&gt; 4             1             2      1</span></span>
+<span><span class="co">#&gt; 5             2             1      1</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Dans le pays A du jeu simulé, la réplique 1 ne modifie que deux écoles&nbsp;: la paire 1. L’une a son poids doublé, l’autre un poids nul. Dans la réplique 2, qui concerne une autre paire, leurs poids sont inchangés. La fonction de l’atelier <code>pasec_controle_repliques()</code> vérifie cette structure pour toutes les répliques.</p>
+<p>Au Sénégal, la réplique 1 ne modifie que deux écoles&nbsp;: la paire 1. L’une a son poids doublé, l’autre un poids nul&nbsp;; toutes les autres gardent leur poids. Dans la réplique 2, qui concerne une autre paire, les poids de ces deux écoles sont inchangés. La fonction de l’atelier <code>pasec_controle_repliques()</code> vérifie cette structure pour toutes les répliques.</p>
 <section id="faire-le-calcul-une-fois-à-la-main" class="level3" data-number="7.3.1"><h3 data-number="7.3.1" class="anchored" data-anchor-id="faire-le-calcul-une-fois-à-la-main">
 <span class="header-section-number">7.3.1</span> Faire le calcul une fois à la main</h3>
 <p>Proportion d’élèves ruraux au Sénégal, et son erreur-type&nbsp;:</p>
@@ -568,7 +598,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span><span class="co">#&gt;  estimation erreur_type </span></span>
 <span><span class="co">#&gt;  0.56876817  0.03633208</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>La formule JK2 est la racine de la somme des carrés des écarts entre chaque estimation répliquée et l’estimation complète. Un pays de 60 écoles ne compterait que 30 paires&nbsp;: les autres répliques y seraient égales au poids final et ne contribueraient pas à la variance.</p>
+<p>La variance JK2 est la somme des carrés des écarts entre chaque estimation répliquée et l’estimation complète&nbsp;; l’erreur-type en est la racine&nbsp;:</p>
+<p><span class="math display">\[\widehat{V}_{\text{JK2}} = \sum_{r=1}^{R}\left(\hat\theta_r - \hat\theta_0\right)^2, \qquad \text{e.-t.} = \sqrt{\widehat{V}_{\text{JK2}}}\]</span></p>
+<p>avec <span class="math inline">\(R = 100\)</span> répliques en fin de primaire. Un pays de 60 écoles ne compterait que 30 paires&nbsp;: les autres répliques y seraient égales au poids final et ne contribueraient pas à la variance.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">theta_h</span> <span class="op">!=</span> <span class="va">theta</span><span class="op">)</span>    <span class="co"># répliques qui modifient l'estimation</span></span>
 <span><span class="co">#&gt; [1] 95</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1245,7 +1277,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><img src="_commun/logo-cres.svg" class="img-fluid" alt="Logo du CRES"><img src="_commun/logo-gates.png" class="img-fluid" alt="Logo de la Fondation Gates"><img src="_commun/logo-confemen-pasec.png" class="img-fluid" alt="Logo de la CONFEMEN et du PASEC"></p>
 </div>
     <div class="nav-footer-right">
-<p>Résultats agrégés&nbsp;: PASEC2024, calculs de l’atelier&nbsp;; lignes d’élèves simulées</p>
+<p>Résultats agrégés&nbsp;: PASEC2024, calculs de l’atelier&nbsp;; aucune donnée individuelle publiée</p>
 </div>
   </div>
 </footer>

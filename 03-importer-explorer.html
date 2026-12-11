@@ -413,7 +413,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   
 
 
-</header><div class="callout callout-style-default callout-tip callout-titled">
+</header><div class="cell" data-layout-align="center">
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Les résultats de ce chapitre
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Les résultats affichés sont calculés par l’atelier sur les micro-données PASEC2024 (16 pays, fin du primaire). Aucune donnée individuelle n’est publiée&nbsp;: les sorties montrent la structure du fichier, des effectifs et des résultats agrégés, jamais une ligne d’élève. Sur le jeu simulé de l’atelier, le même code donne d’autres chiffres&nbsp;; la démarche est la même.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -506,63 +521,94 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Le jeu simulé de ce manuel
+<span class="screen-reader-only">Note</span>Le jeu simulé de l’atelier
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Le fichier <code>data/simule/PASEC2024_6A.dta</code> reproduit la structure, les noms et les codes du fichier de fin de primaire décrits dans le dictionnaire officiel, pour une sélection de variables&nbsp;: 3 pays fictifs, 180 écoles, 3&nbsp;600 élèves.</p>
+<p>Le fichier <code>data/simule/PASEC2024_6A.dta</code> reproduit la structure, les noms et les codes du fichier de fin de primaire décrits dans le dictionnaire officiel, pour une sélection de variables&nbsp;: 3 pays fictifs, 180 écoles, 3&nbsp;600 élèves. Il permet d’exécuter le code du manuel avant de recevoir les micro-données. Les sorties de ce chapitre sont calculées sur le fichier PASEC2024 de fin de primaire des 16 pays&nbsp;: sur le jeu simulé, le même code donne d’autres chiffres.</p>
 </div>
 </div>
 </section><section id="importer-avec-haven" class="level2" data-number="3.2"><h2 data-number="3.2" class="anchored" data-anchor-id="importer-avec-haven">
 <span class="header-section-number">3.2</span> Importer avec <code>haven</code>
 </h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">&lt;-</span> <span class="fu">haven</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/haven/man/read_dta.html">read_dta</a></span><span class="op">(</span><span class="st">"data/simule/PASEC2024_6A.dta"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/dim.html">dim</a></span><span class="op">(</span><span class="va">eleves</span><span class="op">)</span>          <span class="co"># lignes, colonnes</span></span>
-<span><span class="co">#&gt; [1] 3600  253</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">&lt;-</span> <span class="fu">haven</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/haven/man/read_dta.html">read_dta</a></span><span class="op">(</span><span class="st">"data/simule/PASEC2024_6A.dta"</span><span class="op">)</span>   <span class="co"># avec les vraies données : le chemin de votre fichier</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/dim.html">dim</a></span><span class="op">(</span><span class="va">eleves</span><span class="op">)</span>          <span class="co"># lignes, colonnes</span></span>
+<span><span class="co">#&gt; [1] 86352  1033</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><code><a href="https://rdrr.io/pkg/haven/man/read_dta.html">haven::read_dta()</a></code> conserve les <strong>étiquettes</strong> Stata. Pour un fichier SPSS, on utiliserait <code><a href="https://rdrr.io/pkg/haven/man/read_spss.html">haven::read_sav()</a></code>, pour un fichier Excel <code><a href="https://rdrr.io/pkg/readxl/man/read_excel.html">readxl::read_excel()</a></code>, pour un CSV <code><a href="https://rdrr.io/pkg/readr/man/read_delim.html">readr::read_csv()</a></code>.</p>
 </section><section id="un-premier-regard" class="level2" data-number="3.3"><h2 data-number="3.3" class="anchored" data-anchor-id="un-premier-regard">
 <span class="header-section-number">3.3</span> Un premier regard</h2>
+<p>Avant de regarder les données, on regarde la <strong>structure</strong> du fichier&nbsp;: ses colonnes, et le nombre d’élèves par pays.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html">select</a></span><span class="op">(</span><span class="va">PAYS</span><span class="op">:</span><span class="va">ID_TOT</span>, <span class="va">qe6a_02</span>, <span class="va">qe6a_03</span>, <span class="va">LECT_PV1</span>, <span class="va">MATHS_PV1</span>, <span class="va">rwgt0</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">utils</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 6 × 12</span></span>
-<span><span class="co">#&gt;   PAYS   ID_PAYS ID_STRATE label_stratum ID_ECOLE ID_ELEVE ID_TOT   qe6a_02 </span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;  &lt;chr&gt;       &lt;dbl&gt; &lt;chr&gt;            &lt;dbl&gt;    &lt;dbl&gt; &lt;chr&gt;    &lt;dbl+lb&gt;</span></span>
-<span><span class="co">#&gt; 1 Pays A PYA             1 Zone urbaine         1      101 PYA00101 12      </span></span>
-<span><span class="co">#&gt; 2 Pays A PYA             1 Zone urbaine         1      102 PYA00102 13      </span></span>
-<span><span class="co">#&gt; 3 Pays A PYA             1 Zone urbaine         1      103 PYA00103 13      </span></span>
-<span><span class="co">#&gt; 4 Pays A PYA             1 Zone urbaine         1      104 PYA00104 11      </span></span>
-<span><span class="co">#&gt; 5 Pays A PYA             1 Zone urbaine         1      105 PYA00105 12      </span></span>
-<span><span class="co">#&gt; 6 Pays A PYA             1 Zone urbaine         1      106 PYA00106 13      </span></span>
-<span><span class="co">#&gt; # ℹ 4 more variables: qe6a_03 &lt;dbl+lbl&gt;, LECT_PV1 &lt;dbl&gt;, MATHS_PV1 &lt;dbl&gt;,</span></span>
-<span><span class="co">#&gt; #   rwgt0 &lt;dbl&gt;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">eleves</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">10</span><span class="op">]</span>                 <span class="co"># les dix premières colonnes</span></span>
+<span><span class="co">#&gt;  [1] "PAYS"          "ID_PAYS"       "ID_STRATE"     "label_stratum"</span></span>
+<span><span class="co">#&gt;  [5] "ID_ECOLE"      "ID_ELEVE"      "ID_TOT"        "LANGUE"       </span></span>
+<span><span class="co">#&gt;  [9] "LECT_PV1"      "LECT_PV2"</span></span>
+<span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/count.html">count</a></span><span class="op">(</span><span class="va">eleves</span>, <span class="va">PAYS</span><span class="op">)</span>          <span class="co"># élèves par pays</span></span>
+<span><span class="co">#&gt; # A tibble: 16 × 2</span></span>
+<span><span class="co">#&gt;    PAYS              n</span></span>
+<span><span class="co">#&gt;    &lt;chr&gt;         &lt;int&gt;</span></span>
+<span><span class="co">#&gt;  1 BENIN          5301</span></span>
+<span><span class="co">#&gt;  2 BURUNDI        5798</span></span>
+<span><span class="co">#&gt;  3 CAMEROUN       6807</span></span>
+<span><span class="co">#&gt;  4 CONGO          4494</span></span>
+<span><span class="co">#&gt;  5 CÔTE D'IVOIRE  4607</span></span>
+<span><span class="co">#&gt;  6 DJIBOUTI       2756</span></span>
+<span><span class="co">#&gt;  7 GABON          4501</span></span>
+<span><span class="co">#&gt;  8 GUINEE         5673</span></span>
+<span><span class="co">#&gt;  9 GUINÉE BISSAU  4469</span></span>
+<span><span class="co">#&gt; 10 MADAGASCAR     5902</span></span>
+<span><span class="co">#&gt; 11 MALI           5614</span></span>
+<span><span class="co">#&gt; 12 NIGÉRIA        7941</span></span>
+<span><span class="co">#&gt; 13 SAO TOME       4265</span></span>
+<span><span class="co">#&gt; 14 SENEGAL        4805</span></span>
+<span><span class="co">#&gt; 15 TCHAD          8623</span></span>
+<span><span class="co">#&gt; 16 TOGO           4796</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><code><a href="https://rdrr.io/pkg/pillar/man/glimpse.html">dplyr::glimpse()</a></code> donne une vue d’ensemble, une variable par ligne&nbsp;:</p>
+<p><code><a href="https://rdrr.io/pkg/labelled/man/look_for.html">labelled::look_for()</a></code> donne une vue d’ensemble, une variable par ligne&nbsp;: son nom, son étiquette, son type, ses valeurs manquantes et ses modalités.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html">select</a></span><span class="op">(</span><span class="va">PAYS</span>, <span class="va">ID_TOT</span>, <span class="va">qe6a_02</span><span class="op">:</span><span class="va">qe6a_06</span>, <span class="va">qep_14</span>, <span class="va">qde_19</span>, <span class="va">LECT_PV1</span>, <span class="va">SES</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/pillar/man/glimpse.html">glimpse</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Rows: 3,600</span></span>
-<span><span class="co">#&gt; Columns: 12</span></span>
-<span><span class="co">#&gt; $ PAYS      &lt;chr&gt; "Pays A", "Pays A", "Pays A", "Pays A", "Pays A", "Pays …</span></span>
-<span><span class="co">#&gt; $ ID_TOT    &lt;chr&gt; "PYA00101", "PYA00102", "PYA00103", "PYA00104", "PYA0010…</span></span>
-<span><span class="co">#&gt; $ qe6a_02   &lt;dbl+lbl&gt; 12, 13, 13, 11, 12, 13, 11, 13, 12, 12, 14, 13, 12, …</span></span>
-<span><span class="co">#&gt; $ qe6a_03   &lt;dbl+lbl&gt; 1, 2, 1, 2, 2, 2, 2, 1, 1, 2, 2, 1, 2, 1, 1, 2, 2, 2…</span></span>
-<span><span class="co">#&gt; $ qe6a_04_1 &lt;dbl+lbl&gt; 1, 2, 1, 1, 2, 1, 1, 1, 1, 1, 9, 1, 1, 1, 1, 1, 1, 1…</span></span>
-<span><span class="co">#&gt; $ qe6a_04_2 &lt;dbl+lbl&gt; 1, 1, 1, 2, 1, 1, 2, 2, 1, 1, 1, 1, 1, 2, 1, 1, 2, 1…</span></span>
-<span><span class="co">#&gt; $ qe6a_05   &lt;dbl+lbl&gt; 2, 2, 2, 2, 2, 2, 1, 2, 1, 2, 2, 2, 9, 2, 2, 1, 1, 1…</span></span>
-<span><span class="co">#&gt; $ qe6a_06   &lt;dbl+lbl&gt; 2, 2, 1, 1, 1, 2, 1, 1, 2, 2, 1, 2, 2, 9, 2, 1, 1, 2…</span></span>
-<span><span class="co">#&gt; $ qep_14    &lt;dbl+lbl&gt; 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1…</span></span>
-<span><span class="co">#&gt; $ qde_19    &lt;dbl+lbl&gt; 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1…</span></span>
-<span><span class="co">#&gt; $ LECT_PV1  &lt;dbl&gt; 391.43, 411.41, 382.10, 423.12, 528.28, 401.89, 477.50, …</span></span>
-<span><span class="co">#&gt; $ SES       &lt;dbl&gt; 44.07, 53.29, 51.20, 58.94, 70.61, 53.79, 56.12, 60.17, …</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html">select</a></span><span class="op">(</span><span class="va">PAYS</span>, <span class="va">ID_TOT</span>, <span class="va">qe6a_02</span>, <span class="va">qe6a_03</span>, <span class="va">qe6a_06</span>, <span class="va">qep_14</span>, <span class="va">qde_19</span>, <span class="va">LECT_PV1</span>, <span class="va">SES</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">labelled</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/labelled/man/look_for.html">look_for</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="co">#&gt;  pos variable label                 col_type missing values               </span></span>
+<span><span class="co">#&gt;  1   PAYS     Nom du pays           chr      0                            </span></span>
+<span><span class="co">#&gt;  2   ID_TOT   Identifiant internat~ chr      0                            </span></span>
+<span><span class="co">#&gt;  3   qe6a_02  Quel âge as-tu ?      dbl+lbl  0       [96] 96. Réponse inv~</span></span>
+<span><span class="co">#&gt;                                                      [99] 99. Non réponse </span></span>
+<span><span class="co">#&gt;  4   qe6a_03  Es-tu ?               dbl+lbl  0       [1] Garçon           </span></span>
+<span><span class="co">#&gt;                                                      [2] Fille            </span></span>
+<span><span class="co">#&gt;                                                      [9] Non réponse      </span></span>
+<span><span class="co">#&gt;  5   qe6a_06  As-tu fait le pré-pr~ dbl+lbl  0       [1] 1. Oui           </span></span>
+<span><span class="co">#&gt;                                                      [2] 2. Non           </span></span>
+<span><span class="co">#&gt;                                                      [6] 6. Réponse inval~</span></span>
+<span><span class="co">#&gt;                                                      [9] 9. Non réponse   </span></span>
+<span><span class="co">#&gt;  6   qep_14   Quel est votre statu~ dbl+lbl  10957   [1] Enseignant fonct~</span></span>
+<span><span class="co">#&gt;                                                      [2] Enseignant contr~</span></span>
+<span><span class="co">#&gt;                                                      [3] Enseignant du pr~</span></span>
+<span><span class="co">#&gt;                                                      [4] Enseignant commu~</span></span>
+<span><span class="co">#&gt;                                                      [5] Enseignant volon~</span></span>
+<span><span class="co">#&gt;                                                      [6] En voie de nomin~</span></span>
+<span><span class="co">#&gt;                                                      [7] Autre            </span></span>
+<span><span class="co">#&gt;                                                      [96] Réponse invalide</span></span>
+<span><span class="co">#&gt;                                                      [99] Non réponse     </span></span>
+<span><span class="co">#&gt;  7   qde_19   Votre école est situ~ dbl+lbl  0       [1] Une ville        </span></span>
+<span><span class="co">#&gt;                                                      [2] Une banlieue de ~</span></span>
+<span><span class="co">#&gt;                                                      [3] Un grand village~</span></span>
+<span><span class="co">#&gt;                                                      [4] Un petit village~</span></span>
+<span><span class="co">#&gt;                                                      [6] Réponse invalide </span></span>
+<span><span class="co">#&gt;                                                      [9] Non réponse      </span></span>
+<span><span class="co">#&gt;  8   LECT_PV1 Score en lecture PV1  dbl      0                            </span></span>
+<span><span class="co">#&gt;  9   SES      Indice socioéconomiq~ dbl+lbl  1058    [999] Missing</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Dans RStudio, <code>View(eleves)</code> ouvre la base comme un tableur, dans un onglet de l’éditeur, avec l’étiquette de chaque question sous le nom de sa colonne (repère 1). On obtient le même résultat en cliquant sur l’icône de tableau à droite de la base, dans l’onglet <em>Environment</em>.</p>
+<p><code><a href="https://rdrr.io/r/utils/head.html">utils::head()</a></code> et <code><a href="https://rdrr.io/pkg/pillar/man/glimpse.html">dplyr::glimpse()</a></code> affichent les premières lignes du fichier, c’est-à-dire des données individuelles. Sur votre ordinateur, ils aident à se familiariser avec le fichier&nbsp;; ce manuel n’en publie aucune sortie, et vous ne devez pas en copier hors de votre poste (rapport, courriel, assistant d’IA).</p>
+<p>Dans RStudio, <code>View(eleves)</code> ouvre la base comme un tableur, dans un onglet de l’éditeur, avec l’étiquette de chaque question sous le nom de sa colonne (repère 1). On obtient le même résultat en cliquant sur l’icône de tableau à droite de la base, dans l’onglet <em>Environment</em>. La capture ci-dessous montre le jeu simulé de l’atelier&nbsp;: aucune ligne du fichier PASEC2024 n’est publiée dans ce manuel.</p>
 <div id="fig-rstudio-view" class="lightbox quarto-float quarto-figure quarto-figure-center anchored" alt="Capture d'écran de RStudio. Un onglet apercu affiche la base comme un tableur ; sous les noms de colonnes qe6a_02, qe6a_03 et qe6a_16 figurent les questions : Quel âge as-tu ?, Es-tu ?, Est-ce qu'il t'arrive d'avoir faim en classe ?. La console montre la commande View(apercu).">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-rstudio-view-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="images/rstudio/rstudio-view.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;3.1: Le visualiseur de données de RStudio, ouvert par View(apercu) (données simulées)"><img src="images/rstudio/rstudio-view.png" class="img-fluid figure-img" alt="Capture d'écran de RStudio. Un onglet apercu affiche la base comme un tableur ; sous les noms de colonnes qe6a_02, qe6a_03 et qe6a_16 figurent les questions : Quel âge as-tu ?, Es-tu ?, Est-ce qu'il t'arrive d'avoir faim en classe ?. La console montre la commande View(apercu)."></a>
+<a href="images/rstudio/rstudio-view.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;3.1: Le visualiseur de données de RStudio, ouvert par View(apercu) sur le jeu simulé de l’atelier (élèves fictifs&nbsp;; aucune ligne PASEC2024)"><img src="images/rstudio/rstudio-view.png" class="img-fluid figure-img" alt="Capture d'écran de RStudio. Un onglet apercu affiche la base comme un tableur ; sous les noms de colonnes qe6a_02, qe6a_03 et qe6a_16 figurent les questions : Quel âge as-tu ?, Es-tu ?, Est-ce qu'il t'arrive d'avoir faim en classe ?. La console montre la commande View(apercu)."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rstudio-view-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3.1: Le visualiseur de données de RStudio, ouvert par <code>View(apercu)</code> (données simulées)
+Figure&nbsp;3.1: Le visualiseur de données de RStudio, ouvert par <code>View(apercu)</code> sur le jeu simulé de l’atelier (élèves fictifs&nbsp;; aucune ligne PASEC2024)
 </figcaption></figure>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -575,7 +621,7 @@ Figure&nbsp;3.1: Le visualiseur de données de RStudio, ouvert par <code>View(ap
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><code><a href="https://rdrr.io/r/utils/View.html">View()</a></code> est une fonction de <strong>RStudio</strong>&nbsp;: c’est l’exception à la règle <code>package::fonction()</code>. <code><a href="https://rdrr.io/r/utils/View.html">utils::View()</a></code> appellerait la version de base de R, qui ouvre une fenêtre séparée, sans les étiquettes. Avec une base de 250 colonnes, sélectionnez d’abord les variables utiles (<code><a href="https://rdrr.io/pkg/dplyr/man/select.html">dplyr::select()</a></code>), comme sur la capture. <code><a href="https://rdrr.io/r/utils/View.html">View()</a></code> sert à regarder&nbsp;: ne la laissez pas dans un script que d’autres exécuteront.</p>
+<p><code><a href="https://rdrr.io/r/utils/View.html">View()</a></code> est une fonction de <strong>RStudio</strong>&nbsp;: c’est l’exception à la règle <code>package::fonction()</code>. <code><a href="https://rdrr.io/r/utils/View.html">utils::View()</a></code> appellerait la version de base de R, qui ouvre une fenêtre séparée, sans les étiquettes. Avec une base de plusieurs centaines de colonnes, sélectionnez d’abord les variables utiles (<code><a href="https://rdrr.io/pkg/dplyr/man/select.html">dplyr::select()</a></code>), comme sur la capture. <code><a href="https://rdrr.io/r/utils/View.html">View()</a></code> sert à regarder&nbsp;: ne la laissez pas dans un script que d’autres exécuteront.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-warning callout-titled">
@@ -588,13 +634,13 @@ Figure&nbsp;3.1: Le visualiseur de données de RStudio, ouvert par <code>View(ap
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><code>ID_ECOLE</code> est numéroté <strong>dans chaque pays</strong>&nbsp;: l’école n° 12 existe dans les trois pays. Pour compter ou décrire des écoles, utilisez toujours le couple <code>ID_PAYS</code> + <code>ID_ECOLE</code>. De même, <code>ID_ELEVE</code> se répète d’un pays à l’autre&nbsp;; <code>ID_TOT</code> est l’identifiant unique de l’élève sur toute la base.</p>
+<p><code>ID_ECOLE</code> est numéroté <strong>dans chaque pays</strong>&nbsp;: un même numéro désigne ici jusqu’à 13 écoles, une par pays. Pour compter ou décrire des écoles, utilisez toujours le couple <code>ID_PAYS</code> + <code>ID_ECOLE</code>. De même, <code>ID_ELEVE</code> se répète d’un pays à l’autre&nbsp;; <code>ID_TOT</code> est l’identifiant unique de l’élève sur toute la base.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>numeros_ecole <span class="op">=</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/n_distinct.html">n_distinct</a></span><span class="op">(</span><span class="va">eleves</span><span class="op">$</span><span class="va">ID_ECOLE</span><span class="op">)</span>,</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>numeros_ecole <span class="op">=</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/n_distinct.html">n_distinct</a></span><span class="op">(</span><span class="va">eleves</span><span class="op">$</span><span class="va">ID_ECOLE</span><span class="op">)</span>,</span>
 <span>  ecoles <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/distinct.html">distinct</a></span><span class="op">(</span><span class="va">eleves</span>, <span class="va">ID_PAYS</span>, <span class="va">ID_ECOLE</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  ID_TOT_unique <span class="op">=</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/duplicated.html">anyDuplicated</a></span><span class="op">(</span><span class="va">eleves</span><span class="op">$</span><span class="va">ID_TOT</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; numeros_ecole        ecoles ID_TOT_unique </span></span>
-<span><span class="co">#&gt;            60           180             1</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt;          1553          3612             1</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -602,16 +648,15 @@ Figure&nbsp;3.1: Le visualiseur de données de RStudio, ouvert par <code>View(ap
 <span class="header-section-number">3.4</span> Les étiquettes</h2>
 <p>Une variable importée de Stata a le type <code>haven_labelled</code> (<code>&lt;dbl+lbl&gt;</code>)&nbsp;: elle contient les <strong>codes</strong> numériques, et garde les <strong>libellés</strong> en attribut.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span><span class="op">$</span><span class="va">qe6a_03</span> <span class="op">|&gt;</span> <span class="fu">utils</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; &lt;labelled&lt;double&gt;[6]&gt;: Es-tu ?</span></span>
-<span><span class="co">#&gt; [1] 1 2 1 2 2 2</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Labels:</span></span>
-<span><span class="co">#&gt;  value            label</span></span>
-<span><span class="co">#&gt;      1           Garçon</span></span>
-<span><span class="co">#&gt;      2            Fille</span></span>
-<span><span class="co">#&gt;      6 Réponse invalide</span></span>
-<span><span class="co">#&gt;      9      Non réponse</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/class.html">class</a></span><span class="op">(</span><span class="va">eleves</span><span class="op">$</span><span class="va">qe6a_03</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "haven_labelled" "vctrs_vctr"     "double"</span></span>
+<span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/count.html">count</a></span><span class="op">(</span><span class="va">eleves</span>, <span class="va">qe6a_03</span><span class="op">)</span>       <span class="co"># chaque code, suivi de son libellé entre crochets</span></span>
+<span><span class="co">#&gt; # A tibble: 3 × 2</span></span>
+<span><span class="co">#&gt;   qe6a_03             n</span></span>
+<span><span class="co">#&gt;   &lt;dbl+lbl&gt;       &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1 1 [Garçon]      42484</span></span>
+<span><span class="co">#&gt; 2 2 [Fille]       43862</span></span>
+<span><span class="co">#&gt; 3 9 [Non réponse]     6</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Deux étiquettes coexistent&nbsp;:</p>
 <ul>
@@ -620,7 +665,7 @@ Figure&nbsp;3.1: Le visualiseur de données de RStudio, ouvert par <code>View(ap
 </ul>
 <p>Le package <code>labelled</code> les lit facilement (installé au chapitre 1, il s’utilise directement avec <code>labelled::</code>)&nbsp;:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">labelled</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/labelled/man/var_label.html">var_label</a></span><span class="op">(</span><span class="va">eleves</span><span class="op">$</span><span class="va">qe6a_16</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">labelled</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/labelled/man/var_label.html">var_label</a></span><span class="op">(</span><span class="va">eleves</span><span class="op">$</span><span class="va">qe6a_16</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "Est-ce qu'il t'arrive d'avoir faim en classe ?"</span></span>
 <span><span class="fu">labelled</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/labelled/man/val_labels.html">val_labels</a></span><span class="op">(</span><span class="va">eleves</span><span class="op">$</span><span class="va">qe6a_16</span><span class="op">)</span></span>
 <span><span class="co">#&gt;                          Toujours Souvent (3 ou 4 fois par semaine) </span></span>
@@ -632,31 +677,57 @@ Figure&nbsp;3.1: Le visualiseur de données de RStudio, ouvert par <code>View(ap
 </div>
 <p><code><a href="https://rdrr.io/pkg/labelled/man/look_for.html">labelled::look_for()</a></code> cherche un mot dans les étiquettes, comme on cherche dans le dictionnaire&nbsp;:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">labelled</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/labelled/man/look_for.html">look_for</a></span><span class="op">(</span><span class="va">eleves</span>, <span class="st">"manuel"</span><span class="op">)</span></span>
-<span><span class="co">#&gt;  pos variable label                   col_type missing values              </span></span>
-<span><span class="co">#&gt;  35  qe6a_33  As-tu un manuel de lec~ dbl+lbl  0       [1] Oui             </span></span>
-<span><span class="co">#&gt;                                                        [2] Non             </span></span>
-<span><span class="co">#&gt;                                                        [6] Réponse invalide</span></span>
-<span><span class="co">#&gt;                                                        [9] Non réponse     </span></span>
-<span><span class="co">#&gt;  37  qe6a_35  As-tu un manuel de mat~ dbl+lbl  0       [1] Oui             </span></span>
-<span><span class="co">#&gt;                                                        [2] Non             </span></span>
-<span><span class="co">#&gt;                                                        [6] Réponse invalide</span></span>
-<span><span class="co">#&gt;                                                        [9] Non réponse     </span></span>
-<span><span class="co">#&gt;  85  qep_24   Disposez-vous d'un man~ dbl+lbl  0       [1] Oui             </span></span>
-<span><span class="co">#&gt;                                                        [2] Non             </span></span>
-<span><span class="co">#&gt;                                                        [6] Réponse invalide</span></span>
-<span><span class="co">#&gt;                                                        [9] Non réponse</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">labelled</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/labelled/man/look_for.html">look_for</a></span><span class="op">(</span><span class="va">eleves</span>, <span class="st">"manuel"</span><span class="op">)</span></span>
+<span><span class="co">#&gt;  pos variable  label                col_type missing values              </span></span>
+<span><span class="co">#&gt;  132 qe6a_19_4 des travaux manuels~ dbl+lbl  0       [1] Toujours        </span></span>
+<span><span class="co">#&gt;                                                      [2] Souvent         </span></span>
+<span><span class="co">#&gt;                                                      [3] Parfois         </span></span>
+<span><span class="co">#&gt;                                                      [4] Jamais          </span></span>
+<span><span class="co">#&gt;                                                      [6] Réponse invalide</span></span>
+<span><span class="co">#&gt;                                                      [9] Non réponse     </span></span>
+<span><span class="co">#&gt;  167 qe6a_33   As-tu un manuel lec~ dbl+lbl  0       [1] Oui             </span></span>
+<span><span class="co">#&gt;                                                      [2] Non             </span></span>
+<span><span class="co">#&gt;                                                      [6] Réponse invalide</span></span>
+<span><span class="co">#&gt;                                                      [9] Non réponse     </span></span>
+<span><span class="co">#&gt;  169 qe6a_35   As-tu un manuel de ~ dbl+lbl  0       [1] Oui             </span></span>
+<span><span class="co">#&gt;                                                      [2] Non             </span></span>
+<span><span class="co">#&gt;                                                      [6] Réponse invalide</span></span>
+<span><span class="co">#&gt;                                                      [9] Non réponse     </span></span>
+<span><span class="co">#&gt;  450 qep_24    Disposez-vous d'un ~ dbl+lbl  10957   [1] Oui             </span></span>
+<span><span class="co">#&gt;                                                      [2] Non             </span></span>
+<span><span class="co">#&gt;                                                      [6] Réponse invalide</span></span>
+<span><span class="co">#&gt;                                                      [9] Non réponse     </span></span>
+<span><span class="co">#&gt;  451 qep_25    Disposez-vous d'un ~ dbl+lbl  10957   [1] Oui             </span></span>
+<span><span class="co">#&gt;                                                      [2] Non             </span></span>
+<span><span class="co">#&gt;                                                      [6] Réponse invalide</span></span>
+<span><span class="co">#&gt;                                                      [9] Non réponse     </span></span>
+<span><span class="co">#&gt;  452 qep_26a   Nombre de manuels d~ dbl+lbl  35566   [996] Réponse inval~</span></span>
+<span><span class="co">#&gt;                                                      [999] Non réponse   </span></span>
+<span><span class="co">#&gt;  453 qep_26b   Nombre de manuels d~ dbl+lbl  35566   [996] Réponse inval~</span></span>
+<span><span class="co">#&gt;                                                      [999] Non réponse   </span></span>
+<span><span class="co">#&gt;  454 qep_27    Si un élève dispose~ dbl+lbl  35566   [1] Oui             </span></span>
+<span><span class="co">#&gt;                                                      [2] Non             </span></span>
+<span><span class="co">#&gt;                                                      [6] Réponse invalide</span></span>
+<span><span class="co">#&gt;                                                      [9] Non réponse     </span></span>
+<span><span class="co">#&gt;  455 qep_28    Si un élève dispose~ dbl+lbl  35566   [1] Oui             </span></span>
+<span><span class="co">#&gt;                                                      [2] Non             </span></span>
+<span><span class="co">#&gt;                                                      [6] Réponse invalide</span></span>
+<span><span class="co">#&gt;                                                      [9] Non réponse     </span></span>
+<span><span class="co">#&gt;  794 qde_57_08 Dotation des manuel~ dbl+lbl  38847   [1] Oui             </span></span>
+<span><span class="co">#&gt;                                                      [2] Non             </span></span>
+<span><span class="co">#&gt;                                                      [6] Réponse invalide</span></span>
+<span><span class="co">#&gt;                                                      [9] Non réponse</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Pour obtenir un <strong>dictionnaire</strong> de la base, très utile pour rédiger une annexe technique&nbsp;:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">dico</span> <span class="op">&lt;-</span> <span class="fu">labelled</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/labelled/man/look_for.html">generate_dictionary</a></span><span class="op">(</span><span class="va">eleves</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">dico</span> <span class="op">&lt;-</span> <span class="fu">labelled</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/labelled/man/look_for.html">generate_dictionary</a></span><span class="op">(</span><span class="va">eleves</span><span class="op">)</span></span>
 <span><span class="va">dico</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html">select</a></span><span class="op">(</span><span class="va">variable</span>, <span class="va">label</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="va">variable</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"qe6a_06"</span>, <span class="st">"qe6a_07_1"</span>, <span class="st">"qe6a_33"</span>, <span class="st">"qep_14"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 4 × 2</span></span>
 <span><span class="co">#&gt;   variable  label                                                           </span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;     &lt;chr&gt;                                                           </span></span>
-<span><span class="co">#&gt; 1 qe6a_06   As-tu fait le pré-primaire (école maternelle, jardin d'enfants.…</span></span>
-<span><span class="co">#&gt; 2 qe6a_07_1 Type de pré-primaire fréquenté : École maternelle publique ou c…</span></span>
-<span><span class="co">#&gt; 3 qe6a_33   As-tu un manuel de lecture ou de français en classe ?           </span></span>
+<span><span class="co">#&gt; 1 qe6a_06   As-tu fait le pré-primaire (école maternelle, le jardin d'enfan…</span></span>
+<span><span class="co">#&gt; 2 qe6a_07_1 École maternelle publique ou classe préparatoire publique       </span></span>
+<span><span class="co">#&gt; 3 qe6a_33   As-tu un manuel lecture ou de français en classe ?              </span></span>
 <span><span class="co">#&gt; 4 qep_14    Quel est votre statut actuel ?</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -710,42 +781,60 @@ Figure&nbsp;3.1: Le visualiseur de données de RStudio, ouvert par <code>View(ap
 </table>
 <p>Exemple&nbsp;: la question qe6a_34 («&nbsp;Si oui, peux-tu le ramener le soir à la maison&nbsp;?&nbsp;») n’est posée qu’aux élèves qui ont un manuel (qe6a_33 = 1). Dans les fichiers diffusés, les élèves sans manuel y ont le code 9&nbsp;: un 9 ne se lit donc qu’avec son filtre.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/count.html">count</a></span><span class="op">(</span><span class="va">eleves</span>, <span class="va">qe6a_33</span>, <span class="va">qe6a_34</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 5 × 3</span></span>
-<span><span class="co">#&gt;   qe6a_33              qe6a_34             n</span></span>
-<span><span class="co">#&gt;   &lt;dbl+lbl&gt;            &lt;dbl+lbl&gt;       &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1 1 [Oui]              1 [Oui]           887</span></span>
-<span><span class="co">#&gt; 2 1 [Oui]              2 [Non]          1138</span></span>
-<span><span class="co">#&gt; 3 2 [Non]              9 [Non réponse]  1476</span></span>
-<span><span class="co">#&gt; 4 6 [Réponse invalide] 9 [Non réponse]    18</span></span>
-<span><span class="co">#&gt; 5 9 [Non réponse]      9 [Non réponse]    81</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/count.html">count</a></span><span class="op">(</span><span class="va">eleves</span>, <span class="va">qe6a_33</span>, <span class="va">qe6a_34</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 7 × 3</span></span>
+<span><span class="co">#&gt;   qe6a_33              qe6a_34                  n</span></span>
+<span><span class="co">#&gt;   &lt;dbl+lbl&gt;            &lt;dbl+lbl&gt;            &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1 1 [Oui]              1 [Oui]              42259</span></span>
+<span><span class="co">#&gt; 2 1 [Oui]              2 [Non]              19060</span></span>
+<span><span class="co">#&gt; 3 1 [Oui]              6 [Réponse invalide]   333</span></span>
+<span><span class="co">#&gt; 4 1 [Oui]              9 [Non réponse]        992</span></span>
+<span><span class="co">#&gt; 5 2 [Non]              9 [Non réponse]      20786</span></span>
+<span><span class="co">#&gt; 6 6 [Réponse invalide] 9 [Non réponse]        963</span></span>
+<span><span class="co">#&gt; 7 9 [Non réponse]      9 [Non réponse]       1959</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Ce tableau croisé est un <strong>contrôle de cohérence</strong>&nbsp;: tous les élèves sans manuel (qe6a_33 = 2) ont le code 9 à qe6a_34, et ceux qui ont un manuel ont une réponse (1 ou 2)&nbsp;; chez eux, un éventuel code 6 ou 9 serait une vraie réponse invalide ou non-réponse. Les élèves dont la réponse à qe6a_33 est invalide (6) ou absente (9) ont aussi le code 9&nbsp;: on ne sait pas s’ils pouvaient emporter un manuel.</p>
 </section><section id="tris-à-plat-et-tris-croisés" class="level2" data-number="3.6"><h2 data-number="3.6" class="anchored" data-anchor-id="tris-à-plat-et-tris-croisés">
 <span class="header-section-number">3.6</span> Tris à plat et tris croisés</h2>
 <p><code><a href="https://rdrr.io/pkg/dplyr/man/count.html">dplyr::count()</a></code> compte les effectifs de chaque modalité. <code><a href="https://rdrr.io/pkg/forcats/man/as_factor.html">haven::as_factor()</a></code> remplace les codes par leurs libellés, pour un affichage lisible&nbsp;:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/count.html">count</a></span><span class="op">(</span><span class="va">PAYS</span>, sexe <span class="op">=</span> <span class="fu">haven</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/forcats/man/as_factor.html">as_factor</a></span><span class="op">(</span><span class="va">qe6a_03</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 6 × 3</span></span>
-<span><span class="co">#&gt;   PAYS   sexe       n</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;  &lt;fct&gt;  &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1 Pays A Garçon   600</span></span>
-<span><span class="co">#&gt; 2 Pays A Fille    600</span></span>
-<span><span class="co">#&gt; 3 Pays B Garçon   584</span></span>
-<span><span class="co">#&gt; 4 Pays B Fille    616</span></span>
-<span><span class="co">#&gt; 5 Pays C Garçon   612</span></span>
-<span><span class="co">#&gt; 6 Pays C Fille    588</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/count.html">count</a></span><span class="op">(</span>sexe <span class="op">=</span> <span class="fu">haven</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/forcats/man/as_factor.html">as_factor</a></span><span class="op">(</span><span class="va">qe6a_03</span><span class="op">)</span><span class="op">)</span>       <span class="co"># tri à plat</span></span>
+<span><span class="co">#&gt; # A tibble: 3 × 2</span></span>
+<span><span class="co">#&gt;   sexe            n</span></span>
+<span><span class="co">#&gt;   &lt;fct&gt;       &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1 Garçon      42484</span></span>
+<span><span class="co">#&gt; 2 Fille       43862</span></span>
+<span><span class="co">#&gt; 3 Non réponse     6</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/table.html">table</a></span><span class="op">(</span><span class="va">eleves</span><span class="op">$</span><span class="va">PAYS</span>, <span class="fu">haven</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/forcats/man/as_factor.html">as_factor</a></span><span class="op">(</span><span class="va">eleves</span><span class="op">$</span><span class="va">qe6a_03</span><span class="op">)</span><span class="op">)</span>           <span class="co"># tri croisé : pays × sexe</span></span>
+<span><span class="co">#&gt;                </span></span>
+<span><span class="co">#&gt;                 Garçon Fille Non réponse</span></span>
+<span><span class="co">#&gt;   BENIN           2722  2579           0</span></span>
+<span><span class="co">#&gt;   BURUNDI         2406  3392           0</span></span>
+<span><span class="co">#&gt;   CAMEROUN        3373  3428           6</span></span>
+<span><span class="co">#&gt;   CONGO           2137  2357           0</span></span>
+<span><span class="co">#&gt;   CÔTE D'IVOIRE   2272  2335           0</span></span>
+<span><span class="co">#&gt;   DJIBOUTI        1516  1240           0</span></span>
+<span><span class="co">#&gt;   GABON           2188  2313           0</span></span>
+<span><span class="co">#&gt;   GUINEE          2948  2725           0</span></span>
+<span><span class="co">#&gt;   GUINÉE BISSAU   2329  2140           0</span></span>
+<span><span class="co">#&gt;   MADAGASCAR      2747  3155           0</span></span>
+<span><span class="co">#&gt;   MALI            2780  2834           0</span></span>
+<span><span class="co">#&gt;   NIGÉRIA         3707  4234           0</span></span>
+<span><span class="co">#&gt;   SAO TOME        2088  2177           0</span></span>
+<span><span class="co">#&gt;   SENEGAL         2089  2716           0</span></span>
+<span><span class="co">#&gt;   TCHAD           4732  3891           0</span></span>
+<span><span class="co">#&gt;   TOGO            2450  2346           0</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Pour les variables numériques, <code><a href="https://rdrr.io/r/base/summary.html">summary()</a></code> donne les quartiles, la moyenne et les extrêmes&nbsp;:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">eleves</span><span class="op">$</span><span class="va">LECT_PV1</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">eleves</span><span class="op">$</span><span class="va">LECT_PV1</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. </span></span>
-<span><span class="co">#&gt;   176.0   438.1   506.8   506.4   573.0   848.9</span></span>
+<span><span class="co">#&gt;  -307.3   425.5   484.2   491.5   554.3   967.9</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="fu">haven</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/haven/man/zap_labels.html">zap_labels</a></span><span class="op">(</span><span class="va">eleves</span><span class="op">$</span><span class="va">qe6a_02</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. </span></span>
-<span><span class="co">#&gt;   11.00   11.00   12.00   12.06   13.00   14.00</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt;    8.00   11.00   13.00   14.53   14.00   99.00</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Les âges vont de 11 à 14 ans&nbsp;: pas de code 96 ni 99 dans cette variable. Vérifiez-le toujours, car un 99 isolé suffit à fausser une moyenne.</p>
+<p>Le maximum n’est pas un âge&nbsp;: 0 élèves ont le code 96 (réponse invalide) et 1 762 le code 99 (non-réponse). Hors de ces codes, les âges déclarés vont de 8 à 29 ans, et la moyenne affichée est faussée. Vérifiez-le toujours, car un 99 isolé suffit à fausser une moyenne.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -761,7 +850,8 @@ Figure&nbsp;3.1: Le visualiseur de données de RStudio, ouvert par <code>View(ap
 </div>
 </section><section id="à-retenir" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="à-retenir">À retenir</h2>
 <ul>
-<li>Un fichier par niveau&nbsp;: élève, parents, enseignant et directeur sur la même ligne&nbsp;; scores, indices et poids à la fin.</li>
+<li>Un fichier par niveau&nbsp;: élève, parents, enseignant et directeur sur la même ligne, avec les scores, les indices et les poids.</li>
+<li>On explore la structure (<code><a href="https://rdrr.io/r/base/dim.html">dim()</a></code>, <code><a href="https://rdrr.io/r/base/names.html">names()</a></code>, <code><a href="https://rdrr.io/pkg/labelled/man/look_for.html">labelled::look_for()</a></code>) et des effectifs (<code><a href="https://rdrr.io/pkg/dplyr/man/count.html">dplyr::count()</a></code>)&nbsp;; les lignes d’élèves restent sur votre poste.</li>
 <li>
 <code><a href="https://rdrr.io/pkg/haven/man/read_dta.html">haven::read_dta()</a></code> importe&nbsp;; <code><a href="https://rdrr.io/pkg/labelled/man/var_label.html">labelled::var_label()</a></code>, <code><a href="https://rdrr.io/pkg/labelled/man/val_labels.html">labelled::val_labels()</a></code> et <code><a href="https://rdrr.io/pkg/labelled/man/look_for.html">labelled::look_for()</a></code> lisent les étiquettes&nbsp;; <code><a href="https://rdrr.io/pkg/forcats/man/as_factor.html">haven::as_factor()</a></code> les affiche.</li>
 <li>Codes 6 (réponse invalide) et 9 (non-réponse, ou non concerné par une question filtrée), cases vides&nbsp;: repérez-les dès l’exploration.</li>
@@ -771,7 +861,7 @@ Figure&nbsp;3.1: Le visualiseur de données de RStudio, ouvert par <code>View(ap
 <p><strong>Exercice 3.1 (Essentiel).</strong> Construisez une table des écoles (une ligne par école) avec <code><a href="https://rdrr.io/pkg/dplyr/man/distinct.html">dplyr::distinct()</a></code>. Combien d’écoles contient-elle&nbsp;? Quelles sont l’étiquette et les modalités de <code>qde_19</code>&nbsp;? Comptez les écoles par localisation, avec les libellés.</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -780,37 +870,37 @@ Figure&nbsp;3.1: Le visualiseur de données de RStudio, ouvert par <code>View(ap
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ecoles</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/distinct.html">distinct</a></span><span class="op">(</span><span class="va">ID_PAYS</span>, <span class="va">ID_ECOLE</span>, .keep_all <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ecoles</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/distinct.html">distinct</a></span><span class="op">(</span><span class="va">ID_PAYS</span>, <span class="va">ID_ECOLE</span>, .keep_all <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">ecoles</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 180</span></span>
+<span><span class="co">#&gt; [1] 3612</span></span>
 <span><span class="fu">labelled</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/labelled/man/var_label.html">var_label</a></span><span class="op">(</span><span class="va">ecoles</span><span class="op">$</span><span class="va">qde_19</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "Votre école est située dans... ?"</span></span>
 <span><span class="fu">labelled</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/labelled/man/val_labels.html">val_labels</a></span><span class="op">(</span><span class="va">ecoles</span><span class="op">$</span><span class="va">qde_19</span><span class="op">)</span></span>
-<span><span class="co">#&gt;                                                          Une ville </span></span>
-<span><span class="co">#&gt;                                                                  1 </span></span>
-<span><span class="co">#&gt;                                       Une banlieue de grande ville </span></span>
-<span><span class="co">#&gt;                                                                  2 </span></span>
-<span><span class="co">#&gt;              Un grand village (plusieurs centaines de concessions) </span></span>
-<span><span class="co">#&gt;                                                                  3 </span></span>
-<span><span class="co">#&gt; Un petit village (plusieurs dizaines de concessions ou campements) </span></span>
-<span><span class="co">#&gt;                                                                  4 </span></span>
-<span><span class="co">#&gt;                                                   Réponse invalide </span></span>
-<span><span class="co">#&gt;                                                                  6 </span></span>
-<span><span class="co">#&gt;                                                        Non réponse </span></span>
-<span><span class="co">#&gt;                                                                  9</span></span>
+<span><span class="co">#&gt;                                                         Une ville </span></span>
+<span><span class="co">#&gt;                                                                 1 </span></span>
+<span><span class="co">#&gt;                                      Une banlieue de grande ville </span></span>
+<span><span class="co">#&gt;                                                                 2 </span></span>
+<span><span class="co">#&gt;              Un grand village(plusieurs centaines de concessions) </span></span>
+<span><span class="co">#&gt;                                                                 3 </span></span>
+<span><span class="co">#&gt; Un petit village(plusieurs dizaines de concessions ou campements) </span></span>
+<span><span class="co">#&gt;                                                                 4 </span></span>
+<span><span class="co">#&gt;                                                  Réponse invalide </span></span>
+<span><span class="co">#&gt;                                                                 6 </span></span>
+<span><span class="co">#&gt;                                                       Non réponse </span></span>
+<span><span class="co">#&gt;                                                                 9</span></span>
 <span><span class="va">ecoles</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/count.html">count</a></span><span class="op">(</span>localisation <span class="op">=</span> <span class="fu">haven</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/forcats/man/as_factor.html">as_factor</a></span><span class="op">(</span><span class="va">qde_19</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 4 × 2</span></span>
-<span><span class="co">#&gt;   localisation                                                           n</span></span>
-<span><span class="co">#&gt;   &lt;fct&gt;                                                              &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1 Une ville                                                             60</span></span>
-<span><span class="co">#&gt; 2 Une banlieue de grande ville                                          42</span></span>
-<span><span class="co">#&gt; 3 Un grand village (plusieurs centaines de concessions)                 27</span></span>
-<span><span class="co">#&gt; 4 Un petit village (plusieurs dizaines de concessions ou campements)    51</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt;   localisation                                                          n</span></span>
+<span><span class="co">#&gt;   &lt;fct&gt;                                                             &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1 Une ville                                                          1562</span></span>
+<span><span class="co">#&gt; 2 Une banlieue de grande ville                                        278</span></span>
+<span><span class="co">#&gt; 3 Un grand village(plusieurs centaines de concessions)               1070</span></span>
+<span><span class="co">#&gt; 4 Un petit village(plusieurs dizaines de concessions ou campements)   702</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><code>dplyr::distinct(..., .keep_all = TRUE)</code> garde la première ligne de chaque école&nbsp;: les variables du directeur (<code>qde_</code>) sont identiques pour tous ses élèves.</p>
+<p><code>dplyr::distinct(..., .keep_all = TRUE)</code> garde la première ligne de chaque école&nbsp;: les variables du directeur (<code>qde_</code>) sont en principe identiques pour tous ses élèves (le chapitre 6 le vérifie).</p>
 </div>
 </div>
 </div>
@@ -818,7 +908,7 @@ Figure&nbsp;3.1: Le visualiseur de données de RStudio, ouvert par <code>View(ap
 <p><strong>Exercice 3.2 (Essentiel).</strong> La question qe6a_07_1 («&nbsp;École maternelle publique&nbsp;») n’est posée qu’aux élèves qui ont fait le pré-primaire (qe6a_06 = 1). Vérifiez avec un tri croisé que le filtre est respecté.</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -827,18 +917,20 @@ Figure&nbsp;3.1: Le visualiseur de données de RStudio, ouvert par <code>View(ap
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/count.html">count</a></span><span class="op">(</span><span class="va">qe6a_06</span>, <span class="va">qe6a_07_1</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 5 × 3</span></span>
-<span><span class="co">#&gt;   qe6a_06              qe6a_07_1           n</span></span>
-<span><span class="co">#&gt;   &lt;dbl+lbl&gt;            &lt;dbl+lbl&gt;       &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1 1 [Oui]              1 [Oui]           503</span></span>
-<span><span class="co">#&gt; 2 1 [Oui]              2 [Non]           675</span></span>
-<span><span class="co">#&gt; 3 2 [Non]              9 [Non réponse]  2284</span></span>
-<span><span class="co">#&gt; 4 6 [Réponse invalide] 9 [Non réponse]    29</span></span>
-<span><span class="co">#&gt; 5 9 [Non réponse]      9 [Non réponse]   109</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/count.html">count</a></span><span class="op">(</span><span class="va">qe6a_06</span>, <span class="va">qe6a_07_1</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 7 × 3</span></span>
+<span><span class="co">#&gt;   qe6a_06                 qe6a_07_1                n</span></span>
+<span><span class="co">#&gt;   &lt;dbl+lbl&gt;               &lt;dbl+lbl&gt;            &lt;int&gt;</span></span>
+<span><span class="co">#&gt; 1 1 [1. Oui]              1 [Oui]              19537</span></span>
+<span><span class="co">#&gt; 2 1 [1. Oui]              2 [Non]              16728</span></span>
+<span><span class="co">#&gt; 3 1 [1. Oui]              6 [Réponse invalide]   234</span></span>
+<span><span class="co">#&gt; 4 1 [1. Oui]              9 [Non réponse]       4058</span></span>
+<span><span class="co">#&gt; 5 2 [2. Non]              9 [Non réponse]      39380</span></span>
+<span><span class="co">#&gt; 6 6 [6. Réponse invalide] 9 [Non réponse]        822</span></span>
+<span><span class="co">#&gt; 7 9 [9. Non réponse]      9 [Non réponse]       5593</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Tous les élèves avec qe6a_06 = 2 (non), 6 ou 9 ont le code 9 à qe6a_07_1 (non concernés)&nbsp;; ceux qui ont fait le pré-primaire ont une réponse (un éventuel code 6 ou 9 serait chez eux une vraie non-réponse)&nbsp;: le filtre est respecté. Une ligne «&nbsp;qe6a_06 = 2 et qe6a_07_1 = 1&nbsp;» serait une incohérence à signaler dans le rapport de contrôle de qualité.</p>
 </div>
@@ -848,7 +940,7 @@ Figure&nbsp;3.1: Le visualiseur de données de RStudio, ouvert par <code>View(ap
 <p><strong>Exercice 3.3 (Avancé).</strong> Produisez le dictionnaire de toutes les variables <code>qep_</code> et enregistrez-le dans <code>sorties/dictionnaire_enseignant.csv</code>. Quelles variables utilisent les codes réservés à deux chiffres (96 et 99)&nbsp;? Lesquelles n’ont aucun code réservé, et pourquoi&nbsp;?</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -857,18 +949,21 @@ Figure&nbsp;3.1: Le visualiseur de données de RStudio, ouvert par <code>View(ap
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ens</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html">select</a></span><span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/tidyselect/man/starts_with.html">starts_with</a></span><span class="op">(</span><span class="st">"qep_"</span><span class="op">)</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ens</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html">select</a></span><span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/tidyselect/man/starts_with.html">starts_with</a></span><span class="op">(</span><span class="st">"qep_"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">dico_ens</span> <span class="op">&lt;-</span> <span class="fu">labelled</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/labelled/man/look_for.html">generate_dictionary</a></span><span class="op">(</span><span class="va">ens</span><span class="op">)</span></span>
-<span><span class="co"># write.csv2(dico_ens |&gt; convert_list_columns_to_character(), "sorties/dictionnaire_enseignant.csv")</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">ens</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html">vapply</a></span><span class="op">(</span><span class="va">ens</span>, \<span class="op">(</span><span class="va">v</span><span class="op">)</span> <span class="fl">99</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu">labelled</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/labelled/man/val_labels.html">val_labels</a></span><span class="op">(</span><span class="va">v</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/logical.html">logical</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt; [1] "qep_05" "qep_14"</span></span>
+<span><span class="co"># utils::write.csv2(labelled::convert_list_columns_to_character(dico_ens),</span></span>
+<span><span class="co">#                   "sorties/dictionnaire_enseignant.csv", row.names = FALSE)</span></span>
+<span><span class="va">codes_99</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">ens</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html">vapply</a></span><span class="op">(</span><span class="va">ens</span>, \<span class="op">(</span><span class="va">v</span><span class="op">)</span> <span class="fl">99</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu">labelled</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/labelled/man/val_labels.html">val_labels</a></span><span class="op">(</span><span class="va">v</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/logical.html">logical</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="va">codes_99</span></span>
+<span><span class="co">#&gt; [1] "qep_02" "qep_05" "qep_06" "qep_10" "qep_11" "qep_14" "qep_15"</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">ens</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html">vapply</a></span><span class="op">(</span><span class="va">ens</span>, \<span class="op">(</span><span class="va">v</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/NULL.html">is.null</a></span><span class="op">(</span><span class="fu">labelled</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/labelled/man/val_labels.html">val_labels</a></span><span class="op">(</span><span class="va">v</span><span class="op">)</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/logical.html">logical</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt; [1] "qep_02"  "qep_10"  "qep_11"  "qep_15"  "qep_23a" "qep_23b"</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; [1] "qep_07"     "qep_13_1_2" "qep_13_2_2" "qep_16"     "qep_48"    </span></span>
+<span><span class="co">#&gt; [6] "qep_53"</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><code>qep_05</code> (durée de formation) et <code>qep_14</code> (statut) ont plus de cinq modalités&nbsp;: leurs codes réservés sont 96 et 99. Les variables numériques (âge, années d’ancienneté, absences, effectifs) n’ont pas de code réservé&nbsp;: 6 ou 9 ans d’ancienneté sont de vraies valeurs. <code><a href="https://rdrr.io/r/utils/write.table.html">utils::write.csv2()</a></code> écrit un CSV avec point-virgule et virgule décimale, qu’Excel en français ouvre directement.</p>
+<p><code>qep_05</code> (durée de formation) et <code>qep_14</code> (statut) ont plus de cinq modalités&nbsp;: leurs codes réservés sont 96 et 99. Les variables numériques (âge, années d’ancienneté, absences, effectifs) n’ont pas de code réservé à un chiffre&nbsp;: 6 ou 9 ans d’ancienneté sont de vraies valeurs. Certaines ont pourtant les codes 96 et 99 dans leurs étiquettes, comme l’ancienneté dans l’école (qep_11)&nbsp;; d’autres n’ont aucune étiquette. Regardez leur distribution avant de recoder (chapitre 5). <code><a href="https://rdrr.io/pkg/labelled/man/look_for.html">labelled::generate_dictionary()</a></code> range les modalités dans des colonnes de type liste&nbsp;: <code><a href="https://rdrr.io/pkg/labelled/man/look_for.html">labelled::convert_list_columns_to_character()</a></code> les convertit en texte avant l’export. <code><a href="https://rdrr.io/r/utils/write.table.html">utils::write.csv2()</a></code> écrit un CSV avec point-virgule et virgule décimale, qu’Excel en français ouvre directement.</p>
 </div>
 </div>
 </div>
@@ -1293,7 +1388,7 @@ Figure&nbsp;3.1: Le visualiseur de données de RStudio, ouvert par <code>View(ap
 <p><img src="_commun/logo-cres.svg" class="img-fluid" alt="Logo du CRES"><img src="_commun/logo-gates.png" class="img-fluid" alt="Logo de la Fondation Gates"><img src="_commun/logo-confemen-pasec.png" class="img-fluid" alt="Logo de la CONFEMEN et du PASEC"></p>
 </div>
     <div class="nav-footer-right">
-<p>Résultats agrégés&nbsp;: PASEC2024, calculs de l’atelier&nbsp;; lignes d’élèves simulées</p>
+<p>Résultats agrégés&nbsp;: PASEC2024, calculs de l’atelier&nbsp;; aucune donnée individuelle publiée</p>
 </div>
   </div>
 </footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});

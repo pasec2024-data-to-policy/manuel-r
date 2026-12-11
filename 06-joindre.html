@@ -416,7 +416,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   
 
 
-</header><div class="callout callout-style-default callout-tip callout-titled">
+</header><div class="cell" data-layout-align="center">
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Les résultats de ce chapitre
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Les résultats affichés sont calculés par l’atelier sur les micro-données PASEC2024 (16 pays, fin du primaire). Aucune donnée individuelle n’est publiée&nbsp;: les sorties montrent la structure du fichier, des effectifs et des résultats agrégés, jamais une ligne d’élève. Sur le jeu simulé de l’atelier, le même code donne d’autres chiffres&nbsp;; la démarche est la même.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -440,7 +455,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure"><p><img src="06-joindre_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Schéma : pays, écoles, classes, élèves" width="672"></p>
+<figure class="figure"><p><img src="06-joindre_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Schéma : pays, écoles, classes, élèves" width="672"></p>
 </figure>
 </div>
 </div>
@@ -467,21 +482,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="header-section-number">6.2</span> La clé d’une école</h2>
 <p>Une <strong>clé</strong> identifie chaque ligne de façon unique. Dans le fichier PASEC2024, <code>ID_ECOLE</code> est numéroté <strong>dans chaque pays</strong>&nbsp;: la clé d’une école est le couple <code>ID_PAYS</code> + <code>ID_ECOLE</code>.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/count.html">count</a></span><span class="op">(</span><span class="va">ID_ECOLE</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">utils</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="fl">3</span><span class="op">)</span>              <span class="co"># l'école n° 1 compte... 60 élèves ?</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 2</span></span>
-<span><span class="co">#&gt;   ID_ECOLE     n</span></span>
-<span><span class="co">#&gt;      &lt;dbl&gt; &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1        1    60</span></span>
-<span><span class="co">#&gt; 2        2    60</span></span>
-<span><span class="co">#&gt; 3        3    60</span></span>
-<span><span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/count.html">count</a></span><span class="op">(</span><span class="va">ID_PAYS</span>, <span class="va">ID_ECOLE</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">utils</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="fl">3</span><span class="op">)</span>     <span class="co"># non : 20 élèves dans chacun des 3 pays</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 3</span></span>
-<span><span class="co">#&gt;   ID_PAYS ID_ECOLE     n</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;      &lt;dbl&gt; &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1 PYA            1    20</span></span>
-<span><span class="co">#&gt; 2 PYA            2    20</span></span>
-<span><span class="co">#&gt; 3 PYA            3    20</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">par_numero</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/count.html">count</a></span><span class="op">(</span><span class="va">ID_ECOLE</span><span class="op">)</span>              <span class="co"># clé incomplète</span></span>
+<span><span class="va">par_ecole</span>  <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/count.html">count</a></span><span class="op">(</span><span class="va">ID_PAYS</span>, <span class="va">ID_ECOLE</span><span class="op">)</span>     <span class="co"># clé complète</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>numeros <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">par_numero</span><span class="op">)</span>, ecoles <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">par_ecole</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; numeros  ecoles </span></span>
+<span><span class="co">#&gt;    1553    3612</span></span>
+<span><span class="co"># Nombre de pays qui utilisent un même numéro d'école</span></span>
+<span><span class="va">pays_par_numero</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/distinct.html">distinct</a></span><span class="op">(</span><span class="va">ID_PAYS</span>, <span class="va">ID_ECOLE</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/count.html">count</a></span><span class="op">(</span><span class="va">ID_ECOLE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">pays_par_numero</span><span class="op">$</span><span class="va">n</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 13</span></span>
+<span><span class="co"># Élèves évalués par « école » : par numéro seul, puis avec la clé complète</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">par_numero</span><span class="op">$</span><span class="va">n</span><span class="op">)</span></span>
+<span><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. </span></span>
+<span><span class="co">#&gt;     7.0    27.0    28.0    55.6    77.0   327.0</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">par_ecole</span><span class="op">$</span><span class="va">n</span><span class="op">)</span></span>
+<span><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. </span></span>
+<span><span class="co">#&gt;    7.00   21.00   27.00   23.91   28.00   56.00</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>Compté par <code>ID_ECOLE</code> seul, un numéro d’école réunit jusqu’à 327 élèves&nbsp;: c’est qu’un même numéro désigne jusqu’à 13 écoles, une par pays. Avec la clé complète, le fichier compte 3 612 écoles, qui ont de 7 à 56 élèves évalués (médiane&nbsp;: 27).</p>
 </section><section id="du-niveau-élève-au-niveau-école" class="level2" data-number="6.3"><h2 data-number="6.3" class="anchored" data-anchor-id="du-niveau-élève-au-niveau-école">
 <span class="header-section-number">6.3</span> Du niveau élève au niveau école</h2>
 <section id="une-ligne-par-école" class="level3" data-number="6.3.1"><h3 data-number="6.3.1" class="anchored" data-anchor-id="une-ligne-par-école">
@@ -492,20 +510,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/distinct.html">distinct</a></span><span class="op">(</span><span class="va">ID_PAYS</span>, <span class="va">ID_ECOLE</span>, .keep_all <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html">select</a></span><span class="op">(</span><span class="va">PAYS</span>, <span class="va">ID_PAYS</span>, <span class="va">ID_STRATE</span>, <span class="va">ID_ECOLE</span>, <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/tidyselect/man/starts_with.html">starts_with</a></span><span class="op">(</span><span class="st">"qde_"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html">dim</a></span><span class="op">(</span><span class="va">ecoles</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 180  13</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; [1] 3612  328</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Ce raccourci n’est valable que si les variables du directeur sont <strong>identiques pour tous les élèves</strong> de l’école. Vérifions-le&nbsp;:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">incoherences</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/group_by.html">group_by</a></span><span class="op">(</span><span class="va">ID_PAYS</span>, <span class="va">ID_ECOLE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/summarise.html">summarise</a></span><span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/across.html">across</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">qde_10</span>, <span class="va">qde_19</span>, <span class="va">qde_101</span>, <span class="va">qep_14</span><span class="op">)</span>, <span class="fu">dplyr</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/dplyr/man/n_distinct.html">n_distinct</a></span><span class="op">)</span>, .groups <span class="op">=</span> <span class="st">"drop"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/summarise.html">summarise</a></span><span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/across.html">across</a></span><span class="op">(</span><span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">ID_PAYS</span>, <span class="va">ID_ECOLE</span><span class="op">)</span>, \<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">x</span> <span class="op">&gt;</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">incoherences</span></span>
 <span><span class="co">#&gt; # A tibble: 1 × 4</span></span>
 <span><span class="co">#&gt;   qde_10 qde_19 qde_101 qep_14</span></span>
 <span><span class="co">#&gt;    &lt;int&gt;  &lt;int&gt;   &lt;int&gt;  &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1      0      0       0      0</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; 1      8     17      19     24</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Zéro partout&nbsp;: aucune école n’a de réponses contradictoires. La fonction de l’atelier <code>pasec_controle_coherence_ecole()</code> fait ce contrôle sur autant de variables qu’on veut (annexe F et TP 8).</p>
+<p>Le tableau compte, pour chaque variable, les écoles dont les élèves n’ont pas tous la même réponse&nbsp;: 68 cas au total, à examiner avant de passer au niveau école. La fonction de l’atelier <code>pasec_controle_coherence_ecole()</code> fait ce contrôle sur autant de variables qu’on veut (annexe F et TP 8).</p>
 </section><section id="agréger-des-indicateurs-décole" class="level3" data-number="6.3.2"><h3 data-number="6.3.2" class="anchored" data-anchor-id="agréger-des-indicateurs-décole">
 <span class="header-section-number">6.3.2</span> Agréger&nbsp;: des indicateurs d’école</h3>
 <p><code><a href="https://rdrr.io/pkg/dplyr/man/group_by.html">dplyr::group_by()</a></code> + <code><a href="https://rdrr.io/pkg/dplyr/man/summarise.html">dplyr::summarise()</a></code> calcule des indicateurs au niveau de l’école à partir des élèves&nbsp;:</p>
@@ -516,16 +535,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/summarise.html">summarise</a></span><span class="op">(</span>n_evalues <span class="op">=</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/context.html">n</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>            part_faim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">faim_souvent</span><span class="op">)</span>,</span>
 <span>            score_moyen_pv1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">LECT_PV1</span><span class="op">)</span>, .groups <span class="op">=</span> <span class="st">"drop"</span><span class="op">)</span></span>
-<span><span class="fu">utils</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">indic_ecole</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 6 × 5</span></span>
-<span><span class="co">#&gt;   ID_PAYS ID_ECOLE n_evalues part_faim score_moyen_pv1</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;      &lt;dbl&gt;     &lt;int&gt;     &lt;dbl&gt;           &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 PYA            1        20      0.2             420.</span></span>
-<span><span class="co">#&gt; 2 PYA            2        20      0.2             542.</span></span>
-<span><span class="co">#&gt; 3 PYA            3        20      0.15            564.</span></span>
-<span><span class="co">#&gt; 4 PYA            4        20      0.2             575.</span></span>
-<span><span class="co">#&gt; 5 PYA            5        20      0.25            520.</span></span>
-<span><span class="co">#&gt; 6 PYA            6        20      0.2             534.</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu"><a href="https://rdrr.io/r/base/dim.html">dim</a></span><span class="op">(</span><span class="va">indic_ecole</span><span class="op">)</span>                     <span class="co"># une ligne par école</span></span>
+<span><span class="co">#&gt; [1] 3612    5</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">indic_ecole</span><span class="op">$</span><span class="va">part_faim</span><span class="op">)</span>       <span class="co"># part des élèves qui ont souvent faim, d'une école à l'autre</span></span>
+<span><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. </span></span>
+<span><span class="co">#&gt;  0.0000  0.1818  0.3571  0.3943  0.5714  1.0000</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section></section><section id="joindre-une-table-dplyrleft_join" class="level2" data-number="6.4"><h2 data-number="6.4" class="anchored" data-anchor-id="joindre-une-table-dplyrleft_join">
 <span class="header-section-number">6.4</span> Joindre une table&nbsp;: <code>dplyr::left_join()</code>
@@ -537,7 +551,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>            by <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"ID_PAYS"</span>, <span class="st">"ID_ECOLE"</span><span class="op">)</span>, relationship <span class="op">=</span> <span class="st">"many-to-one"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>avant <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">eleves</span><span class="op">)</span>, apres <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">base</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; avant apres </span></span>
-<span><span class="co">#&gt;  3600  3600</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; 86352 86352</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Le nombre de lignes n’a pas changé&nbsp;: aucun élève perdu, aucun dupliqué. <strong>Faites cette vérification après chaque jointure.</strong> L’option <code>relationship = "many-to-one"</code> arrête le script si la table de droite contient une école en double.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
@@ -550,7 +564,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Joindre par <code>ID_ECOLE</code> seul relie chaque élève aux trois écoles qui portent son numéro, une par pays&nbsp;: la base est <strong>triplée</strong>, sans message d’erreur si l’on n’a pas indiqué <code>relationship</code>.</p>
+<p>Joindre par <code>ID_ECOLE</code> seul relie chaque élève à toutes les écoles qui portent son numéro, une par pays (jusqu’à 13 ici)&nbsp;: la base est <strong>démultipliée</strong>, sans message d’erreur si l’on n’a pas indiqué <code>relationship</code>.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate-joins.html">left_join</a></span><span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html">select</a></span><span class="op">(</span><span class="va">indic_ecole</span>, <span class="va">ID_ECOLE</span>, <span class="va">part_faim</span><span class="op">)</span>, by <span class="op">=</span> <span class="st">"ID_ECOLE"</span>,</span>
 <span>                    relationship <span class="op">=</span> <span class="st">"many-to-one"</span><span class="op">)</span></span>
@@ -593,11 +607,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <p>Exemple avec une table externe&nbsp;: un fichier administratif qui ne couvre qu’une partie des écoles.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">admin</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/tibble/man/tibble.html">tibble</a></span><span class="op">(</span>ID_PAYS <span class="op">=</span> <span class="st">"PYA"</span>, ID_ECOLE <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">50</span>, enseignants_admin <span class="op">=</span> <span class="fl">6</span><span class="op">)</span>   <span class="co"># table fictive</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Table fictive : 50 écoles d'un seul pays, avec un nombre d'enseignants</span></span>
+<span><span class="va">admin</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/distinct.html">distinct</a></span><span class="op">(</span><span class="va">ID_PAYS</span>, <span class="va">ID_ECOLE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="va">ID_PAYS</span> <span class="op">==</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/nth.html">first</a></span><span class="op">(</span><span class="va">ID_PAYS</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/slice.html">slice_head</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">50</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span>enseignants_admin <span class="op">=</span> <span class="fl">6</span><span class="op">)</span></span>
 <span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter-joins.html">anti_join</a></span><span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/distinct.html">distinct</a></span><span class="op">(</span><span class="va">eleves</span>, <span class="va">ID_PAYS</span>, <span class="va">ID_ECOLE</span><span class="op">)</span>, <span class="va">admin</span>, by <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"ID_PAYS"</span>, <span class="st">"ID_ECOLE"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 130</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; [1] 3562</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>130 écoles du fichier PASEC n’ont pas de correspondance dans la table administrative&nbsp;: <code><a href="https://rdrr.io/pkg/dplyr/man/filter-joins.html">dplyr::anti_join()</a></code> le révèle avant toute analyse.</p>
+<p>3 562 écoles du fichier PASEC n’ont pas de correspondance dans la table administrative&nbsp;: <code><a href="https://rdrr.io/pkg/dplyr/man/filter-joins.html">dplyr::anti_join()</a></code> le révèle avant toute analyse. La table fictive reprend les identifiants du fichier&nbsp;; une vraie table administrative doit avoir des colonnes <code>ID_PAYS</code> et <code>ID_ECOLE</code> du même type (nombre ou texte) que le fichier PASEC, sinon la jointure s’arrête sur une erreur.</p>
 </section><section id="format-large-et-format-long" class="level2" data-number="6.5"><h2 data-number="6.5" class="anchored" data-anchor-id="format-large-et-format-long">
 <span class="header-section-number">6.5</span> Format large et format long</h2>
 <p>Les valeurs plausibles sont en format <strong>large</strong>&nbsp;: une colonne par valeur plausible et par domaine. Pour certains graphiques ou contrôles, le format <strong>long</strong> (une ligne par élève et par valeur plausible) est plus pratique.</p>
@@ -610,18 +629,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>    names_pattern <span class="op">=</span> <span class="st">"(LECT|MATHS)_PV(\\d)"</span>,</span>
 <span>    values_to <span class="op">=</span> <span class="st">"score"</span></span>
 <span>  <span class="op">)</span></span>
-<span><span class="fu">utils</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">long</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 6 × 5</span></span>
-<span><span class="co">#&gt;   ID_TOT   PAYS   domaine pv    score</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;    &lt;chr&gt;  &lt;chr&gt;   &lt;chr&gt; &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 PYA00101 Pays A LECT    1      391.</span></span>
-<span><span class="co">#&gt; 2 PYA00101 Pays A LECT    2      424.</span></span>
-<span><span class="co">#&gt; 3 PYA00101 Pays A LECT    3      409.</span></span>
-<span><span class="co">#&gt; 4 PYA00101 Pays A LECT    4      399.</span></span>
-<span><span class="co">#&gt; 5 PYA00101 Pays A LECT    5      381.</span></span>
-<span><span class="co">#&gt; 6 PYA00101 Pays A MATHS   1      331.</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">long</span><span class="op">)</span>        <span class="co"># 3 600 élèves × 2 domaines × 5 PV</span></span>
-<span><span class="co">#&gt; [1] 36000</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/count.html">count</a></span><span class="op">(</span><span class="va">long</span>, <span class="va">domaine</span>, <span class="va">pv</span><span class="op">)</span>       <span class="co"># une ligne par élève, domaine et valeur plausible</span></span>
+<span><span class="co">#&gt; # A tibble: 10 × 3</span></span>
+<span><span class="co">#&gt;    domaine pv        n</span></span>
+<span><span class="co">#&gt;    &lt;chr&gt;   &lt;chr&gt; &lt;int&gt;</span></span>
+<span><span class="co">#&gt;  1 LECT    1     86352</span></span>
+<span><span class="co">#&gt;  2 LECT    2     86352</span></span>
+<span><span class="co">#&gt;  3 LECT    3     86352</span></span>
+<span><span class="co">#&gt;  4 LECT    4     86352</span></span>
+<span><span class="co">#&gt;  5 LECT    5     86352</span></span>
+<span><span class="co">#&gt;  6 MATHS   1     86352</span></span>
+<span><span class="co">#&gt;  7 MATHS   2     86352</span></span>
+<span><span class="co">#&gt;  8 MATHS   3     86352</span></span>
+<span><span class="co">#&gt;  9 MATHS   4     86352</span></span>
+<span><span class="co">#&gt; 10 MATHS   5     86352</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">long</span><span class="op">)</span> <span class="op">==</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">eleves</span><span class="op">)</span> <span class="op">*</span> <span class="fl">2</span> <span class="op">*</span> <span class="fl">5</span>    <span class="co"># élèves × 2 domaines × 5 PV</span></span>
+<span><span class="co">#&gt; [1] TRUE</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Un usage immédiat&nbsp;: vérifier que les cinq valeurs plausibles ont des distributions semblables.</p>
 <div class="cell" data-layout-align="center">
@@ -632,11 +655,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span><span class="co">#&gt; # A tibble: 5 × 5</span></span>
 <span><span class="co">#&gt;   pv    moyenne_LECT moyenne_MATHS ecart_type_LECT ecart_type_MATHS</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;        &lt;dbl&gt;         &lt;dbl&gt;           &lt;dbl&gt;            &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 1             506.          473.           101.              98.6</span></span>
-<span><span class="co">#&gt; 2 2             506.          472.            99.5             99.0</span></span>
-<span><span class="co">#&gt; 3 3             507.          474.            99.4             99.5</span></span>
-<span><span class="co">#&gt; 4 4             507.          473.           100.              99.3</span></span>
-<span><span class="co">#&gt; 5 5             507.          473.            99.0             98.7</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; 1 1             491.          470.            96.6             79.2</span></span>
+<span><span class="co">#&gt; 2 2             492.          470.            96.7             79.1</span></span>
+<span><span class="co">#&gt; 3 3             492.          470.            96.6             79.2</span></span>
+<span><span class="co">#&gt; 4 4             492.          470.            96.7             79.0</span></span>
+<span><span class="co">#&gt; 5 5             492.          470.            96.6             79.1</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><code><a href="https://rdrr.io/pkg/tidyr/man/pivot_wider.html">tidyr::pivot_wider()</a></code> fait l’opération inverse&nbsp;: il étale une colonne en plusieurs.</p>
 </section><section id="enregistrer-la-base-analytique" class="level2" data-number="6.6"><h2 data-number="6.6" class="anchored" data-anchor-id="enregistrer-la-base-analytique">
@@ -668,7 +691,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Exercice 6.1 (Essentiel).</strong> Construisez une table des écoles avec le statut de l’enseignant (qep_14) et la localisation (qde_19). Comptez les écoles par statut d’enseignant, puis les <strong>élèves</strong> par statut d’enseignant.</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -677,28 +700,40 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ecoles</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/distinct.html">distinct</a></span><span class="op">(</span><span class="va">ID_PAYS</span>, <span class="va">ID_ECOLE</span>, .keep_all <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html">select</a></span><span class="op">(</span><span class="va">ID_PAYS</span>, <span class="va">ID_ECOLE</span>, <span class="va">qep_14</span>, <span class="va">qde_19</span><span class="op">)</span></span>
 <span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/count.html">count</a></span><span class="op">(</span><span class="va">ecoles</span>, statut <span class="op">=</span> <span class="fu">haven</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/forcats/man/as_factor.html">as_factor</a></span><span class="op">(</span><span class="va">qep_14</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 4 × 2</span></span>
-<span><span class="co">#&gt;   statut                                                   n</span></span>
-<span><span class="co">#&gt;   &lt;fct&gt;                                                &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1 Enseignant fonctionnaire / Agent permanent de l'État    78</span></span>
-<span><span class="co">#&gt; 2 Enseignant contractuel / Agent contractuel de l'État    56</span></span>
-<span><span class="co">#&gt; 3 Enseignant du privé                                     34</span></span>
-<span><span class="co">#&gt; 4 Enseignant communautaire                                12</span></span>
+<span><span class="co">#&gt; # A tibble: 10 × 2</span></span>
+<span><span class="co">#&gt;    statut                                                                  n</span></span>
+<span><span class="co">#&gt;    &lt;fct&gt;                                                               &lt;int&gt;</span></span>
+<span><span class="co">#&gt;  1 Enseignant fonctionnaire / Agent permanent de l'État ou des collec…  1562</span></span>
+<span><span class="co">#&gt;  2 Enseignant contractuel / Agent contractuel de l'État ou des collec…   340</span></span>
+<span><span class="co">#&gt;  3 Enseignant du privé / Recruté et pris en charge par les fonds de l…   627</span></span>
+<span><span class="co">#&gt;  4 Enseignant communautaire / Recruté et pris en charge par la commun…   263</span></span>
+<span><span class="co">#&gt;  5 Enseignant volontaire                                                  68</span></span>
+<span><span class="co">#&gt;  6 En voie de nomination, reversement ou intégration                      44</span></span>
+<span><span class="co">#&gt;  7 Autre                                                                  31</span></span>
+<span><span class="co">#&gt;  8 Réponse invalide                                                       13</span></span>
+<span><span class="co">#&gt;  9 Non réponse                                                           206</span></span>
+<span><span class="co">#&gt; 10 &lt;NA&gt;                                                                  458</span></span>
 <span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/count.html">count</a></span><span class="op">(</span><span class="va">eleves</span>, statut <span class="op">=</span> <span class="fu">haven</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/forcats/man/as_factor.html">as_factor</a></span><span class="op">(</span><span class="va">qep_14</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 4 × 2</span></span>
-<span><span class="co">#&gt;   statut                                                   n</span></span>
-<span><span class="co">#&gt;   &lt;fct&gt;                                                &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1 Enseignant fonctionnaire / Agent permanent de l'État  1560</span></span>
-<span><span class="co">#&gt; 2 Enseignant contractuel / Agent contractuel de l'État  1120</span></span>
-<span><span class="co">#&gt; 3 Enseignant du privé                                    680</span></span>
-<span><span class="co">#&gt; 4 Enseignant communautaire                               240</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; # A tibble: 10 × 2</span></span>
+<span><span class="co">#&gt;    statut                                                                  n</span></span>
+<span><span class="co">#&gt;    &lt;fct&gt;                                                               &lt;int&gt;</span></span>
+<span><span class="co">#&gt;  1 Enseignant fonctionnaire / Agent permanent de l'État ou des collec… 38361</span></span>
+<span><span class="co">#&gt;  2 Enseignant contractuel / Agent contractuel de l'État ou des collec…  8092</span></span>
+<span><span class="co">#&gt;  3 Enseignant du privé / Recruté et pris en charge par les fonds de l… 15008</span></span>
+<span><span class="co">#&gt;  4 Enseignant communautaire / Recruté et pris en charge par la commun…  5680</span></span>
+<span><span class="co">#&gt;  5 Enseignant volontaire                                                1548</span></span>
+<span><span class="co">#&gt;  6 En voie de nomination, reversement ou intégration                    1073</span></span>
+<span><span class="co">#&gt;  7 Autre                                                                 657</span></span>
+<span><span class="co">#&gt;  8 Réponse invalide                                                      261</span></span>
+<span><span class="co">#&gt;  9 Non réponse                                                          4715</span></span>
+<span><span class="co">#&gt; 10 &lt;NA&gt;                                                                10957</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Avec 20 élèves évalués par école, le second tableau vaut 20 fois le premier. Ce ne serait plus le cas avec des effectifs différents d’une école à l’autre, ni avec les poids.</p>
+<p>Le nombre d’élèves évalués varie d’une école à l’autre (de 7 à 56)&nbsp;: le second tableau n’est donc pas proportionnel au premier, et les poids modifieraient encore les proportions.</p>
 </div>
 </div>
 </div>
@@ -706,7 +741,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Exercice 6.2 (Essentiel).</strong> Calculez la part des <strong>écoles</strong> de l’échantillon qui ont une cantine, puis la part pondérée des <strong>élèves</strong> dont l’école a une cantine. Pourquoi ces deux chiffres répondent-ils à des questions différentes&nbsp;?</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -715,7 +750,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">|&gt;</span></span>
@@ -725,12 +760,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span><span class="co">#&gt; # A tibble: 1 × 1</span></span>
 <span><span class="co">#&gt;   ecoles_non_ponderees</span></span>
 <span><span class="co">#&gt;                  &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1                0.478</span></span>
+<span><span class="co">#&gt; 1                   NA</span></span>
 <span><span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/summarise.html">summarise</a></span><span class="op">(</span>eleves_ponderes <span class="op">=</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/weighted.mean.html">weighted.mean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="va">qde_101</span><span class="op">)</span> <span class="op">==</span> <span class="fl">1</span>, <span class="va">rwgt0</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 1 × 1</span></span>
 <span><span class="co">#&gt;   eleves_ponderes</span></span>
 <span><span class="co">#&gt;             &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1           0.563</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; 1              NA</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>La première ligne décrit les écoles de l’échantillon&nbsp;; la seconde estime la part des élèves de la population scolarisés dans une école avec cantine. Pour une note de politique, c’est généralement la seconde qui compte&nbsp;: combien d’<strong>enfants</strong> bénéficient d’une cantine&nbsp;? Pour estimer une part d’écoles, il faudrait des poids d’école, que les fichiers PASEC2024 ne fournissent pas directement (voir <code>pasec_poids_niveaux()</code>, TP 4).</p>
 </div>
@@ -740,7 +775,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Exercice 6.3 (Avancé).</strong> Créez une table des <strong>classes</strong> avec l’effectif inscrit déclaré par l’enseignant (qep_23a + qep_23b) et le nombre d’élèves évalués. Repérez les classes où l’effectif inscrit est inférieur au nombre d’élèves évalués&nbsp;: que signalerait une telle incohérence&nbsp;?</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -749,19 +784,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">classes</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/group_by.html">group_by</a></span><span class="op">(</span><span class="va">ID_PAYS</span>, <span class="va">ID_ECOLE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/summarise.html">summarise</a></span><span class="op">(</span>n_evalues <span class="op">=</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/context.html">n</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>            inscrits <span class="op">=</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/nth.html">first</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="va">qep_23a</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="va">qep_23b</span><span class="op">)</span><span class="op">)</span>, .groups <span class="op">=</span> <span class="st">"drop"</span><span class="op">)</span></span>
-<span><span class="va">classes</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="va">inscrits</span> <span class="op">&lt;</span> <span class="va">n_evalues</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 0 × 4</span></span>
-<span><span class="co">#&gt; # ℹ 4 variables: ID_PAYS &lt;chr&gt;, ID_ECOLE &lt;dbl&gt;, n_evalues &lt;int&gt;,</span></span>
-<span><span class="co">#&gt; #   inscrits &lt;dbl&gt;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="va">incoherentes</span> <span class="op">&lt;-</span> <span class="va">classes</span> <span class="op">|&gt;</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="va">inscrits</span> <span class="op">&lt;</span> <span class="va">n_evalues</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">incoherentes</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 219</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Aucune ici. Une classe avec moins d’inscrits que d’évalués signalerait une erreur de saisie de l’effectif ou une confusion entre classes. On la consigne dans le rapport de contrôle de qualité (TP 8) sans la corriger à la main.</p>
+<p>219 classes ici. Une classe avec moins d’inscrits que d’évalués signalerait une erreur de saisie de l’effectif ou une confusion entre classes. On la consigne dans le rapport de contrôle de qualité (TP 8) sans la corriger à la main.</p>
 </div>
 </div>
 </div>
@@ -1186,7 +1220,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><img src="_commun/logo-cres.svg" class="img-fluid" alt="Logo du CRES"><img src="_commun/logo-gates.png" class="img-fluid" alt="Logo de la Fondation Gates"><img src="_commun/logo-confemen-pasec.png" class="img-fluid" alt="Logo de la CONFEMEN et du PASEC"></p>
 </div>
     <div class="nav-footer-right">
-<p>Résultats agrégés&nbsp;: PASEC2024, calculs de l’atelier&nbsp;; lignes d’élèves simulées</p>
+<p>Résultats agrégés&nbsp;: PASEC2024, calculs de l’atelier&nbsp;; aucune donnée individuelle publiée</p>
 </div>
   </div>
 </footer>

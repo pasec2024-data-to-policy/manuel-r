@@ -411,7 +411,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   
 
 
-</header><div class="callout callout-style-default callout-tip callout-titled">
+</header><div class="cell" data-layout-align="center">
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Les résultats de ce chapitre
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Les résultats affichés sont calculés par l’atelier sur les micro-données PASEC2024 (16 pays, fin du primaire). Aucune donnée individuelle n’est publiée&nbsp;: les sorties montrent la structure du fichier, des effectifs et des résultats agrégés, jamais une ligne d’élève. Sur le jeu simulé de l’atelier, le même code donne d’autres chiffres&nbsp;; la démarche est la même.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -497,37 +512,33 @@ Format : un script commenté en français.</code></pre>
 <p>Un participant a demandé&nbsp;: «&nbsp;Avec R, compare le score en lecture des élèves qui ont un manuel et de ceux qui n’en ont pas, par pays, et compte les écoles.&nbsp;» Voici la réponse obtenue&nbsp;:</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
-<span><span class="va">eleves</span> <span class="op">&lt;-</span> <span class="fu">read_dta</span><span class="op">(</span><span class="st">"C:/Users/moi/Desktop/PASEC2024_6A.dta"</span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://haven.tidyverse.org">haven</a></span><span class="op">)</span></span>
+<span><span class="va">eleves</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/haven/man/read_dta.html">read_dta</a></span><span class="op">(</span><span class="st">"C:/Users/moi/Desktop/PASEC2024_6A.dta"</span><span class="op">)</span></span>
 <span><span class="va">ecoles</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/distinct.html">distinct</a></span><span class="op">(</span><span class="va">ID_ECOLE</span>, .keep_all <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">ecoles</span><span class="op">)</span></span>
 <span><span class="va">eleves</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/group_by.html">group_by</a></span><span class="op">(</span><span class="va">PAYS</span>, <span class="va">qe6a_33</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/summarise.html">summarise</a></span><span class="op">(</span>score <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">LECT_PV1</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co"># Avoir un manuel augmente le score de 14 points.</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co"># Avoir un manuel augmente le score.</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Le code s’exécute. Regardons ce qu’il produit sur le jeu simulé&nbsp;:</p>
+<p>Le code s’exécute. Regardons ce qu’il produit sur le fichier PASEC2024 de fin du primaire (seules les premières lignes du tableau s’affichent)&nbsp;:</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ecoles_ia</span> <span class="op">&lt;-</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/distinct.html">distinct</a></span><span class="op">(</span><span class="va">eleves</span>, <span class="va">ID_ECOLE</span>, .keep_all <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">ecoles_ia</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 60</span></span>
+<span><span class="co">#&gt; [1] 1553</span></span>
 <span><span class="va">eleves</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/group_by.html">group_by</a></span><span class="op">(</span><span class="va">PAYS</span>, <span class="va">qe6a_33</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/summarise.html">summarise</a></span><span class="op">(</span>score <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">LECT_PV1</span><span class="op">)</span>, .groups <span class="op">=</span> <span class="st">"drop"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 12 × 3</span></span>
-<span><span class="co">#&gt;    PAYS   qe6a_33              score</span></span>
-<span><span class="co">#&gt;    &lt;chr&gt;  &lt;dbl+lbl&gt;            &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt;  1 Pays A 1 [Oui]               511.</span></span>
-<span><span class="co">#&gt;  2 Pays A 2 [Non]               497.</span></span>
-<span><span class="co">#&gt;  3 Pays A 6 [Réponse invalide]  543.</span></span>
-<span><span class="co">#&gt;  4 Pays A 9 [Non réponse]       511.</span></span>
-<span><span class="co">#&gt;  5 Pays B 1 [Oui]               541.</span></span>
-<span><span class="co">#&gt;  6 Pays B 2 [Non]               529.</span></span>
-<span><span class="co">#&gt;  7 Pays B 6 [Réponse invalide]  642.</span></span>
-<span><span class="co">#&gt;  8 Pays B 9 [Non réponse]       548.</span></span>
-<span><span class="co">#&gt;  9 Pays C 1 [Oui]               489.</span></span>
-<span><span class="co">#&gt; 10 Pays C 2 [Non]               460.</span></span>
-<span><span class="co">#&gt; 11 Pays C 6 [Réponse invalide]  442.</span></span>
-<span><span class="co">#&gt; 12 Pays C 9 [Non réponse]       476.</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; # A tibble: 64 × 3</span></span>
+<span><span class="co">#&gt;   PAYS    qe6a_33              score</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;   &lt;dbl+lbl&gt;            &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 BENIN   1 [Oui]               515.</span></span>
+<span><span class="co">#&gt; 2 BENIN   2 [Non]               476.</span></span>
+<span><span class="co">#&gt; 3 BENIN   6 [Réponse invalide]  391.</span></span>
+<span><span class="co">#&gt; 4 BENIN   9 [Non réponse]       392.</span></span>
+<span><span class="co">#&gt; 5 BURUNDI 1 [Oui]               456.</span></span>
+<span><span class="co">#&gt; 6 BURUNDI 2 [Non]               444.</span></span>
+<span><span class="co">#&gt; # ℹ 58 more rows</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Sept problèmes, dont aucun ne provoque de message d’erreur&nbsp;:</p>
 <table class="caption-top table">
@@ -549,20 +560,19 @@ Format : un script commenté en français.</code></pre>
 </tr>
 <tr class="even">
 <td>Fonctions sans leur package</td>
-<td>On ne sait pas d’où vient <code>read_dta()</code>
-</td>
+<td>On ne sait pas d’où vient <code><a href="https://rdrr.io/pkg/haven/man/read_dta.html">read_dta()</a></code> (du package <code>haven</code>, que <code><a href="https://tidyverse.tidyverse.org">library(tidyverse)</a></code> ne charge pas)</td>
 <td>
 <code><a href="https://rdrr.io/pkg/haven/man/read_dta.html">haven::read_dta()</a></code>, <code><a href="https://rdrr.io/pkg/dplyr/man/distinct.html">dplyr::distinct()</a></code>…</td>
 </tr>
 <tr class="odd">
 <td>Écoles comptées par <code>ID_ECOLE</code> seul</td>
-<td>60 écoles au lieu de 180&nbsp;: les numéros se répètent d’un pays à l’autre</td>
+<td>1 553 écoles au lieu de 3 612&nbsp;: les numéros se répètent d’un pays à l’autre</td>
 <td>
 <code>dplyr::distinct(eleves, ID_PAYS, ID_ECOLE)</code> (<a href="06-joindre.html" class="quarto-xref"><span>chapitre 6</span></a>)</td>
 </tr>
 <tr class="even">
 <td>Codes 6 et 9 gardés</td>
-<td>Quatre groupes par pays au lieu de deux</td>
+<td>Jusqu’à 4 groupes par pays au lieu de deux</td>
 <td>
 <code>pasec_recoder_manquants()</code> (<a href="05-recoder.html" class="quarto-xref"><span>chapitre 5</span></a>)</td>
 </tr>
@@ -591,20 +601,21 @@ Format : un script commenté en français.</code></pre>
 <span>                manuel <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="fu">pasec_recoder_manquants</span><span class="op">(</span><span class="va">qe6a_33</span><span class="op">)</span>,</span>
 <span>                                levels <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">2</span>, labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Oui"</span>, <span class="st">"Non"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/distinct.html">distinct</a></span><span class="op">(</span><span class="va">base_ia</span>, <span class="va">ID_PAYS</span>, <span class="va">ID_ECOLE</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 180</span></span>
+<span><span class="co">#&gt; [1] 3612</span></span>
 <span><span class="va">plan_ia</span> <span class="op">&lt;-</span> <span class="fu">pasec_design</span><span class="op">(</span><span class="va">base_ia</span><span class="op">)</span></span>
 <span><span class="fu">pasec_moyenne</span><span class="op">(</span><span class="va">plan_ia</span>, <span class="st">"LECT"</span>, par <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"PAYS"</span>, <span class="st">"manuel"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 6 × 5</span></span>
-<span><span class="co">#&gt;   terme      estimation erreur_type ic_bas ic_haut</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;           &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Pays A.Oui       497.        7.85   482.    513.</span></span>
-<span><span class="co">#&gt; 2 Pays B.Oui       525.        5.75   514.    537.</span></span>
-<span><span class="co">#&gt; 3 Pays C.Oui       474.        6.67   461.    487.</span></span>
-<span><span class="co">#&gt; 4 Pays A.Non       486.        7.70   471.    501.</span></span>
-<span><span class="co">#&gt; 5 Pays B.Non       517.        6.01   505.    529.</span></span>
-<span><span class="co">#&gt; 6 Pays C.Non       449.        8.54   432.    466.</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; # A tibble: 32 × 5</span></span>
+<span><span class="co">#&gt;   terme             estimation erreur_type ic_bas ic_haut</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;                  &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 BENIN.Oui               522.        4.16   514.    530.</span></span>
+<span><span class="co">#&gt; 2 BURUNDI.Oui             458.        2.57   453.    463.</span></span>
+<span><span class="co">#&gt; 3 CAMEROUN.Oui            512.        5.05   502.    522.</span></span>
+<span><span class="co">#&gt; 4 CONGO.Oui               508.        4.56   499.    517.</span></span>
+<span><span class="co">#&gt; 5 CÔTE D'IVOIRE.Oui       527.        7.68   512.    542.</span></span>
+<span><span class="co">#&gt; 6 DJIBOUTI.Oui            480.        5.07   470.    490.</span></span>
+<span><span class="co">#&gt; # ℹ 26 more rows</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Comparez les deux tableaux&nbsp;: le code de l’IA surestime les scores de 11 à 16 points, et il ne dit rien de leur précision. L’écart entre élèves avec et sans manuel se teste ensuite avec <code>pasec_ecart()</code> (<a href="09-comparer-modeliser.html" class="quarto-xref"><span>chapitre 9</span></a>).</p>
+<p>Comparez les deux tableaux&nbsp;: le code de l’IA s’écarte de l’estimation correcte de −8 à +7 points selon le pays et le groupe, et il ne dit rien de la précision. L’écart entre élèves avec et sans manuel se teste ensuite avec <code>pasec_ecart()</code> (<a href="09-comparer-modeliser.html" class="quarto-xref"><span>chapitre 9</span></a>).</p>
 </section><section id="les-pièges-propres-aux-données-pasec" class="level2" data-number="15.4"><h2 data-number="15.4" class="anchored" data-anchor-id="les-pièges-propres-aux-données-pasec">
 <span class="header-section-number">15.4</span> Les pièges propres aux données PASEC</h2>
 <table class="caption-top table">
@@ -691,7 +702,7 @@ Format : un script commenté en français.</code></pre>
 <p><strong>Exercice 15.1 (Essentiel).</strong> Exécutez <code>dplyr::count(donnees_absentes, PAYS)</code>. Demandez à un assistant d’IA d’expliquer le message, en lui donnant la ligne de code et le message complet. Comparez sa réponse avec l’annexe B.</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -700,7 +711,7 @@ Format : un script commenté en français.</code></pre>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Le message dit que l’objet <code>donnees_absentes</code> n’existe pas dans la session&nbsp;: il faut d’abord le créer (par exemple en important le fichier). Une bonne réponse le dit en une phrase&nbsp;; une réponse qui propose d’installer un package est à côté du sujet.</p>
 </div>
@@ -710,7 +721,7 @@ Format : un script commenté en français.</code></pre>
 <p><strong>Exercice 15.2 (Essentiel).</strong> Demandez à un assistant d’IA de traduire en R la commande Stata <code>tab qe6a_33 if inlist(qe6a_33, 1, 2) [aw = rwgt0]</code>, par pays. Vérifiez sa réponse avec le calcul ci-dessous.</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -719,20 +730,33 @@ Format : un script commenté en français.</code></pre>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eleves</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span>manuel <span class="op">=</span> <span class="fu">pasec_recoder_manquants</span><span class="op">(</span><span class="va">qe6a_33</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">manuel</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/group_by.html">group_by</a></span><span class="op">(</span><span class="va">PAYS</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/summarise.html">summarise</a></span><span class="op">(</span>pct_oui <span class="op">=</span> <span class="fl">100</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/stats/weighted.mean.html">weighted.mean</a></span><span class="op">(</span><span class="va">manuel</span> <span class="op">==</span> <span class="fl">1</span>, <span class="va">rwgt0</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 2</span></span>
-<span><span class="co">#&gt;   PAYS   pct_oui</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;    &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Pays A    56.6</span></span>
-<span><span class="co">#&gt; 2 Pays B    57.1</span></span>
-<span><span class="co">#&gt; 3 Pays C    58.0</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/summarise.html">summarise</a></span><span class="op">(</span>pct_oui <span class="op">=</span> <span class="fl">100</span> <span class="op">*</span> <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/weighted.mean.html">weighted.mean</a></span><span class="op">(</span><span class="va">manuel</span> <span class="op">==</span> <span class="fl">1</span>, <span class="va">rwgt0</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 16 × 2</span></span>
+<span><span class="co">#&gt;    PAYS          pct_oui</span></span>
+<span><span class="co">#&gt;    &lt;chr&gt;           &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt;  1 BENIN            87.7</span></span>
+<span><span class="co">#&gt;  2 BURUNDI          80.2</span></span>
+<span><span class="co">#&gt;  3 CAMEROUN         81.5</span></span>
+<span><span class="co">#&gt;  4 CONGO            59.8</span></span>
+<span><span class="co">#&gt;  5 CÔTE D'IVOIRE    85.7</span></span>
+<span><span class="co">#&gt;  6 DJIBOUTI         95.6</span></span>
+<span><span class="co">#&gt;  7 GABON            76.8</span></span>
+<span><span class="co">#&gt;  8 GUINEE           76.4</span></span>
+<span><span class="co">#&gt;  9 GUINÉE BISSAU    59.1</span></span>
+<span><span class="co">#&gt; 10 MADAGASCAR       72.1</span></span>
+<span><span class="co">#&gt; 11 MALI             69.0</span></span>
+<span><span class="co">#&gt; 12 NIGÉRIA          68.3</span></span>
+<span><span class="co">#&gt; 13 SAO TOME         63.3</span></span>
+<span><span class="co">#&gt; 14 SENEGAL          89.4</span></span>
+<span><span class="co">#&gt; 15 TCHAD            66.3</span></span>
+<span><span class="co">#&gt; 16 TOGO             72.6</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Erreurs fréquentes de l’IA&nbsp;: oublier le filtre sur les codes 1 et 2 (les codes 6 et 9 entrent alors au dénominateur), ou calculer une fréquence non pondérée. Pour une erreur-type, passez par <code>pasec_design()</code> et <code><a href="https://rdrr.io/pkg/survey/man/svyby.html">survey::svyby()</a></code>.</p>
 </div>
@@ -742,7 +766,7 @@ Format : un script commenté en français.</code></pre>
 <p><strong>Exercice 15.3 (Avancé).</strong> Rédigez une demande en cinq parties pour obtenir le pourcentage de filles au-dessus du seuil en mathématiques, par milieu, dans un pays. Soumettez-la, exécutez le code obtenu, puis comparez à <code>pasec_seuil()</code>. Notez chaque écart et sa cause.</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -751,16 +775,16 @@ Format : un script commenté en français.</code></pre>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>La référence&nbsp;:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_seuil</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">plan</span>, <span class="va">PAYS</span> <span class="op">==</span> <span class="st">"Pays A"</span> <span class="op">&amp;</span> <span class="va">sexe</span> <span class="op">==</span> <span class="st">"Fille"</span><span class="op">)</span>, <span class="st">"MATHS"</span>, par <span class="op">=</span> <span class="st">"milieu"</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">pasec_seuil</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/subset.html">subset</a></span><span class="op">(</span><span class="va">plan</span>, <span class="va">PAYS</span> <span class="op">==</span> <span class="st">"SENEGAL"</span> <span class="op">&amp;</span> <span class="va">sexe</span> <span class="op">==</span> <span class="st">"Fille"</span><span class="op">)</span>, <span class="st">"MATHS"</span>, par <span class="op">=</span> <span class="st">"milieu"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 2 × 5</span></span>
 <span><span class="co">#&gt;   terme  estimation erreur_type ic_bas ic_haut</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;       &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Urbain       31.7        5.55   20.8    42.6</span></span>
-<span><span class="co">#&gt; 2 Rural        21.9        3.88   14.3    29.5</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; 1 Urbain       66.5        4.48   57.7    75.3</span></span>
+<span><span class="co">#&gt; 2 Rural        54.9        3.36   48.3    61.5</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><code><a href="https://rdrr.io/r/base/subset.html">subset()</a></code> restreint l’estimation sans casser le plan de sondage. Les codes proposés par une IA filtrent souvent les données (<code><a href="https://rdrr.io/pkg/dplyr/man/filter.html">dplyr::filter()</a></code>) avant de créer le plan. Avec les poids de réplication du PASEC, le résultat est le même&nbsp;; avec un plan par linéarisation (strates et grappes), les erreurs-types seraient fausses (<a href="07-ponderer.html" class="quarto-xref"><span>chapitre 7</span></a>). Gardez une habitude sûre&nbsp;: le plan sur la base complète, puis <code><a href="https://rdrr.io/r/base/subset.html">subset()</a></code>. Vérifiez aussi que le code traite les codes 6 et 9 de <code>qe6a_03</code> et utilise les cinq valeurs plausibles.</p>
 </div>
@@ -1187,7 +1211,7 @@ Format : un script commenté en français.</code></pre>
 <p><img src="_commun/logo-cres.svg" class="img-fluid" alt="Logo du CRES"><img src="_commun/logo-gates.png" class="img-fluid" alt="Logo de la Fondation Gates"><img src="_commun/logo-confemen-pasec.png" class="img-fluid" alt="Logo de la CONFEMEN et du PASEC"></p>
 </div>
     <div class="nav-footer-right">
-<p>Résultats agrégés&nbsp;: PASEC2024, calculs de l’atelier&nbsp;; lignes d’élèves simulées</p>
+<p>Résultats agrégés&nbsp;: PASEC2024, calculs de l’atelier&nbsp;; aucune donnée individuelle publiée</p>
 </div>
   </div>
 </footer>
