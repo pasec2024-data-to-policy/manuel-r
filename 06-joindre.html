@@ -605,18 +605,54 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p>Exemple avec une table externe&nbsp;: un fichier administratif qui ne couvre qu’une partie des écoles.</p>
+<p>Exemple avec une table externe&nbsp;: le taux d’achèvement du primaire, que le rapport PASEC2024 ne donne que pour une partie des pays.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Table fictive : 50 écoles d'un seul pays, avec un nombre d'enseignants</span></span>
-<span><span class="va">admin</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/distinct.html">distinct</a></span><span class="op">(</span><span class="va">ID_PAYS</span>, <span class="va">ID_ECOLE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html">filter</a></span><span class="op">(</span><span class="va">ID_PAYS</span> <span class="op">==</span> <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/nth.html">first</a></span><span class="op">(</span><span class="va">ID_PAYS</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/slice.html">slice_head</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">50</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span>enseignants_admin <span class="op">=</span> <span class="fl">6</span><span class="op">)</span></span>
-<span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter-joins.html">anti_join</a></span><span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/distinct.html">distinct</a></span><span class="op">(</span><span class="va">eleves</span>, <span class="va">ID_PAYS</span>, <span class="va">ID_ECOLE</span><span class="op">)</span>, <span class="va">admin</span>, by <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"ID_PAYS"</span>, <span class="st">"ID_ECOLE"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 3562</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Taux d'achèvement du primaire (%) : rapport PASEC2024, tableau 1.2, p. 20 (données de l'ISU)</span></span>
+<span><span class="va">achevement</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/tibble/man/tribble.html">tribble</a></span><span class="op">(</span></span>
+<span>  <span class="op">~</span><span class="va">pays</span>,           <span class="op">~</span><span class="va">taux</span>, <span class="op">~</span><span class="va">annee</span>,</span>
+<span>  <span class="st">"Bénin"</span>,          <span class="fl">50.4</span>,   <span class="fl">2022</span>,</span>
+<span>  <span class="st">"Côte d'Ivoire"</span>,  <span class="fl">65.1</span>,   <span class="fl">2021</span>,</span>
+<span>  <span class="st">"Guinée-Bissau"</span>,  <span class="fl">38.7</span>,   <span class="fl">2022</span>,</span>
+<span>  <span class="st">"Madagascar"</span>,     <span class="fl">49.7</span>,   <span class="fl">2021</span>,</span>
+<span>  <span class="st">"Mali"</span>,           <span class="fl">47.5</span>,   <span class="fl">2024</span>,</span>
+<span>  <span class="st">"Nigéria"</span>,        <span class="fl">77.4</span>,   <span class="fl">2024</span>,</span>
+<span>  <span class="st">"Sénégal"</span>,        <span class="fl">52.7</span>,   <span class="fl">2023</span>,</span>
+<span>  <span class="st">"Togo"</span>,           <span class="fl">79.0</span>,   <span class="fl">2022</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">pays_base</span> <span class="op">&lt;-</span> <span class="va">eleves</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/count.html">count</a></span><span class="op">(</span><span class="va">PAYS</span>, name <span class="op">=</span> <span class="st">"eleves"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html">mutate</a></span><span class="op">(</span>pays <span class="op">=</span> <span class="fu">pasec_nom_pays</span><span class="op">(</span><span class="va">PAYS</span><span class="op">)</span><span class="op">)</span>    <span class="co"># « SENEGAL » -&gt; « Sénégal » : même écriture des deux côtés</span></span>
+<span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter-joins.html">anti_join</a></span><span class="op">(</span><span class="va">pays_base</span>, <span class="va">achevement</span>, by <span class="op">=</span> <span class="st">"pays"</span><span class="op">)</span><span class="op">$</span><span class="va">pays</span>    <span class="co"># pays sans taux d'achèvement</span></span>
+<span><span class="co">#&gt; [1] "Burundi"              "Cameroun"             "Congo"               </span></span>
+<span><span class="co">#&gt; [4] "Djibouti"             "Gabon"                "Guinée"              </span></span>
+<span><span class="co">#&gt; [7] "Sao Tomé-et-Principe" "Tchad"</span></span>
+<span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate-joins.html">left_join</a></span><span class="op">(</span><span class="va">pays_base</span>, <span class="va">achevement</span>, by <span class="op">=</span> <span class="st">"pays"</span><span class="op">)</span> <span class="op">|&gt;</span>      <span class="co"># une ligne par pays, NA si le taux manque</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html">select</a></span><span class="op">(</span><span class="va">pays</span>, <span class="va">taux</span>, <span class="va">annee</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/arrange.html">arrange</a></span><span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/desc.html">desc</a></span><span class="op">(</span><span class="va">taux</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 16 × 3</span></span>
+<span><span class="co">#&gt;    pays                  taux annee</span></span>
+<span><span class="co">#&gt;    &lt;chr&gt;                &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt;  1 Togo                  79    2022</span></span>
+<span><span class="co">#&gt;  2 Nigéria               77.4  2024</span></span>
+<span><span class="co">#&gt;  3 Côte d'Ivoire         65.1  2021</span></span>
+<span><span class="co">#&gt;  4 Sénégal               52.7  2023</span></span>
+<span><span class="co">#&gt;  5 Bénin                 50.4  2022</span></span>
+<span><span class="co">#&gt;  6 Madagascar            49.7  2021</span></span>
+<span><span class="co">#&gt;  7 Mali                  47.5  2024</span></span>
+<span><span class="co">#&gt;  8 Guinée-Bissau         38.7  2022</span></span>
+<span><span class="co">#&gt;  9 Burundi               NA      NA</span></span>
+<span><span class="co">#&gt; 10 Cameroun              NA      NA</span></span>
+<span><span class="co">#&gt; 11 Congo                 NA      NA</span></span>
+<span><span class="co">#&gt; 12 Djibouti              NA      NA</span></span>
+<span><span class="co">#&gt; 13 Gabon                 NA      NA</span></span>
+<span><span class="co">#&gt; 14 Guinée                NA      NA</span></span>
+<span><span class="co">#&gt; 15 Sao Tomé-et-Principe  NA      NA</span></span>
+<span><span class="co">#&gt; 16 Tchad                 NA      NA</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>3 562 écoles du fichier PASEC n’ont pas de correspondance dans la table administrative&nbsp;: <code><a href="https://rdrr.io/pkg/dplyr/man/filter-joins.html">dplyr::anti_join()</a></code> le révèle avant toute analyse. La table fictive reprend les identifiants du fichier&nbsp;; une vraie table administrative doit avoir des colonnes <code>ID_PAYS</code> et <code>ID_ECOLE</code> du même type (nombre ou texte) que le fichier PASEC, sinon la jointure s’arrête sur une erreur.</p>
+<div class="cell" data-layout-align="center">
+<p>8 pays sur 16 n’ont pas de taux d’achèvement dans cette table&nbsp;: <code><a href="https://rdrr.io/pkg/dplyr/man/filter-joins.html">dplyr::anti_join()</a></code> le révèle avant toute analyse, et <code><a href="https://rdrr.io/pkg/dplyr/man/mutate-joins.html">dplyr::left_join()</a></code> leur donne <code>NA</code>, jamais 0.</p>
+</div>
+<p>La clé doit être écrite de la même façon des deux côtés&nbsp;: sans <code>pasec_nom_pays()</code>, «&nbsp;SENEGAL&nbsp;» ne trouverait pas «&nbsp;Sénégal&nbsp;». Pour une table d’écoles, la clé reste le couple <code>ID_PAYS</code> et <code>ID_ECOLE</code>, du même type (nombre ou texte) que dans le fichier PASEC, sinon la jointure s’arrête sur une erreur.</p>
 </section><section id="format-large-et-format-long" class="level2" data-number="6.5"><h2 data-number="6.5" class="anchored" data-anchor-id="format-large-et-format-long">
 <span class="header-section-number">6.5</span> Format large et format long</h2>
 <p>Les valeurs plausibles sont en format <strong>large</strong>&nbsp;: une colonne par valeur plausible et par domaine. Pour certains graphiques ou contrôles, le format <strong>long</strong> (une ligne par élève et par valeur plausible) est plus pratique.</p>

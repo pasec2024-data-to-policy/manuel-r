@@ -446,8 +446,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>On range un résultat dans un <strong>objet</strong> avec la flèche <code>&lt;-</code> (raccourci <code>Alt + -</code>).</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">seuil_lecture</span> <span class="op">&lt;-</span> <span class="fl">518.37</span></span>
-<span><span class="va">score_eleve</span>   <span class="op">&lt;-</span> <span class="fl">540</span></span>
-<span><span class="va">score_eleve</span> <span class="op">&gt;</span> <span class="va">seuil_lecture</span></span>
+<span><span class="va">score_senegal</span> <span class="op">&lt;-</span> <span class="fl">543.8</span>        <span class="co"># score moyen du Sénégal en lecture (PASEC2024)</span></span>
+<span><span class="va">score_senegal</span> <span class="op">&gt;</span> <span class="va">seuil_lecture</span></span>
 <span><span class="co">#&gt; [1] TRUE</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Règles de nommage&nbsp;: lettres, chiffres, <code>_</code> et <code>.</code>, sans espace ni accent, et sans commencer par un chiffre. R distingue majuscules et minuscules&nbsp;: <code>Seuil</code> et <code>seuil</code> sont deux objets différents. Choisissez des noms explicites&nbsp;: <code>taux_seuil_filles</code> plutôt que <code>x2</code>.</p>
@@ -474,7 +474,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td>texte (<code>character</code>)</td>
-<td><code>"Pays A"</code></td>
+<td><code>"Sénégal"</code></td>
 <td>noms, libellés</td>
 </tr>
 <tr class="odd">
@@ -494,36 +494,36 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/class.html">class</a></span><span class="op">(</span><span class="fl">521.46</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "numeric"</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/class.html">class</a></span><span class="op">(</span><span class="st">"Pays A"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/class.html">class</a></span><span class="op">(</span><span class="st">"Sénégal"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "character"</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/class.html">class</a></span><span class="op">(</span><span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "logical"</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="les-vecteurs" class="level2" data-number="2.4"><h2 data-number="2.4" class="anchored" data-anchor-id="les-vecteurs">
 <span class="header-section-number">2.4</span> Les vecteurs</h2>
-<p>Un <strong>vecteur</strong> rassemble plusieurs valeurs du même type. On le crée avec <code><a href="https://rdrr.io/r/base/c.html">c()</a></code> (pour <em>combiner</em>). Une colonne d’une table de données est un vecteur.</p>
+<p>Un <strong>vecteur</strong> rassemble plusieurs valeurs du même type. On le crée avec <code><a href="https://rdrr.io/r/base/c.html">c()</a></code> (pour <em>combiner</em>). Une colonne d’une table de données est un vecteur. Voici les scores moyens en lecture de cinq pays, publiés par le PASEC (rapport PASEC2024, tableau 3.4)&nbsp;: Bénin, Gabon, Mali, Sénégal et Togo.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">scores</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">412</span>, <span class="fl">535</span>, <span class="fl">498</span>, <span class="fl">601</span>, <span class="fl">377</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">scores</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">515.1</span>, <span class="fl">595.8</span>, <span class="fl">439.2</span>, <span class="fl">543.8</span>, <span class="fl">479.4</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">scores</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 5</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">scores</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 484.6</span></span>
-<span><span class="va">scores</span> <span class="op">&gt;</span> <span class="fl">518.37</span>           <span class="co"># une comparaison par élément</span></span>
-<span><span class="co">#&gt; [1] FALSE  TRUE FALSE  TRUE FALSE</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">scores</span> <span class="op">&gt;</span> <span class="fl">518.37</span><span class="op">)</span>      <span class="co"># TRUE compte 1, FALSE compte 0</span></span>
-<span><span class="co">#&gt; [1] 2</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">scores</span> <span class="op">&gt;</span> <span class="fl">518.37</span><span class="op">)</span>     <span class="co"># proportion d'élèves au-dessus du seuil</span></span>
-<span><span class="co">#&gt; [1] 0.4</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; [1] 514.66</span></span>
+<span><span class="va">scores</span> <span class="op">&gt;</span> <span class="fl">496.0</span>            <span class="co"># une comparaison par élément : au-dessus de la moyenne PASEC ?</span></span>
+<span><span class="co">#&gt; [1]  TRUE  TRUE FALSE  TRUE FALSE</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">scores</span> <span class="op">&gt;</span> <span class="fl">496.0</span><span class="op">)</span>       <span class="co"># TRUE compte 1, FALSE compte 0</span></span>
+<span><span class="co">#&gt; [1] 3</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">scores</span> <span class="op">&gt;</span> <span class="fl">496.0</span><span class="op">)</span>      <span class="co"># proportion de pays au-dessus de la moyenne PASEC</span></span>
+<span><span class="co">#&gt; [1] 0.6</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>La dernière ligne est une astuce que vous utiliserez souvent&nbsp;: <strong>la moyenne d’une condition est une proportion</strong>.</p>
 <p>On extrait des éléments avec les crochets <code>[ ]</code>&nbsp;:</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">scores</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span>                 <span class="co"># le 2e élément</span></span>
-<span><span class="co">#&gt; [1] 535</span></span>
+<span><span class="co">#&gt; [1] 595.8</span></span>
 <span><span class="va">scores</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">3</span><span class="op">)</span><span class="op">]</span>           <span class="co"># le 1er et le 3e</span></span>
-<span><span class="co">#&gt; [1] 412 498</span></span>
+<span><span class="co">#&gt; [1] 515.1 439.2</span></span>
 <span><span class="va">scores</span><span class="op">[</span><span class="va">scores</span> <span class="op">&lt;</span> <span class="fl">450</span><span class="op">]</span>      <span class="co"># ceux qui vérifient une condition</span></span>
-<span><span class="co">#&gt; [1] 412 377</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; [1] 439.2</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section><section id="les-fonctions" class="level2" data-number="2.5"><h2 data-number="2.5" class="anchored" data-anchor-id="les-fonctions">
 <span class="header-section-number">2.5</span> Les fonctions</h2>
@@ -590,7 +590,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Le <strong>pipe</strong> <code>|&gt;</code> (raccourci <code>Ctrl + Maj + M</code>) passe le résultat de gauche comme premier argument de la fonction de droite. Il se lit «&nbsp;puis&nbsp;».</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">scores</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span>    <span class="co"># équivaut à round(mean(scores), 1)</span></span>
-<span><span class="co">#&gt; [1] 484.6</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; [1] 514.7</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Vous rencontrerez aussi <code>%&gt;%</code>, l’ancien pipe du tidyverse&nbsp;: il fonctionne de la même façon dans presque tous les cas.</p>
 </section><section id="les-tables-de-données" class="level2" data-number="2.8"><h2 data-number="2.8" class="anchored" data-anchor-id="les-tables-de-données">
@@ -606,13 +606,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span><span class="co">#&gt; # A tibble: 5 × 3</span></span>
 <span><span class="co">#&gt;      id sexe   score</span></span>
 <span><span class="co">#&gt;   &lt;int&gt; &lt;chr&gt;  &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1     1 Fille    412</span></span>
-<span><span class="co">#&gt; 2     2 Garçon   535</span></span>
-<span><span class="co">#&gt; 3     3 Fille    498</span></span>
-<span><span class="co">#&gt; 4     4 Fille    601</span></span>
-<span><span class="co">#&gt; 5     5 Garçon   377</span></span>
+<span><span class="co">#&gt; 1     1 Fille   515.</span></span>
+<span><span class="co">#&gt; 2     2 Garçon  596.</span></span>
+<span><span class="co">#&gt; 3     3 Fille   439.</span></span>
+<span><span class="co">#&gt; 4     4 Fille   544.</span></span>
+<span><span class="co">#&gt; 5     5 Garçon  479.</span></span>
 <span><span class="va">eleves</span><span class="op">$</span><span class="va">score</span>              <span class="co"># une colonne, avec $</span></span>
-<span><span class="co">#&gt; [1] 412 535 498 601 377</span></span>
+<span><span class="co">#&gt; [1] 515.1 595.8 439.2 543.8 479.4</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">eleves</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 5</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -626,7 +626,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Les codes 6 et 9 (96, 99…) des fichiers PASEC doivent être recodés <strong>avant</strong> tout calcul.</li>
 </ul></section><section id="exercices" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="exercices">Exercices</h2>
 <div class="exercice">
-<p><strong>Exercice 2.1 (Essentiel).</strong> Six élèves ont obtenu en mathématiques les scores 455, 530, 612, 498, 521 et 389. Rangez-les dans un objet <code>maths</code>, puis calculez&nbsp;: la moyenne, le score minimal et maximal, et la proportion d’élèves au seuil de mathématiques (521,46).</p>
+<p><strong>Exercice 2.1 (Essentiel).</strong> Scores moyens en mathématiques de six pays (rapport PASEC2024, tableau 3.5)&nbsp;: Burundi 516,6&nbsp;; Guinée 498,5&nbsp;; Madagascar 471,5&nbsp;; Mali 431,1&nbsp;; Sénégal 540,1&nbsp;; Togo 469,1. Rangez-les dans un objet <code>maths</code>, puis calculez&nbsp;: la moyenne, le score minimal et maximal, et la proportion de pays au-dessus de la moyenne PASEC (472,1).</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
@@ -641,15 +641,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">maths</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">455</span>, <span class="fl">530</span>, <span class="fl">612</span>, <span class="fl">498</span>, <span class="fl">521</span>, <span class="fl">389</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">maths</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">516.6</span>, <span class="fl">498.5</span>, <span class="fl">471.5</span>, <span class="fl">431.1</span>, <span class="fl">540.1</span>, <span class="fl">469.1</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">maths</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 500.8333</span></span>
+<span><span class="co">#&gt; [1] 487.8167</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/range.html">range</a></span><span class="op">(</span><span class="va">maths</span><span class="op">)</span>               <span class="co"># min et max d'un coup</span></span>
-<span><span class="co">#&gt; [1] 389 612</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">maths</span> <span class="op">&gt;</span> <span class="fl">521.46</span><span class="op">)</span>       <span class="co"># 2 élèves sur 6</span></span>
-<span><span class="co">#&gt; [1] 0.3333333</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt; [1] 431.1 540.1</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">maths</span> <span class="op">&gt;</span> <span class="fl">472.1</span><span class="op">)</span>        <span class="co"># 3 pays sur 6</span></span>
+<span><span class="co">#&gt; [1] 0.5</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Attention&nbsp;: l’élève à 521 est <strong>sous</strong> le seuil (521 &lt; 521,46). C’est pour cela que les calculs utilisent la valeur exacte du seuil, et les textes la valeur arrondie.</p>
+<p>Attention aux arrondis&nbsp;: Madagascar (471,5) est <strong>sous</strong> la moyenne PASEC (472,1), alors que les deux valeurs s’arrondissent à 472. Les calculs utilisent donc les valeurs exactes, et les textes les valeurs arrondies. De même, le seuil de mathématiques est 521,46 dans les calculs, et 521,5 dans les textes. Dire qu’un pays est «&nbsp;sous la moyenne&nbsp;» demande en plus un test, vu au chapitre 9.</p>
 </div>
 </div>
 </div>
@@ -678,7 +678,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="exercice">
-<p><strong>Exercice 2.3 (Avancé).</strong> Écrivez une fonction <code>part_au_seuil(x, seuil)</code> qui renvoie le pourcentage (arrondi à une décimale) des valeurs de <code>x</code> strictement supérieures à <code>seuil</code>, en ignorant les <code>NA</code>. Testez-la sur <code>c(500, 530, NA, 610)</code> avec le seuil 518,37.</p>
+<p><strong>Exercice 2.3 (Avancé).</strong> Écrivez une fonction <code>part_au_seuil(x, seuil)</code> qui renvoie le pourcentage (arrondi à une décimale) des valeurs de <code>x</code> strictement supérieures à <code>seuil</code>, en ignorant les <code>NA</code>. Testez-la sur les taux d’achèvement du primaire du Bénin, du Burundi, de la Côte d’Ivoire et du Nigéria, <code>c(50.4, NA, 65.1, 77.4)</code> (rapport PASEC2024, tableau 1.2&nbsp;; le taux du Burundi n’y figure pas), avec le seuil 60.</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
@@ -696,7 +696,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">part_au_seuil</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span>, <span class="va">seuil</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fl">100</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">x</span> <span class="op">&gt;</span> <span class="va">seuil</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
-<span><span class="fu">part_au_seuil</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">500</span>, <span class="fl">530</span>, <span class="cn">NA</span>, <span class="fl">610</span><span class="op">)</span>, <span class="fl">518.37</span><span class="op">)</span></span>
+<span><span class="fu">part_au_seuil</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">50.4</span>, <span class="cn">NA</span>, <span class="fl">65.1</span>, <span class="fl">77.4</span><span class="op">)</span>, <span class="fl">60</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 66.7</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Le résultat porte sur les 3 valeurs connues. Pour un vrai fichier PASEC, cette fonction ne suffit pas&nbsp;: il faudra pondérer et tenir compte des valeurs plausibles (chapitres 7 et 8).</p>
