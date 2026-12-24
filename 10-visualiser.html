@@ -427,7 +427,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Les résultats affichés sont calculés par l’atelier sur les micro-données PASEC2024 (Sénégal, fin du primaire). Aucune donnée individuelle n’est publiée&nbsp;: les sorties montrent la structure du fichier, des effectifs et des résultats agrégés, jamais une ligne d’élève. Sur le jeu simulé de l’atelier, le même code donne d’autres chiffres&nbsp;; la démarche est la même.</p>
+<p>Les résultats affichés sont calculés par l’atelier sur les micro-données PASEC2024 (Sénégal, fin du primaire). Aucune donnée individuelle n’est publiée&nbsp;: les sorties montrent la structure du fichier, des effectifs et des résultats agrégés, jamais une ligne d’élève. Sur le jeu simulé de l’atelier, le même code donne d’autres chiffres&nbsp;; la démarche est la même. Pour exécuter le code, ouvrez d’abord le projet R du manuel&nbsp;: voir «&nbsp;Avant d’exécuter le code&nbsp;», sur la page d’accueil.</p>
 </div>
 </div>
 </div>
@@ -700,7 +700,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section><section id="exporter" class="level2" data-number="10.5"><h2 data-number="10.5" class="anchored" data-anchor-id="exporter">
 <span class="header-section-number">10.5</span> Exporter</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/ggsave.html">ggsave</a></span><span class="op">(</span><span class="st">"sorties/fig1_seuil_milieu.png"</span>, <span class="va">g_seuil</span>, width <span class="op">=</span> <span class="fl">16</span>, height <span class="op">=</span> <span class="fl">9</span>, units <span class="op">=</span> <span class="st">"cm"</span>, dpi <span class="op">=</span> <span class="fl">300</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/files2.html">dir.create</a></span><span class="op">(</span><span class="st">"sorties"</span>, showWarnings <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span>   <span class="co"># crée le dossier s'il n'existe pas</span></span>
+<span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/ggplot2/man/ggsave.html">ggsave</a></span><span class="op">(</span><span class="st">"sorties/fig1_seuil_milieu.png"</span>, <span class="va">g_seuil</span>, width <span class="op">=</span> <span class="fl">16</span>, height <span class="op">=</span> <span class="fl">9</span>, units <span class="op">=</span> <span class="st">"cm"</span>, dpi <span class="op">=</span> <span class="fl">300</span><span class="op">)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Un PNG à 300 points par pouce, de la largeur d’une page (16 cm), s’insère proprement dans Word. Pour un rapport Quarto, inutile d’exporter&nbsp;: le graphique est produit directement dans le document (chapitre 11).</p>
 </section><section id="à-retenir" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="à-retenir">À retenir</h2>

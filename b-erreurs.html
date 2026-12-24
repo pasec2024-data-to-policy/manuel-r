@@ -469,7 +469,7 @@ Figure&nbsp;B.1: Deux erreurs dans la console de RStudio (données simulées)
 <tr class="odd">
 <td><code>argument is not numeric or logical: returning NA</code></td>
 <td>Moyenne d’une variable texte ou facteur</td>
-<td>Convertir&nbsp;: <code>as.numeric()</code>, ou recoder en 0/1</td>
+<td>Texte&nbsp;: <code>as.numeric()</code>. Facteur&nbsp;: <code>as.numeric(as.character(x))</code>, car <code>as.numeric()</code> seul donne le rang des modalités. Oui/non&nbsp;: recoder en 0/1</td>
 </tr>
 <tr class="even">
 <td><code>non-numeric argument to binary operator</code></td>
@@ -533,7 +533,7 @@ Figure&nbsp;B.1: Deux erreurs dans la console de RStudio (données simulées)
 </tr>
 <tr class="odd">
 <td>Une seule valeur plausible</td>
-<td>Erreur-type trop petite</td>
+<td>Erreur de mesure ignorée&nbsp;: erreur-type en général trop petite</td>
 <td><code>pasec_moyenne()</code>, <code>pasec_seuil()</code>, <code>pasec_ecart()</code></td>
 </tr>
 <tr class="even">

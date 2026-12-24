@@ -425,7 +425,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Les résultats affichés sont calculés par l’atelier sur les micro-données PASEC2024 (Sénégal, fin du primaire). Aucune donnée individuelle n’est publiée&nbsp;: les sorties montrent la structure du fichier, des effectifs et des résultats agrégés, jamais une ligne d’élève. Sur le jeu simulé de l’atelier, le même code donne d’autres chiffres&nbsp;; la démarche est la même.</p>
+<p>Les résultats affichés sont calculés par l’atelier sur les micro-données PASEC2024 (Sénégal, fin du primaire). Aucune donnée individuelle n’est publiée&nbsp;: les sorties montrent la structure du fichier, des effectifs et des résultats agrégés, jamais une ligne d’élève. Sur le jeu simulé de l’atelier, le même code donne d’autres chiffres&nbsp;; la démarche est la même. Pour exécuter le code, ouvrez d’abord le projet R du manuel&nbsp;: voir «&nbsp;Avant d’exécuter le code&nbsp;», sur la page d’accueil.</p>
 </div>
 </div>
 <p>Avec les données d’un seul pays, les analyses «&nbsp;pays par pays&nbsp;» ne portent ici que sur le Sénégal, et le pays disparaît des variables de contrôle.</p>
@@ -526,7 +526,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Avant de conclure qu’un pays «&nbsp;réussit mieux en décodage qu’en interprétation&nbsp;», vérifiez dans le rapport technique PASEC2024 que les sous-échelles sont exprimées sur une métrique comparable. En cas de doute, comparez plutôt les <strong>pays entre eux</strong> sur un même processus, ou les <strong>groupes d’élèves</strong> (filles et garçons, milieux) au sein d’un pays&nbsp;: ces comparaisons-là sont toujours valides.</p>
+<p>Avant de conclure qu’un pays «&nbsp;réussit mieux en décodage qu’en interprétation&nbsp;», vérifiez dans le rapport technique PASEC2024 que les sous-échelles sont exprimées sur une métrique comparable. En cas de doute, comparez plutôt les <strong>pays entre eux</strong> sur un même processus, ou les <strong>groupes d’élèves</strong> (filles et garçons, milieux) au sein d’un pays&nbsp;: ces comparaisons se font sur une même échelle.</p>
 </div>
 </div>
 </section><section id="les-indices-officiels" class="level2" data-number="14.2"><h2 data-number="14.2" class="anchored" data-anchor-id="les-indices-officiels">
@@ -615,7 +615,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span><span class="co">#&gt;   &lt;chr&gt;        &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;</span></span>
 <span><span class="co">#&gt; 1 Sénégal       34.8        3.85   27.2    42.3</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Lecture&nbsp;: au Sénégal, un élève dont l’indice <code>SES</code> dépasse de 10 points celui d’un autre élève a en moyenne un score de lecture supérieur de 34,8 points (IC à 95&nbsp;% du gradient&nbsp;: 27,2 à 42,3). Un gradient fort signale que les acquis des élèves sont étroitement liés à leur origine sociale&nbsp;; il ne dit pas, à lui seul, ce qui produit ce lien.</p>
+<p>Lecture&nbsp;: au Sénégal, un élève dont l’indice <code>SES</code> dépasse de 10 points celui d’un autre élève a en moyenne un score de lecture supérieur de 34,8 points (IC à 95&nbsp;% du gradient&nbsp;: 27,2 à 42,3). Un gradient fort signale de grands écarts de score entre élèves de milieux sociaux différents. Il ne dit pas si le lien est étroit (c’est la part de variance expliquée, le R², qui le mesure), ni ce qui le produit.</p>
 <p>Le même message, en pourcentages au seuil, par quintile <strong>pondéré</strong> de l’indice&nbsp;:</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">base_q</span> <span class="op">&lt;-</span> <span class="va">base</span> <span class="op">|&gt;</span></span>
@@ -780,7 +780,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span><span class="co">#&gt; 1 ses_et                   33.3        3.89   25.7 40.9    1.18e-17</span></span>
 <span><span class="co">#&gt; 2 ses_et:milieuRural      -12.7        6.48  -25.4 -0.0432 4.92e- 2</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><code>ses_et</code> est le gradient en milieu urbain (modalité de référence)&nbsp;; <code>ses_et:milieuRural</code> est la différence de gradient entre rural et urbain. S’il n’est pas significatif, on ne peut pas conclure que le gradient diffère selon le milieu. Ici, il vaut −12,7 points (erreur-type&nbsp;: 6,5&nbsp;; IC à 95&nbsp;%&nbsp;: −25,4 à −0,0&nbsp;; p = 0,049)&nbsp;: il est tout juste significatif, avec une borne de l’intervalle proche de 0 ou une p-valeur proche de 0,05. Le résultat est fragile&nbsp;: les données suggèrent un gradient plus faible en milieu rural qu’en milieu urbain, sans permettre de l’affirmer solidement.</p>
+<p><code>ses_et</code> est le gradient en milieu urbain (modalité de référence)&nbsp;; <code>ses_et:milieuRural</code> est la différence de gradient entre rural et urbain. S’il n’est pas significatif, on ne peut pas conclure que le gradient diffère selon le milieu. Ici, il vaut −12,7 points (erreur-type&nbsp;: 6,5&nbsp;; IC à 95&nbsp;%&nbsp;: −25,4 à 0,0&nbsp;; p = 0,049)&nbsp;: il est tout juste significatif, avec une borne de l’intervalle proche de 0 ou une p-valeur proche de 0,05. Le résultat est fragile&nbsp;: les données suggèrent un gradient plus faible en milieu rural qu’en milieu urbain, sans permettre de l’affirmer solidement.</p>
 </div>
 </div>
 </div>

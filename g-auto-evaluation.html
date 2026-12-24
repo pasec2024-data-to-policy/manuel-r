@@ -523,7 +523,7 @@ ul.task-list li input[type="checkbox"] {
 <li>Tous les chiffres sont recalculés à chaque rendu&nbsp;: plus d’erreurs de recopie (chapitre 11).</li>
 <li>Retrouver les chiffres nationaux du rapport PASEC2024 (défi de réplication) (chapitre 12).</li>
 <li>Il est comparable entre pays et cohérent avec le rapport (chapitre 14).</li>
-<li>Si les élèves sans questionnaire ont un niveau différent&nbsp;: sinon, l’analyse porte sur une population particulière (chapitre 14).</li>
+<li>Vérifier si les élèves sans questionnaire ont un niveau différent des autres. Si oui, l’analyse porte sur une population particulière, et la note doit le dire (chapitre 14).</li>
 <li>Les noms des variables, le code, le message d’erreur et la structure du jeu simulé&nbsp;; jamais de lignes du fichier, d’extraits ni d’items (chapitre 15).</li>
 <li>«&nbsp;Augmente&nbsp;» affirme un effet causal que des données d’observation ne permettent pas&nbsp;: on écrit «&nbsp;ont en moyenne 25 points de plus&nbsp;». «&nbsp;Doit généraliser&nbsp;» est une recommandation qui ne repose que sur ce résultat&nbsp;: il faut aussi les coûts, l’offre et les évaluations d’impact, et on formule une option à examiner (chapitre 13).</li>
 </ol>
@@ -538,7 +538,7 @@ ul.task-list li input[type="checkbox"] {
 <li>Le jeu simulé à 16 pays permet d’exécuter le code des chapitres 16 et 17 avant de recevoir les micro-données. Peut-on citer ses chiffres&nbsp;? Lesquels sont proches du rapport PASEC2024, et lesquels sont inventés&nbsp;?</li>
 <li>Quel titre préférer pour un graphique&nbsp;: «&nbsp;% au seuil selon le milieu&nbsp;» ou «&nbsp;Les élèves ruraux sont moins nombreux à atteindre le seuil&nbsp;»&nbsp;? À quelle condition&nbsp;?</li>
 <li>Pourquoi ne pas représenter des scores par des barres dont l’axe commence à 400&nbsp;?</li>
-<li>Une analyse de 2e année oublie <code>cfg = cfg2</code> dans <code>pasec_ecart()</code>. Qu’est-ce qui risque d’être faux&nbsp;?</li>
+<li>Une analyse de 2e année oublie <code>cfg = cfg2</code> dans <code>pasec_design()</code>. Qu’est-ce qui est faux, et qu’est-ce qui reste juste&nbsp;?</li>
 <li>Un pays a un score moyen de 520 en 2e année et de 480 en fin de collège. Peut-on parler d’une baisse au fil de la scolarité&nbsp;?</li>
 <li>En 2e année, comment étudier le niveau de vie du ménage, et que faut-il dire dans la note&nbsp;?</li>
 <li>Au collège, quel enseignant relier aux scores de mathématiques&nbsp;? Sur combien d’unités repose le résultat&nbsp;?</li>
@@ -560,7 +560,7 @@ ul.task-list li input[type="checkbox"] {
 <li>Non. Seuls les scores moyens nationaux sont calés sur le rapport, et les pourcentages au seuil en sont proches&nbsp;; les écarts entre groupes, le niveau socio-économique et les effectifs sont inventés. Sur les micro-données PASEC2024, le même code donne d’autres chiffres, les seuls qu’une note peut citer. D’où la mention «&nbsp;données simulées&nbsp;» sur tout tableau produit à partir du jeu simulé (chapitre 16).</li>
 <li>Le second, qui énonce le message, à condition de l’avoir vérifié sur les chiffres (intervalles de confiance compris) et de le vérifier à nouveau sur les vraies données. Le sous-titre dit ce qui est mesuré (chapitre 17).</li>
 <li>Une barre dont l’axe ne part pas de zéro grossit les écarts. Pour des scores, on utilise des points avec leurs intervalles&nbsp;; les barres sont réservées aux pourcentages partant de 0 (chapitre 17).</li>
-<li>La fonction applique alors la configuration de la fin de primaire&nbsp;: fichier, préfixes de questions, seuils et nombre de répliques ne sont plus ceux de la 2e année. Il faut passer <code>cfg =</code> à <strong>toutes</strong> les fonctions (chapitre 18).</li>
+<li>Les pourcentages au seuil et les niveaux de compétence sont faux&nbsp;: <code>pasec_design()</code> applique, sans message, les seuils de la fin de primaire. Les scores moyens et leurs écarts restent justes, car ils ne dépendent d’aucun seuil. Bonne habitude&nbsp;: passer <code>cfg =</code> à <strong>toutes</strong> les fonctions (chapitre 18).</li>
 <li>Non. Les tests, les échelles et les populations diffèrent d’un niveau à l’autre, et ce ne sont pas les mêmes élèves. On compare des pays ou des groupes à un même niveau, ou des indicateurs relatifs calculés sur chaque échelle (chapitre 18).</li>
 <li>Il n’y a pas d’indice <code>SES</code>&nbsp;: on peut compter les biens déclarés par les parents (<code>qp28_1</code> à <code>qp28_8</code>). La note nomme cet indice, donne la part des élèves dont les parents ont répondu, compare les scores des répondants et des non-répondants, et ne compare pas son gradient à celui du <code>SES</code> des autres niveaux (chapitre 18).</li>
 <li>L’enseignant de mathématiques (variables <code>_math</code>). La variable ne varie qu’entre écoles&nbsp;: le résultat repose sur le nombre d’écoles, pas d’élèves, et décrit une association (chapitre 18).</li>

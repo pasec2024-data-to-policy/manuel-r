@@ -586,7 +586,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/n_distinct.html">n_distinct</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Pays A"</span>, <span class="st">"Pays B"</span>, <span class="st">"Pays A"</span><span class="op">)</span><span class="op">)</span>   <span class="co"># nombre de valeurs différentes</span></span>
 <span><span class="co">#&gt; [1] 2</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><code><a href="https://rdrr.io/r/base/library.html">library()</a></code> reste utile pour les packages qui ajoutent des opérateurs ou des méthodes utilisés implicitement&nbsp;; dans ce manuel, le premier bloc de chaque chapitre (<code>_commun/setup.R</code>) s’en charge.</p>
+<p><code><a href="https://rdrr.io/r/base/library.html">library()</a></code> reste utile pour les packages qui ajoutent des opérateurs ou des méthodes utilisés implicitement&nbsp;; dans ce manuel, le fichier <code>_commun/setup.R</code>, exécuté au début de chaque chapitre, s’en charge (voir «&nbsp;Avant d’exécuter le code&nbsp;», sur la page d’accueil).</p>
 <p>Le <strong>pipe</strong> <code>|&gt;</code> (raccourci <code>Ctrl + Maj + M</code>) passe le résultat de gauche comme premier argument de la fonction de droite. Il se lit «&nbsp;puis&nbsp;».</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">scores</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span>    <span class="co"># équivaut à round(mean(scores), 1)</span></span>
@@ -678,7 +678,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="exercice">
-<p><strong>Exercice 2.3 (Avancé).</strong> Écrivez une fonction <code>part_au_seuil(x, seuil)</code> qui renvoie le pourcentage (arrondi à une décimale) des valeurs de <code>x</code> supérieures ou égales à <code>seuil</code>, en ignorant les <code>NA</code>. Testez-la sur <code>c(500, 530, NA, 610)</code> avec le seuil 518,37.</p>
+<p><strong>Exercice 2.3 (Avancé).</strong> Écrivez une fonction <code>part_au_seuil(x, seuil)</code> qui renvoie le pourcentage (arrondi à une décimale) des valeurs de <code>x</code> strictement supérieures à <code>seuil</code>, en ignorant les <code>NA</code>. Testez-la sur <code>c(500, 530, NA, 610)</code> avec le seuil 518,37.</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">

@@ -424,7 +424,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Les résultats affichés sont calculés par l’atelier sur les micro-données PASEC2024 (16 pays, fin du primaire). Aucune donnée individuelle n’est publiée&nbsp;: les sorties montrent la structure du fichier, des effectifs et des résultats agrégés, jamais une ligne d’élève. Sur le jeu simulé de l’atelier, le même code donne d’autres chiffres&nbsp;; la démarche est la même.</p>
+<p>Les résultats affichés sont calculés par l’atelier sur les micro-données PASEC2024 (16 pays, fin du primaire). Aucune donnée individuelle n’est publiée&nbsp;: les sorties montrent la structure du fichier, des effectifs et des résultats agrégés, jamais une ligne d’élève. Sur le jeu simulé de l’atelier, le même code donne d’autres chiffres&nbsp;; la démarche est la même. Pour exécuter le code, ouvrez d’abord le projet R du manuel&nbsp;: voir «&nbsp;Avant d’exécuter le code&nbsp;», sur la page d’accueil.</p>
 </div>
 </div>
 </div>
@@ -793,7 +793,7 @@ Figure&nbsp;3.1: Le visualiseur de données de RStudio, ouvert par <code>View(ap
 <span><span class="co">#&gt; 6 6 [Réponse invalide] 9 [Non réponse]        963</span></span>
 <span><span class="co">#&gt; 7 9 [Non réponse]      9 [Non réponse]       1959</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Ce tableau croisé est un <strong>contrôle de cohérence</strong>&nbsp;: tous les élèves sans manuel (qe6a_33 = 2) ont le code 9 à qe6a_34, et ceux qui ont un manuel ont une réponse (1 ou 2)&nbsp;; chez eux, un éventuel code 6 ou 9 serait une vraie réponse invalide ou non-réponse. Les élèves dont la réponse à qe6a_33 est invalide (6) ou absente (9) ont aussi le code 9&nbsp;: on ne sait pas s’ils pouvaient emporter un manuel.</p>
+<p>Ce tableau croisé est un <strong>contrôle de cohérence</strong>&nbsp;: tous les élèves sans manuel (qe6a_33 = 2) ont le code 9 à qe6a_34, et ceux qui ont un manuel ont presque tous répondu (1 ou 2)&nbsp;; chez eux, les 333 codes 6 et les 992 codes 9 sont de vraies réponses invalides et non-réponses. Les élèves dont la réponse à qe6a_33 est invalide (6) ou absente (9) ont aussi le code 9&nbsp;: on ne sait pas s’ils pouvaient emporter un manuel.</p>
 </section><section id="tris-à-plat-et-tris-croisés" class="level2" data-number="3.6"><h2 data-number="3.6" class="anchored" data-anchor-id="tris-à-plat-et-tris-croisés">
 <span class="header-section-number">3.6</span> Tris à plat et tris croisés</h2>
 <p><code><a href="https://rdrr.io/pkg/dplyr/man/count.html">dplyr::count()</a></code> compte les effectifs de chaque modalité. <code><a href="https://rdrr.io/pkg/forcats/man/as_factor.html">haven::as_factor()</a></code> remplace les codes par leurs libellés, pour un affichage lisible&nbsp;:</p>
@@ -932,7 +932,7 @@ Figure&nbsp;3.1: Le visualiseur de données de RStudio, ouvert par <code>View(ap
 <span><span class="co">#&gt; 6 6 [6. Réponse invalide] 9 [Non réponse]        822</span></span>
 <span><span class="co">#&gt; 7 9 [9. Non réponse]      9 [Non réponse]       5593</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Tous les élèves avec qe6a_06 = 2 (non), 6 ou 9 ont le code 9 à qe6a_07_1 (non concernés)&nbsp;; ceux qui ont fait le pré-primaire ont une réponse (un éventuel code 6 ou 9 serait chez eux une vraie non-réponse)&nbsp;: le filtre est respecté. Une ligne «&nbsp;qe6a_06 = 2 et qe6a_07_1 = 1&nbsp;» serait une incohérence à signaler dans le rapport de contrôle de qualité.</p>
+<p>Tous les élèves avec qe6a_06 = 2 (non), 6 ou 9 ont le code 9 à qe6a_07_1 (non concernés)&nbsp;; ceux qui ont fait le pré-primaire ont le plus souvent une réponse, et chez eux les 234 codes 6 et les 4 058 codes 9 sont de vraies réponses invalides et non-réponses&nbsp;: le filtre est respecté. Une ligne «&nbsp;qe6a_06 = 2 et qe6a_07_1 = 1&nbsp;» serait une incohérence à signaler dans le rapport de contrôle de qualité.</p>
 </div>
 </div>
 </div>

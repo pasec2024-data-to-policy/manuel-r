@@ -431,7 +431,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Les résultats affichés sont calculés par l’atelier sur les micro-données PASEC2024 (Sénégal, fin du primaire). Aucune donnée individuelle n’est publiée&nbsp;: les sorties montrent la structure du fichier, des effectifs et des résultats agrégés, jamais une ligne d’élève. Sur le jeu simulé de l’atelier, le même code donne d’autres chiffres&nbsp;; la démarche est la même.</p>
+<p>Les résultats affichés sont calculés par l’atelier sur les micro-données PASEC2024 (Sénégal, fin du primaire). Aucune donnée individuelle n’est publiée&nbsp;: les sorties montrent la structure du fichier, des effectifs et des résultats agrégés, jamais une ligne d’élève. Sur le jeu simulé de l’atelier, le même code donne d’autres chiffres&nbsp;; la démarche est la même. Pour exécuter le code, ouvrez d’abord le projet R du manuel&nbsp;: voir «&nbsp;Avant d’exécuter le code&nbsp;», sur la page d’accueil.</p>
 </div>
 </div>
 </div>
@@ -620,7 +620,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>PASEC_DATA_DIR=C:/donnees/PASEC2024</code></pre>
 </li>
 <li>
-<p><strong>Vérifiez <code>R/config.R</code> avec le dictionnaire des variables.</strong> Les noms y sont déjà ceux du dictionnaire officiel PASEC2024&nbsp;; le jeu simulé de l’atelier utilise les mêmes. Un point reste à confirmer, l’autre a été vérifié sur les fichiers diffusés&nbsp;:</p>
+<p><strong>Vérifiez <code>R/config.R</code> avec le dictionnaire des variables.</strong> Les noms y sont déjà ceux du dictionnaire officiel PASEC2024&nbsp;; le jeu simulé de l’atelier utilise les mêmes. Les deux points ci-dessous ont été vérifiés sur les fichiers diffusés&nbsp;:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -631,13 +631,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <th>Paramètre</th>
 <th>Valeur dans <code>R/config.R</code>
 </th>
-<th>À vérifier</th>
+<th>Ce qu’il faut savoir</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
 <td>Nom du fichier</td>
-<td><code>PASEC2024_6A.dta</code></td>
-<td>le nom exact du fichier reçu</td>
+<td>
+<code>PASEC2024_GRADE6.dta</code> (fichier diffusé)&nbsp;; <code>PASEC2024_6A.dta</code> (jeu simulé)</td>
+<td>rien à modifier&nbsp;: <code>pasec_lire()</code> trouve l’un ou l’autre&nbsp;; si vous avez renommé le fichier, corrigez <code>fichiers_diffuses</code>
+</td>
 </tr>
 <tr class="even">
 <td>Questions filtrées</td>
@@ -728,10 +730,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul></section><section id="exercices" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="exercices">Exercices</h2>
 <div class="exercice">
 <p><strong>Exercice 12.1 (Essentiel).</strong> Le code ci-dessous contient trois erreurs qui l’empêchent de fonctionner. Trouvez-les et corrigez-les.</p>
+<div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>eleves <span class="sc">|&gt;</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(<span class="at">PAYS =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(<span class="at">PAYS =</span> <span class="st">"SENEGAL"</span>) <span class="sc">|&gt;</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">fille =</span> qe6a_03 <span class="sc">==</span> <span class="dv">2</span>) <span class="sc">|&gt;</span></span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">summarise</span>(<span class="at">part =</span> <span class="fu">mean</span>(fille) <span class="sc">|&gt;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">

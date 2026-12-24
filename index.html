@@ -379,7 +379,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Date de publication</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">9 décembre 2026</p>
+      <p class="date">24 décembre 2026</p>
     </div>
   </div>
   
@@ -469,7 +469,25 @@ ul.task-list li input[type="checkbox"] {
 </ol>
 <section id="comment-utiliser-ce-manuel" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="comment-utiliser-ce-manuel">Comment utiliser ce manuel</h2>
 <p>Le manuel suit la progression de l’atelier. Les chapitres 1 à 5 accompagnent le cours préparatoire 3 de l’E-Campus (initiation à R, J5 à J9, aussi appelé «&nbsp;module 2&nbsp;»)&nbsp;; les chapitres 4 à 11 préparent les travaux pratiques de Dakar&nbsp;; le chapitre 13 rassemble tout dans une mini-note complète&nbsp;; le chapitre 14 exploite les sous-scores, les indices officiels et le questionnaire parents&nbsp;; le chapitre 15 montre comment utiliser l’intelligence artificielle pour coder, sans se tromper ni exposer les données&nbsp;; les chapitres 16 et 17 produisent, sur les 16 pays de PASEC2024, des tableaux et des graphiques du niveau d’un rapport international (TP 9). Le chapitre 18 étend les analyses à la 2e année et à la fin de collège (TP 10). En annexe&nbsp;: dix <strong>recettes</strong> pour les questions de politique les plus fréquentes, la <strong>référence</strong> des fonctions de l’atelier et une <strong>auto-évaluation</strong> par partie.</p>
-<p>Le code de chaque chapitre est aussi disponible en script R dans le dossier <code>scripts/</code> du projet&nbsp;: ouvrez-le dans RStudio et exécutez-le ligne par ligne.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Avant d’exécuter le code
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Téléchargez le <strong>projet R du manuel</strong> (<a href="https://pasec2024-data-to-policy.github.io/scripts/Scripts_manuel_R.zip" class="uri">https://pasec2024-data-to-policy.github.io/scripts/Scripts_manuel_R.zip</a>), extrayez le dossier hors de OneDrive et ouvrez <code>formation-r.Rproj</code>.</li>
+<li>Tapez <code>source("_commun/setup.R", encoding = "UTF-8")</code>&nbsp;: cette ligne charge les fonctions <code>pasec_*()</code> de l’atelier et crée le jeu simulé.</li>
+<li>Aux chapitres 9 à 11, 14 et 15, ajoutez <code>source("_commun/base.R", encoding = "UTF-8")</code>, qui crée <code>base</code> et <code>plan</code>&nbsp;; aux chapitres 16 et 17, <code>source("_commun/base16.R", encoding = "UTF-8")</code>.</li>
+<li>Le jeu simulé ne contient que des pays fictifs&nbsp;: remplacez «&nbsp;SENEGAL&nbsp;» ou «&nbsp;Sénégal&nbsp;» par «&nbsp;Pays A&nbsp;».</li>
+</ol>
+<p>Le plus simple est d’ouvrir le script du chapitre dans le dossier <code>scripts/</code> du projet et de l’exécuter ligne par ligne&nbsp;: tout ce qui précède y est déjà fait.</p>
+</div>
+</div>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">

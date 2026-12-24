@@ -452,7 +452,7 @@ ul.task-list li input[type="checkbox"] {
 <td><code>dplyr::mutate(eleves, age = dplyr::if_else(age == 99, NA, age))</code></td>
 </tr>
 <tr class="odd">
-<td><code>recode qe6a_16 (1 2 = 1) (3 4 = 0) (9 = .)</code></td>
+<td><code>recode qe6a_16 (1 2 = 1) (3 4 = 0) (6 9 = .)</code></td>
 <td><code>dplyr::case_when(qe6a_16 %in% 1:2 ~ 1, qe6a_16 %in% 3:4 ~ 0)</code></td>
 </tr>
 <tr class="even">
@@ -464,7 +464,7 @@ ul.task-list li input[type="checkbox"] {
 <td><code>dplyr::arrange(eleves, PAYS, ID_ELEVE)</code></td>
 </tr>
 <tr class="even">
-<td><code>merge m:1 ID_PAYS ID_ECOLE using ecoles</code></td>
+<td><code>merge m:1 ID_PAYS ID_ECOLE using ecoles, keep(master match)</code></td>
 <td><code>dplyr::left_join(eleves, ecoles, by = c("ID_PAYS", "ID_ECOLE"), relationship = "many-to-one")</code></td>
 </tr>
 <tr class="odd">
@@ -476,11 +476,11 @@ ul.task-list li input[type="checkbox"] {
 <td><code>eleves \|&gt; dplyr::group_by(PAYS) \|&gt; dplyr::summarise(age = mean(age, na.rm = TRUE))</code></td>
 </tr>
 <tr class="odd">
-<td><code>reshape long LECT_PV, i(ID_ELEVE) j(pv)</code></td>
+<td><code>reshape long LECT_PV, i(ID_TOT) j(pv)</code></td>
 <td><code>tidyr::pivot_longer(eleves, dplyr::starts_with("LECT_PV"), names_to = "pv", values_to = "score")</code></td>
 </tr>
 <tr class="even">
-<td><code>by PAYS: egen n = count(ID_ELEVE)</code></td>
+<td><code>bysort PAYS: egen n = count(ID_ELEVE)</code></td>
 <td><code>eleves \|&gt; dplyr::group_by(PAYS) \|&gt; dplyr::mutate(n = dplyr::n())</code></td>
 </tr>
 <tr class="odd">
@@ -525,7 +525,7 @@ ul.task-list li input[type="checkbox"] {
 <td><code>survey::svymean(~fille, plan)</code></td>
 </tr>
 <tr class="odd">
-<td><code>svy, over(PAYS): mean fille</code></td>
+<td><code>svy: mean fille, over(ID_PAYS)</code></td>
 <td><code>survey::svyby(~fille, ~PAYS, plan, survey::svymean)</code></td>
 </tr>
 <tr class="even">
